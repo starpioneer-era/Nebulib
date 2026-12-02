@@ -55,7 +55,7 @@ export function ModelLeaderboard(props: ModelLeaderboardProps) {
   }
 
   return (
-    <div className='grid grid-cols-1 gap-x-8 md:grid-cols-2'>
+    <div className='rankings-leaderboard grid min-w-0 grid-cols-1 gap-x-8 md:grid-cols-2'>
       <ModelList rows={left} variant={variant} />
       {right.length > 0 && <ModelList rows={right} variant={variant} />}
     </div>
@@ -69,29 +69,31 @@ function ModelList(props: {
   const { t } = useTranslation()
   const compact = props.variant === 'compact'
   return (
-    <ul>
+    <ul className='rankings-model-list min-w-0'>
       {props.rows.map((row) => (
         <li
           key={row.model_name}
+          data-rank={row.rank}
+          data-top-rank={row.rank >= 1 && row.rank <= 3}
           className={
             compact
-              ? 'flex items-center gap-3 py-2'
-              : 'flex items-center gap-3 py-2.5'
+              ? 'rankings-model-row rankings-model-row-compact flex min-w-0 items-center gap-3 py-2'
+              : 'rankings-model-row flex min-w-0 items-center gap-3 py-2.5'
           }
         >
-          <span className='text-muted-foreground/80 w-6 shrink-0 text-right font-mono text-xs tabular-nums'>
+          <span className='rankings-rank text-muted-foreground w-6 shrink-0 text-right font-mono text-xs tabular-nums'>
             {row.rank}.
           </span>
-          <span className='shrink-0'>
+          <span className='rankings-model-icon shrink-0' aria-hidden='true'>
             {getLobeIcon(row.vendor_icon, compact ? 20 : 22)}
           </span>
-          <div className='min-w-0 flex-1'>
+          <div className='rankings-model-name min-w-0 flex-1'>
             <ModelLink
               modelName={row.model_name}
               className={
                 compact
-                  ? 'text-foreground block truncate font-mono text-xs font-medium'
-                  : 'text-foreground block truncate font-mono text-sm font-medium'
+                  ? 'text-foreground block font-mono text-xs font-medium break-words'
+                  : 'text-foreground block font-mono text-sm font-medium break-words'
               }
             >
               {row.model_name}
@@ -99,8 +101,8 @@ function ModelList(props: {
             <p
               className={
                 compact
-                  ? 'text-muted-foreground/80 truncate text-[11px] italic'
-                  : 'text-muted-foreground/80 truncate text-xs italic'
+                  ? 'text-muted-foreground text-[11px] break-words'
+                  : 'text-muted-foreground text-xs break-words'
               }
             >
               by{' '}
@@ -109,7 +111,7 @@ function ModelList(props: {
               </VendorLink>
             </p>
           </div>
-          <div className='shrink-0 text-right'>
+          <div className='rankings-row-metric min-w-0 shrink-0 text-right'>
             <div
               className={
                 compact

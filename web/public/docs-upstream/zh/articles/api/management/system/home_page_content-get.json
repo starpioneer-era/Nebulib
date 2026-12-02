@@ -1,0 +1,4 @@
+{
+  "content": "🔓 无需鉴权\n\n## GET /api/home_page_content\n\n### 响应\n\n#### 200\n\n成功\n\n<details>\n<summary>查看 200 完整响应定义</summary>\n\n```json\n{\n  \"description\": \"成功\"\n}\n```\n\n</details>\n\n<details>\n<summary>完整 OpenAPI 定义</summary>\n\n以下为此接口的原版规范，包含引用的结构、鉴权声明与示例。\n\n```json\n{\n  \"openapi\": \"3.1.0\",\n  \"info\": {\n    \"title\": \"获取首页内容\",\n    \"version\": \"1.0.0\",\n    \"description\": \"🔓 无需鉴权\"\n  },\n  \"tags\": [\n    {\n      \"name\": \"系统\"\n    }\n  ],\n  \"paths\": {\n    \"/api/home_page_content\": {\n      \"get\": {\n        \"tags\": [\n          \"系统\"\n        ],\n        \"summary\": \"获取首页内容\",\n        \"description\": \"🔓 无需鉴权\",\n        \"operationId\": \"get-api-home-page-content\",\n        \"parameters\": [],\n        \"responses\": {\n          \"200\": {\n            \"description\": \"成功\"\n          }\n        }\n      }\n    }\n  }\n}\n```\n\n</details>\n",
+  "notes": []
+}

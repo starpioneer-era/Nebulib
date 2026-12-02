@@ -1,0 +1,219 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+/* Home content composes the shared footer; custom HTML keeps its original layout. */
+html:root[data-site-style='professional'] .home-footer .site-footer-shell {
+  width: min(1200px, calc(100% - 80px));
+  max-width: none;
+  padding: 64px 0 28px;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-main {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.6fr);
+  gap: 80px;
+  align-items: start;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-brand {
+  min-width: 0;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-brand > a {
+  width: fit-content;
+  max-width: 100%;
+  color: #172033;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-brand img {
+  width: 32px;
+  height: 32px;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-brand span {
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-brand > p {
+  max-width: 310px;
+  margin-top: 16px;
+  color: #5c6a80;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-columns h3 {
+  margin-bottom: 14px;
+  color: #172033;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.6;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-columns ul {
+  display: grid;
+  gap: 2px;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-columns li {
+  margin: 0;
+  min-width: 0;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-columns a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding-block: 6px;
+  color: #5c6a80;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+html:root[data-site-style='professional'] .home-footer a:hover {
+  color: #245eea;
+}
+html:root[data-site-style='professional'] .home-footer a:focus-visible {
+  outline: 2px solid #245eea;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-bottom {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-color: #e2e8f0;
+  align-items: start;
+  gap: 16px 32px;
+}
+html:root[data-site-style='professional'] .home-footer .site-footer-bottom,
+html:root[data-site-style='professional']
+  .home-footer
+  .site-footer-bottom
+  span {
+  color: #5c6a80;
+  line-height: 1.8;
+}
+@media (max-width: 1023px) {
+  html:root[data-site-style='professional'] .home-footer .site-footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  html:root[data-site-style='professional']
+    .home-footer
+    .site-footer-brand
+    > p {
+    max-width: 520px;
+  }
+}
+@media (max-width: 639px) {
+  html:root[data-site-style='professional'] .home-footer .site-footer-shell {
+    width: calc(100% - 40px);
+    padding-block: 40px 24px;
+  }
+  html:root[data-site-style='professional'] .home-footer .site-footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+  html:root[data-site-style='professional']
+    .home-footer
+    .site-footer-columns
+    a {
+    min-height: 44px;
+  }
+  html:root[data-site-style='professional'] .home-footer .site-footer-bottom {
+    margin-top: 32px;
+    align-items: stretch;
+  }
+  html:root[data-site-style='professional']
+    .home-footer
+    .site-footer-bottom
+    > div {
+    justify-content: start;
+    text-align: left;
+  }
+}
+
+html:root[data-site-style='professional']
+  .home-ui-trial.home-premium
+  .home-footer:has(.site-footer-shell) {
+  background: linear-gradient(#f9fbfe, #f3f8fe);
+  isolation: isolate;
+  overflow: hidden;
+  &::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    inset: auto 0 0;
+    height: clamp(52px, 8vw, 98px);
+    background: url('../../public/images/marketplace-backdrop.jpg') center 78% /
+      100% 240% no-repeat;
+    mask-image: linear-gradient(transparent, #000 65%);
+    opacity: 0.8;
+  }
+  .site-footer-shell {
+    border: 0;
+    padding-block: clamp(38px, 5vw, 76px) clamp(60px, 7vw, 90px);
+  }
+  .site-footer-main {
+    grid-template-columns: minmax(210px, 1fr) minmax(0, 2.45fr);
+    gap: clamp(28px, 5vw, 76px);
+  }
+  .site-footer-brand span {
+    font-size: 1.6rem;
+    letter-spacing: -0.035em;
+  }
+  .site-footer-brand > p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #455a73;
+  }
+  .site-footer-columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 32px);
+  }
+  .site-footer-columns h3 {
+    color: #245998;
+    font-weight: 650;
+  }
+  .site-footer-columns a {
+    color: #445972;
+  }
+  .site-footer-columns a:hover {
+    color: #185cc4;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .site-footer-bottom {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-color: #cbd9e8;
+  }
+  @media (max-width: 880px) {
+    .site-footer-main {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+  }
+  @media (max-width: 599px) {
+    .site-footer-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    &::before {
+      opacity: 0.5;
+    }
+  }
+}

@@ -22,12 +22,16 @@ import { SkipToMain } from '@/components/skip-to-main'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { LayoutProvider } from '@/context/layout-provider'
 import { SearchProvider } from '@/context/search-provider'
+import { SiteThemeScope } from '@/context/site-style-provider'
 import { getCookie } from '@/lib/cookies'
 import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/stores/auth-store'
 
 import { AppHeader } from './app-header'
 import { AppSidebar } from './app-sidebar'
+
+import '@/styles/site-design.css'
+import '@/styles/console-trial.css'
 
 type AuthenticatedLayoutProps = {
   children?: React.ReactNode
@@ -40,27 +44,32 @@ export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
   if (!signedIn) return null
 
   return (
-    <LayoutProvider>
-      <SearchProvider>
-        <SidebarProvider defaultOpen={defaultOpen} className='flex-col'>
-          <SkipToMain />
-          <AppHeader />
-          <div className='flex min-h-0 w-full flex-1'>
-            <AppSidebar />
-            <SidebarInset
-              className={cn(
-                '@container/content',
-                'h-[calc(100svh-var(--app-header-height,0px))]',
-                'min-h-0 overflow-hidden',
-                'peer-data-[variant=inset]:h-[calc(100svh-var(--app-header-height,0px)-(var(--spacing)*4))]'
-              )}
-            >
-              {props.children ?? <AnimatedOutlet />}
-            </SidebarInset>
-          </div>
-        </SidebarProvider>
-        <CommandMenu />
-      </SearchProvider>
-    </LayoutProvider>
+    <SiteThemeScope>
+      <LayoutProvider>
+        <SearchProvider>
+          <SidebarProvider
+            defaultOpen={defaultOpen}
+            className='site-design-surface console-ui-trial flex-col'
+          >
+            <SkipToMain />
+            <AppHeader />
+            <div className='flex min-h-0 w-full flex-1'>
+              <AppSidebar />
+              <SidebarInset
+                className={cn(
+                  '@container/content',
+                  'h-[calc(100svh-var(--app-header-height,0px))]',
+                  'min-h-0 overflow-hidden',
+                  'peer-data-[variant=inset]:h-[calc(100svh-var(--app-header-height,0px)-(var(--spacing)*4))]'
+                )}
+              >
+                {props.children ?? <AnimatedOutlet />}
+              </SidebarInset>
+            </div>
+          </SidebarProvider>
+          <CommandMenu />
+        </SearchProvider>
+      </LayoutProvider>
+    </SiteThemeScope>
   )
 }

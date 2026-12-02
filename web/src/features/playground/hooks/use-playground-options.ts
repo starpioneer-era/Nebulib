@@ -35,7 +35,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useEffect } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { handleServerError } from '@/lib/handle-server-error'
@@ -53,6 +53,8 @@ import type { GroupOption, ModelOption, PlaygroundConfig } from '../types'
 type UsePlaygroundOptionsParams = {
   currentGroup: string
   currentModel: string
+  requestedModel?: string
+  deferRequestedModel?: boolean
   setGroups: (groups: GroupOption[]) => void
   setModels: (models: ModelOption[]) => void
   updateConfig: <K extends keyof PlaygroundConfig>(
@@ -64,17 +66,29 @@ type UsePlaygroundOptionsParams = {
 export function usePlaygroundOptions({
   currentGroup,
   currentModel,
+  requestedModel,
+  deferRequestedModel = false,
   setGroups,
   setModels,
   updateConfig,
 }: UsePlaygroundOptionsParams) {
   const { t } = useTranslation()
+  const handledRequest = useRef<string | undefined>(undefined)
+  const [unavailableRequest, setUnavailableRequest] = useState<{
+    model: string
+    group: string
+  }>()
+  const dismissRequestedModelNotice = useCallback(() => {
+    handledRequest.current = requestedModel
+    setUnavailableRequest(undefined)
+  }, [requestedModel])
 
   const {
     data: modelsData,
     error: modelsError,
     isError: isModelsError,
     isLoading: isLoadingModels,
+    isFetching: isFetchingModels,
   } = useQuery({
     queryKey: ['playground-models', currentGroup],
     queryFn: async () =>
@@ -86,6 +100,7 @@ export function usePlaygroundOptions({
     data: groupsData,
     error: groupsError,
     isError: isGroupsError,
+    isFetching: isFetchingGroups,
   } = useQuery({
     queryKey: ['playground-groups'],
     queryFn: async () => requireServerSuccess(await getUserGroups()),
@@ -116,9 +131,36 @@ export function usePlaygroundOptions({
   }, [isGroupsError, groupsError, t])
 
   useEffect(() => {
+    if (!requestedModel) handledRequest.current = undefined
     if (!modelsData) return
 
     setModels(modelsData)
+
+    if (requestedModel && handledRequest.current !== requestedModel) {
+      // Wait for this group's successful response, including stale-cache refreshes.
+      if (
+        deferRequestedModel ||
+        isFetchingModels ||
+        isFetchingGroups ||
+        isModelsError ||
+        isGroupsError ||
+        !groupsData?.some((group) => group.value === currentGroup)
+      ) {
+        return
+      }
+
+      handledRequest.current = requestedModel
+      if (modelsData.some((model) => model.value === requestedModel)) {
+        setUnavailableRequest(undefined)
+        if (currentModel !== requestedModel) {
+          updateConfig('model', requestedModel)
+        }
+        return
+      }
+
+      setUnavailableRequest({ model: requestedModel, group: currentGroup })
+    }
+
     const fallback = getModelFallback(modelsData, currentModel)
 
     if (fallback) {
@@ -129,7 +171,20 @@ export function usePlaygroundOptions({
     if (shouldClearModelForGroup(modelsData, currentModel)) {
       updateConfig('model', '')
     }
-  }, [modelsData, currentModel, setModels, updateConfig])
+  }, [
+    modelsData,
+    groupsData,
+    currentGroup,
+    currentModel,
+    requestedModel,
+    deferRequestedModel,
+    isFetchingModels,
+    isFetchingGroups,
+    isModelsError,
+    isGroupsError,
+    setModels,
+    updateConfig,
+  ])
 
   useEffect(() => {
     if (!groupsData) return
@@ -144,5 +199,10 @@ export function usePlaygroundOptions({
 
   return {
     isLoadingModels,
+    requestedModelUnavailable:
+      !!requestedModel &&
+      unavailableRequest?.model === requestedModel &&
+      unavailableRequest.group === currentGroup,
+    dismissRequestedModelNotice,
   }
 }

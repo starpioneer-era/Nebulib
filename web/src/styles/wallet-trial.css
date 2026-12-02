@@ -1,0 +1,264 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+.wallet-ui-trial {
+  background: var(--background);
+  color: var(--foreground);
+}
+.wallet-ui-trial .wallet-page-content {
+  max-width: 1240px;
+  padding: 8px 8px 32px;
+  gap: 24px;
+}
+.wallet-ui-trial .wallet-overview {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.75fr);
+  gap: 40px;
+  align-items: center;
+  padding: 34px 0 12px;
+}
+.wallet-ui-trial .wallet-overview-copy {
+  min-width: 0;
+}
+.wallet-ui-trial .wallet-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--primary);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.wallet-ui-trial .wallet-overview h1 {
+  font-size: clamp(30px, 3.8vw, 48px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.wallet-ui-trial .wallet-overview-description {
+  margin-top: 18px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 460px;
+}
+.wallet-ui-trial .wallet-guide {
+  border-left: 1px solid var(--border);
+  padding-left: 32px;
+}
+.wallet-ui-trial .wallet-guide-title {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  margin-bottom: 16px;
+}
+.wallet-ui-trial .wallet-guide ol {
+  display: grid;
+  gap: 15px;
+}
+.wallet-ui-trial .wallet-guide li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.wallet-ui-trial .wallet-guide-number {
+  color: var(--primary);
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 20px;
+}
+.wallet-ui-trial .wallet-guide h2 {
+  font-size: 12px;
+  font-weight: 550;
+}
+.wallet-ui-trial .wallet-guide li p {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 3px;
+}
+.wallet-ui-trial .wallet-stats {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 12px;
+}
+.wallet-ui-trial .wallet-stat {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+.wallet-ui-trial .wallet-stat[data-emphasis='balance'] {
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+  background:
+    radial-gradient(ellipse at top right, #c5f27716, transparent 70%),
+    var(--card);
+}
+.wallet-ui-trial .wallet-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.wallet-ui-trial .wallet-stat-label > span:last-child {
+  overflow-wrap: anywhere;
+}
+.wallet-ui-trial .wallet-stat-label svg {
+  color: var(--primary);
+}
+.wallet-ui-trial .wallet-stat-value {
+  margin-top: 20px;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.wallet-ui-trial .wallet-stat[data-emphasis='balance'] .wallet-stat-value {
+  color: var(--primary);
+}
+.wallet-ui-trial .wallet-stat-description {
+  margin-top: 9px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.wallet-ui-trial .wallet-funding-grid {
+  gap: 20px;
+}
+.wallet-ui-trial [data-slot='card'] {
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+.wallet-ui-trial .wallet-recharge-card {
+  background: var(--card);
+}
+.wallet-ui-trial .wallet-recharge-card [data-slot='card-header'] {
+  background: #c5f27704;
+}
+.wallet-ui-trial .wallet-recharge-card [data-slot='card-description'] {
+  margin-top: 6px;
+  line-height: 1.7;
+}
+.wallet-ui-trial .wallet-recharge-card [data-slot='card-title'] {
+  font-size: 18px;
+}
+.wallet-ui-trial .wallet-recharge-card [data-slot='alert'] {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--muted-foreground);
+  padding: 20px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.wallet-ui-trial .wallet-amount-option {
+  background: var(--background);
+  min-height: 86px;
+}
+.wallet-ui-trial .wallet-amount-option[aria-pressed='true'] {
+  background: #c5f27712;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.wallet-ui-trial .wallet-payment-option {
+  background: var(--background);
+  min-height: 60px;
+}
+.wallet-ui-trial .wallet-amount-option:not(:disabled):hover,
+.wallet-ui-trial .wallet-payment-option:not(:disabled):hover {
+  border-color: var(--primary);
+  background: var(--accent);
+}
+.wallet-ui-trial .wallet-redemption-section {
+  padding-top: 24px;
+}
+.wallet-ui-trial .wallet-recharge-card input {
+  min-height: 40px;
+  background: var(--background);
+}
+.wallet-ui-trial .wallet-referral-card {
+  background: transparent;
+}
+.wallet-ui-trial .wallet-referral-card .line-clamp-1 {
+  -webkit-line-clamp: unset;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+.wallet-ui-trial .wallet-referral-card [data-slot='card-content'] {
+  padding: 20px;
+}
+@media (max-width: 900px) {
+  .wallet-ui-trial .wallet-overview {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 12px;
+  }
+  .wallet-ui-trial .wallet-guide {
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .wallet-ui-trial .wallet-guide ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .wallet-ui-trial .wallet-guide li {
+    gap: 8px;
+  }
+  .wallet-ui-trial .wallet-stat {
+    padding: 18px;
+  }
+}
+@media (max-width: 600px) {
+  .wallet-ui-trial .wallet-page-content {
+    padding-inline: 0;
+    gap: 18px;
+  }
+  .wallet-ui-trial .wallet-guide ol {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .wallet-ui-trial .wallet-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .wallet-ui-trial .wallet-stat[data-emphasis='balance'],
+  .wallet-ui-trial .wallet-stats-loading .wallet-stat:first-child {
+    grid-column: 1 / -1;
+  }
+  .wallet-ui-trial .wallet-stat-value {
+    font-size: 28px;
+    margin-top: 14px;
+  }
+  .wallet-ui-trial .wallet-stat[data-emphasis='balance'] .wallet-stat-value {
+    font-size: 38px;
+  }
+  .wallet-ui-trial .wallet-recharge-card [data-slot='card-header'] {
+    padding: 18px;
+  }
+  .wallet-ui-trial .wallet-recharge-card [data-slot='card-content'] {
+    padding: 18px;
+  }
+  .wallet-ui-trial .wallet-referral-card [data-slot='card-content'] {
+    padding: 16px;
+  }
+}

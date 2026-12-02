@@ -87,7 +87,7 @@ export function PlaygroundMessageContent({
   return (
     <div
       className={cn(
-        'flex w-full min-w-0 flex-col',
+        'playground-message flex w-full min-w-0 flex-col',
         getMessageAlignmentClass(alignment)
       )}
     >
@@ -108,7 +108,8 @@ export function PlaygroundMessageContent({
 
       {hasReasoning && (
         <Reasoning
-          defaultOpen
+          key={message.isReasoningStreaming ? 'streaming' : 'complete'}
+          defaultOpen={Boolean(message.isReasoningStreaming)}
           duration={message.reasoning?.duration}
           isStreaming={message.isReasoningStreaming}
         >

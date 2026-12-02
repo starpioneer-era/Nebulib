@@ -1,0 +1,165 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+:root:has(.site-design-surface),
+:root:has(.site-design-surface) body,
+:root:has(.site-design-surface) body[data-theme-preset],
+.site-design-surface {
+  --background: #0d120e;
+  --foreground: #edf2e7;
+  --card: #151d16;
+  --card-foreground: #edf2e7;
+  --popover: #1a231a;
+  --popover-foreground: #edf2e7;
+  --primary: #c5f277;
+  --primary-foreground: #18220f;
+  --secondary: #222e21;
+  --secondary-foreground: #d7e5cb;
+  --muted: #202a20;
+  --muted-foreground: #a7b39e;
+  --accent: #2b3826;
+  --accent-foreground: #e0f1cc;
+  --border: #303d2e;
+  --input: #3c4a35;
+  --ring: #b9e97b;
+  --sidebar: #101710;
+  --sidebar-foreground: #c4cebc;
+  --sidebar-primary: #c5f277;
+  --sidebar-primary-foreground: #18220f;
+  --sidebar-accent: #253121;
+  --sidebar-accent-foreground: #e0f1cc;
+  --sidebar-border: #2b3828;
+  --sidebar-ring: #b9e97b;
+  --skeleton-base: #1b251b;
+  --skeleton-highlight: #283527;
+  color-scheme: dark;
+}
+
+.site-design-surface {
+  color: var(--foreground);
+  background: var(--background);
+  min-width: 0;
+}
+
+.site-design-surface ::selection {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.site-section-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  padding-block: 12px;
+  border-block: 1px solid var(--border);
+}
+
+.site-section-brand {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.site-section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.site-section-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.site-section-link[aria-current='page'] {
+  background: #c5f2770d;
+  border-color: #c5f27735;
+  color: var(--primary);
+}
+
+.site-section-link:hover {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.site-section-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.home-ui-trial .home-page-navigation {
+  padding-top: 94px;
+}
+
+.home-ui-trial:has(.home-page-navigation) .landing-hero {
+  padding-top: 60px;
+}
+
+.home-ui-trial .landing-section-nav {
+  border-radius: 6px;
+}
+
+.home-ui-trial .model-catalog-content:has([data-slot='empty']) {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+@media (max-width: 767px) {
+  .site-section-nav {
+    gap: 10px;
+  }
+  .site-section-brand {
+    display: none;
+  }
+  .site-section-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+  }
+  .site-section-link {
+    min-width: 0;
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+  .home-ui-trial .home-page-navigation {
+    padding-top: 80px;
+  }
+  .home-ui-trial:has(.home-page-navigation) .landing-hero {
+    padding-top: 38px;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-section-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

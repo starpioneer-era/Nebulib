@@ -41,7 +41,10 @@ import { useId, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
+import { EmptyState } from '@/components/empty-state'
+import { ErrorState } from '@/components/error-state'
 import { SectionPageLayout } from '@/components/layout'
+import { LoadingState } from '@/components/loading-state'
 import {
   CardStaggerContainer,
   CardStaggerItem,
@@ -50,6 +53,7 @@ import { Button } from '@/components/ui/button'
 import { IconBadge, type IconBadgeTone } from '@/components/ui/icon-badge'
 import { fetchTokenKey, getApiKeys } from '@/features/keys/api'
 import type { ApiKey } from '@/features/keys/types'
+import { usePricingData } from '@/features/pricing/hooks/use-pricing-data'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
 import { getUserModels } from '@/lib/api'
 import { handleServerError } from '@/lib/handle-server-error'
@@ -69,6 +73,8 @@ import { FAQPanel } from './faq-panel'
 import { PerformanceHealthPanel } from './performance-health-panel'
 import { SummaryCards } from './summary-cards'
 import { UptimePanel } from './uptime-panel'
+
+import '@/styles/dashboard-trial.css'
 
 const SETUP_GUIDE_VISIBILITY_STORAGE_KEY =
   'dashboard_overview_setup_guide_expanded'
@@ -117,6 +123,14 @@ interface RequestExample {
   ready: boolean
 }
 
+type RequestSetupState =
+  | 'loading'
+  | 'error'
+  | 'no-models'
+  | 'no-chat-model'
+  | 'no-key'
+  | 'ready'
+
 interface HeroSignal {
   label: string
   value: string
@@ -161,7 +175,7 @@ function normalizeEndpoint(sourceUrl?: string): string {
 }
 
 function getPreferredKey(keys: ApiKey[]): ApiKey | null {
-  return keys.find((item) => item.status === 1) ?? keys[0] ?? null
+  return keys.find((item) => item.status === 1) ?? null
 }
 
 function formatDisplayKey(key?: string): string {
@@ -281,6 +295,9 @@ function StartStepItem(props: {
 function RequestPreview(props: {
   example: RequestExample
   signals: HeroSignal[]
+  setupState: RequestSetupState
+  isRetrying: boolean
+  onRetry: () => void
 }) {
   const { t } = useTranslation()
   const shouldReduceMotion = useReducedMotion()
@@ -293,7 +310,7 @@ function RequestPreview(props: {
   })
   const previewLines = previewCurl.split('\n')
   const handleCopyRequest = async () => {
-    if (!props.example.keyId || isCopying) return
+    if (!props.example.ready || !props.example.keyId || isCopying) return
 
     setIsCopying(true)
     try {
@@ -327,7 +344,7 @@ function RequestPreview(props: {
       initial={shouldReduceMotion ? false : { opacity: 0, y: 10, scale: 0.98 }}
       animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
       transition={MOTION_TRANSITION.slow}
-      className='bg-background/75 relative overflow-hidden rounded-2xl border p-3 shadow-sm backdrop-blur'
+      className='dashboard-request-preview bg-background/75 relative min-w-0 overflow-hidden rounded-2xl border p-3 shadow-sm backdrop-blur'
     >
       {!shouldReduceMotion && (
         <motion.div
@@ -347,50 +364,123 @@ function RequestPreview(props: {
             <div className='truncate text-sm font-medium'>
               {t('First API request')}
             </div>
-            <div className='text-muted-foreground truncate text-xs'>
-              {props.example.ready
-                ? props.example.keyName
-                : t('Create an API key to unlock the real request')}
-            </div>
+            {props.example.ready && (
+              <div className='text-muted-foreground text-xs break-words'>
+                {props.example.keyName}
+              </div>
+            )}
           </div>
         </div>
-        {props.example.ready ? (
+        {props.example.ready && (
           <Button
             variant='outline'
             size='sm'
             className='h-7 gap-1.5 px-2 text-xs'
             disabled={isCopying}
             onClick={handleCopyRequest}
-            aria-label={t('Copy ready-to-run curl')}
+            aria-label={t('Copy request example')}
           >
             <Copy data-icon='inline-start' />
             {isCopying ? t('Loading') : t('Copy')}
           </Button>
-        ) : (
-          <Button size='sm' variant='outline' render={<Link to='/keys' />}>
-            {t('Create API Key')}
-          </Button>
         )}
       </div>
 
-      <div className='bg-foreground/[0.035] my-3 rounded-xl p-3 font-mono text-xs'>
-        <div className='mb-2 flex items-center gap-1.5'>
-          <span className='bg-destructive size-2 rounded-full' />
-          <span className='bg-warning size-2 rounded-full' />
-          <span className='bg-success size-2 rounded-full' />
-        </div>
-        <div className='flex flex-col gap-1 overflow-hidden'>
-          {previewLines.map((line) => (
-            <code
-              key={line}
-              className='text-muted-foreground truncate'
-              title={line}
-            >
-              {line}
-            </code>
-          ))}
-        </div>
+      <div
+        role='status'
+        aria-live='polite'
+        aria-busy={props.setupState === 'loading' || props.isRetrying}
+      >
+        {props.setupState === 'loading' && (
+          <LoadingState
+            className='min-h-40'
+            message={t('Loading request setup…')}
+            size='sm'
+          />
+        )}
+        {props.setupState === 'error' && (
+          <ErrorState
+            className='min-h-40 p-3'
+            title={t('Request setup could not be loaded')}
+            description={t(
+              'Retry to check your available models and API keys.'
+            )}
+            action={
+              <Button
+                size='sm'
+                variant='outline'
+                disabled={props.isRetrying}
+                onClick={props.onRetry}
+              >
+                {props.isRetrying && <LoadingState inline size='sm' />}
+                {t('Retry')}
+              </Button>
+            }
+          />
+        )}
+        {(props.setupState === 'no-models' ||
+          props.setupState === 'no-chat-model') && (
+          <EmptyState
+            className='min-h-40 p-3'
+            title={
+              props.setupState === 'no-models'
+                ? t('No models are available for your account')
+                : t('No Chat Completions model is available')
+            }
+            description={t('Choose a model to view its supported APIs.')}
+            action={
+              <Button
+                role='link'
+                size='sm'
+                variant='outline'
+                className='h-auto min-h-8 whitespace-normal'
+                render={<Link to='/pricing' />}
+              >
+                {t('View models and pricing')}
+              </Button>
+            }
+          />
+        )}
+        {props.setupState === 'no-key' && (
+          <EmptyState
+            className='min-h-40 p-3'
+            icon={KeyRound}
+            title={t('No enabled API key is available')}
+            description={t('Manage API keys to prepare this request example.')}
+            action={
+              <Button
+                role='link'
+                size='sm'
+                variant='outline'
+                className='h-auto min-h-8 whitespace-normal'
+                render={<Link to='/keys' />}
+              >
+                {t('Manage API keys')}
+              </Button>
+            }
+          />
+        )}
       </div>
+      {props.example.ready && (
+        <div className='bg-foreground/[0.035] my-3 rounded-xl p-3 font-mono text-xs'>
+          <div className='mb-2 flex items-center gap-1.5'>
+            <span className='bg-destructive size-2 rounded-full' />
+            <span className='bg-warning size-2 rounded-full' />
+            <span className='bg-success size-2 rounded-full' />
+          </div>
+          <div className='flex flex-col gap-1 overflow-hidden'>
+            {previewLines.map((line) => (
+              <code
+                key={line}
+                className='text-muted-foreground truncate'
+                title={line}
+              >
+                {line}
+              </code>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className='grid gap-2'>
         {props.signals.map((signal) => {
@@ -399,7 +489,7 @@ function RequestPreview(props: {
           return (
             <div
               key={signal.label}
-              className='bg-muted/40 flex items-center justify-between gap-3 rounded-xl px-3 py-2'
+              className='dashboard-hero-signal bg-muted/40 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-xl px-3 py-2'
             >
               <span className='flex min-w-0 items-center gap-2'>
                 <IconBadge tone={signal.tone} size='xs'>
@@ -409,7 +499,7 @@ function RequestPreview(props: {
                   {signal.label}
                 </span>
               </span>
-              <span className='text-muted-foreground shrink-0 text-xs'>
+              <span className='text-muted-foreground min-w-0 text-xs break-words'>
                 {signal.value}
               </span>
             </div>
@@ -426,7 +516,7 @@ function QuickActionItem(props: { action: QuickAction }) {
   return (
     <Button
       variant='outline'
-      className='h-auto justify-start rounded-xl px-3 py-3 text-left'
+      className='dashboard-quick-action h-auto min-w-0 justify-start rounded-xl px-3 py-3 text-left whitespace-normal'
       render={<Link to={props.action.to} />}
     >
       <span className='bg-muted flex size-9 shrink-0 items-center justify-center rounded-lg'>
@@ -499,10 +589,60 @@ export function OverviewDashboard() {
     staleTime: 5 * 60 * 1000,
   })
 
+  const pricing = usePricingData()
+  const [isRetryingSetup, setIsRetryingSetup] = useState(false)
   const preferredKey = useMemo(
-    () => getPreferredKey(apiKeysQuery.data ?? []),
-    [apiKeysQuery.data]
+    () =>
+      apiKeysQuery.isSuccess ? getPreferredKey(apiKeysQuery.data ?? []) : null,
+    [apiKeysQuery.data, apiKeysQuery.isSuccess]
   )
+  const exampleModel = useMemo(
+    () =>
+      modelsQuery.data?.find((name) =>
+        pricing.models.some(
+          (model) =>
+            model.model_name === name &&
+            model.supported_endpoint_types?.includes('openai')
+        )
+      ),
+    [modelsQuery.data, pricing.models]
+  )
+
+  let setupState: RequestSetupState = 'ready'
+  if (
+    apiKeysQuery.isError ||
+    modelsQuery.isError ||
+    pricing.error ||
+    isRetryingSetup
+  ) {
+    setupState = 'error'
+  } else if (
+    apiKeysQuery.isPending ||
+    modelsQuery.isPending ||
+    pricing.isLoading
+  ) {
+    setupState = 'loading'
+  } else if (!modelsQuery.data?.length) {
+    setupState = 'no-models'
+  } else if (!exampleModel) {
+    setupState = 'no-chat-model'
+  } else if (!preferredKey) {
+    setupState = 'no-key'
+  }
+
+  const handleRetrySetup = async () => {
+    if (isRetryingSetup) return
+    setIsRetryingSetup(true)
+    try {
+      await Promise.all([
+        apiKeysQuery.isError ? apiKeysQuery.refetch() : undefined,
+        modelsQuery.isError ? modelsQuery.refetch() : undefined,
+        pricing.error ? pricing.refetch() : undefined,
+      ])
+    } finally {
+      setIsRetryingSetup(false)
+    }
+  }
 
   const startSteps = useMemo<StartStep[]>(
     () => [
@@ -567,47 +707,45 @@ export function OverviewDashboard() {
     [isAdmin, quickActions]
   )
 
-  const heroSignals = useMemo<HeroSignal[]>(
-    () => [
-      {
-        label: t('Route active'),
-        value: apiInfoItems.length > 0 ? t('Online') : t('Current domain'),
-        icon: RadioTower,
-        tone: 'info',
-      },
-      {
-        label: t('Auth configured'),
-        value: preferredKey ? t('Secured') : t('Needs API key'),
-        icon: ShieldCheck,
-        tone: 'success',
-      },
-      {
-        label: t('Model selected'),
-        value: modelsQuery.data?.[0] ?? t('Loading'),
-        icon: Timer,
-        tone: 'chart-4',
-      },
-    ],
-    [apiInfoItems.length, modelsQuery.data, preferredKey, t]
-  )
+  let keyStatus = preferredKey ? t('Enabled') : t('Needs API key')
+  if (apiKeysQuery.isPending) keyStatus = t('Loading')
+  if (apiKeysQuery.isError) keyStatus = t('Could not load')
 
-  const requestExample = useMemo<RequestExample>(() => {
-    const endpoint = normalizeEndpoint(apiInfoItems[0]?.url)
-    const model = modelsQuery.data?.[0] ?? 'gpt-4o-mini'
-    const keyName = preferredKey?.name ?? t('No API key yet')
-    const ready = Boolean(preferredKey?.id && model)
+  let modelStatus = exampleModel ?? t('No compatible model')
+  if (modelsQuery.isPending || pricing.isLoading) modelStatus = t('Loading')
+  if (modelsQuery.isError || pricing.error) modelStatus = t('Could not load')
 
-    return {
-      endpoint,
-      model,
-      keyName,
-      keyId: preferredKey?.id,
-      displayKey: preferredKey
-        ? formatDisplayKey(`sk-${preferredKey.key}`)
-        : 'sk-...',
-      ready,
-    }
-  }, [apiInfoItems, modelsQuery.data, preferredKey, t])
+  const heroSignals: HeroSignal[] = [
+    {
+      label: t('API address'),
+      value: apiInfoItems.length > 0 ? t('Configured') : t('Current domain'),
+      icon: RadioTower,
+      tone: 'info',
+    },
+    {
+      label: t('API key'),
+      value: keyStatus,
+      icon: ShieldCheck,
+      tone: preferredKey ? 'success' : 'info',
+    },
+    {
+      label: t('Example model'),
+      value: modelStatus,
+      icon: Timer,
+      tone: 'chart-4',
+    },
+  ]
+
+  const requestExample: RequestExample = {
+    endpoint: normalizeEndpoint(apiInfoItems[0]?.url),
+    model: exampleModel ?? '',
+    keyName: preferredKey?.name ?? '',
+    keyId: preferredKey?.id,
+    displayKey: preferredKey
+      ? formatDisplayKey(`sk-${preferredKey.key}`)
+      : 'sk-...',
+    ready: setupState === 'ready',
+  }
 
   const completedStepCount = startSteps.filter((step) => step.completed).length
   const setupComplete = completedStepCount === startSteps.length
@@ -629,7 +767,9 @@ export function OverviewDashboard() {
 
   return (
     <SectionPageLayout>
-      <SectionPageLayout.Title>{t('Overview')}</SectionPageLayout.Title>
+      <SectionPageLayout.Title>
+        <span className='dashboard-overview-title'>{t('Overview')}</span>
+      </SectionPageLayout.Title>
       <SectionPageLayout.Actions>
         {setupStatusReady && setupComplete && (
           <Button
@@ -646,14 +786,14 @@ export function OverviewDashboard() {
         )}
       </SectionPageLayout.Actions>
       <SectionPageLayout.Content>
-        <div className='flex flex-col gap-4'>
+        <div className='dashboard-overview flex min-w-0 flex-col gap-5 sm:gap-6'>
           <div id={setupGuideId} hidden={!setupGuideExpanded}>
             {setupGuideExpanded && (
-              <CardStaggerContainer className='grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]'>
-                <CardStaggerItem className='bg-card h-full overflow-hidden rounded-2xl border shadow-xs'>
+              <CardStaggerContainer className='dashboard-setup-grid grid min-w-0 items-stretch gap-4'>
+                <CardStaggerItem className='dashboard-setup-panel bg-card h-full min-w-0 overflow-hidden rounded-2xl border shadow-xs'>
                   <div className='relative h-full overflow-hidden p-4 sm:p-5'>
                     <SetupGuideBackdrop />
-                    <div className='relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_21rem]'>
+                    <div className='dashboard-setup-content relative grid min-w-0 gap-5'>
                       <div className='flex min-w-0 flex-col gap-5'>
                         <div className='flex flex-wrap items-start justify-between gap-3'>
                           <div className='flex max-w-2xl flex-col gap-1'>
@@ -706,12 +846,15 @@ export function OverviewDashboard() {
                       <RequestPreview
                         example={requestExample}
                         signals={heroSignals}
+                        setupState={setupState}
+                        isRetrying={isRetryingSetup}
+                        onRetry={() => void handleRetrySetup()}
                       />
                     </div>
                   </div>
                 </CardStaggerItem>
 
-                <CardStaggerItem className='bg-card h-full rounded-2xl border p-4 shadow-xs sm:p-5'>
+                <CardStaggerItem className='dashboard-quick-actions bg-card h-full min-w-0 rounded-2xl border p-4 shadow-xs sm:p-5'>
                   <div className='flex h-full flex-col gap-4'>
                     <div className='flex flex-col gap-1'>
                       <div className='text-muted-foreground text-xs font-medium tracking-wider uppercase'>

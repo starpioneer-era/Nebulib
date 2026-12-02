@@ -1,0 +1,239 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+.rankings-ui-trial {
+  --success: #8edaa0;
+  --destructive: #ff9393;
+}
+.rankings-ui-trial .rankings-page-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  width: min(1240px, calc(100% - 96px));
+  margin-inline: auto;
+  padding-block: 104px 80px;
+}
+.rankings-ui-trial .rankings-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+  padding-block: 42px 38px;
+  border-bottom: 1px solid var(--border);
+}
+.rankings-ui-trial .rankings-hero h1 {
+  font-size: clamp(34px, 4.3vw, 56px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+.rankings-ui-trial .rankings-hero-description {
+  max-width: 620px;
+  margin-top: 18px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.rankings-ui-trial .rankings-period-control {
+  min-width: 0;
+  flex-shrink: 0;
+}
+.rankings-ui-trial .rankings-period-label {
+  margin-bottom: 10px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.rankings-ui-trial .rankings-period-tabs [data-slot='tabs-list'] {
+  max-width: 100%;
+  height: auto;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--card);
+}
+.rankings-ui-trial .rankings-period-tabs [data-slot='tabs-trigger'] {
+  min-width: 62px;
+  min-height: 36px;
+  padding: 8px 14px;
+  color: var(--muted-foreground);
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: normal;
+  line-height: 1.5;
+}
+.rankings-ui-trial
+  .rankings-period-tabs
+  [data-slot='tabs-trigger'][aria-selected='true'] {
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: none;
+}
+.rankings-ui-trial .rankings-card {
+  border-color: var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+.rankings-ui-trial .rankings-card-header {
+  padding: 24px;
+}
+.rankings-ui-trial .rankings-card-header h2 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.rankings-ui-trial .rankings-card-header > p,
+.rankings-ui-trial .rankings-card-header > div > p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.rankings-ui-trial .rankings-total > div:first-child {
+  color: var(--primary);
+  font-size: 30px;
+  letter-spacing: -0.045em;
+}
+.rankings-ui-trial .rankings-chart {
+  min-width: 0;
+  padding-inline: 24px;
+  padding-bottom: 24px;
+}
+.rankings-ui-trial .rankings-list-block {
+  background: #0d120e55;
+}
+.rankings-ui-trial :is(.rankings-model-row, .rankings-vendor-row) {
+  display: grid;
+  grid-template-columns: 30px 24px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding-block: 17px;
+  border-bottom: 1px solid #303d2e80;
+}
+.rankings-ui-trial :is(.rankings-model-row, .rankings-vendor-row):last-child {
+  border-bottom: 0;
+}
+.rankings-ui-trial
+  :is(.rankings-model-name a, .rankings-vendor-name, .rankings-pulse-row a) {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.rankings-ui-trial :is(.rankings-model-name, .rankings-pulse-row) p {
+  margin-top: 4px;
+  line-height: 1.6;
+}
+.rankings-ui-trial .rankings-rank {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 11px;
+}
+.rankings-ui-trial [data-top-rank='true'] > .rankings-rank {
+  color: var(--primary);
+  background: #c5f2770d;
+  border-color: #c5f27733;
+}
+.rankings-ui-trial .rankings-row-metric {
+  padding-left: 4px;
+  line-height: 1.8;
+}
+.rankings-ui-trial .rankings-pulse-row {
+  padding: 16px 24px;
+  border-bottom: 1px solid #303d2e80;
+}
+.rankings-ui-trial .rankings-pulse-row:last-child {
+  border-bottom: 0;
+}
+.rankings-ui-trial .rankings-empty {
+  min-height: 110px;
+  display: grid;
+  place-items: center;
+  line-height: 1.8;
+}
+.rankings-ui-trial a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+@media (max-width: 1000px) {
+  .rankings-ui-trial .rankings-page-shell {
+    width: calc(100% - 48px);
+  }
+  .rankings-ui-trial .rankings-hero {
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .rankings-ui-trial .site-section-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rankings-ui-trial .site-section-link:last-child {
+    grid-column: 1 / -1;
+  }
+  .rankings-ui-trial .rankings-page-shell {
+    width: calc(100% - 32px);
+    padding-block: 80px 40px;
+  }
+  .rankings-ui-trial .rankings-hero {
+    padding-block: 30px;
+  }
+  .rankings-ui-trial .rankings-period-control {
+    width: 100%;
+  }
+  .rankings-ui-trial .rankings-period-tabs [data-slot='tabs-list'] {
+    width: 100%;
+  }
+  .rankings-ui-trial .rankings-period-tabs [data-slot='tabs-trigger'] {
+    min-width: 0;
+    flex: 1;
+    padding-inline: 8px;
+  }
+  .rankings-ui-trial .rankings-card-header {
+    padding: 20px;
+  }
+  .rankings-ui-trial .rankings-chart {
+    padding-inline: 12px;
+  }
+  .rankings-ui-trial .rankings-pulse-row {
+    padding-inline: 20px;
+  }
+}
+@media (max-width: 479px) {
+  .rankings-ui-trial :is(.rankings-model-row, .rankings-vendor-row) {
+    grid-template-columns: 26px 20px minmax(0, 1fr);
+    gap: 8px 10px;
+    align-items: start;
+  }
+  .rankings-ui-trial .rankings-rank {
+    width: 26px;
+    height: 26px;
+  }
+  .rankings-ui-trial .rankings-model-icon {
+    padding-top: 2px;
+  }
+  .rankings-ui-trial .rankings-row-metric {
+    grid-column: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    align-items: baseline;
+    padding: 0;
+    text-align: left;
+  }
+}

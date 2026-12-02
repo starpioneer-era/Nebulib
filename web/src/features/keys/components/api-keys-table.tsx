@@ -19,8 +19,8 @@ For commercial licensing, please contact support@quantumnous.com
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi } from '@tanstack/react-router'
 import { flexRender, type Table as TanstackTable } from '@tanstack/react-table'
-import { Database } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { KeyRound } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -30,14 +30,8 @@ import {
   useDebouncedColumnFilter,
   useDataTable,
 } from '@/components/data-table'
+import { EmptyState } from '@/components/empty-state'
 import { StatusBadge } from '@/components/status-badge'
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '@/components/ui/empty'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useTableUrlState } from '@/hooks/use-table-url-state'
@@ -60,6 +54,7 @@ import {
   IpRestrictionsCell,
 } from './api-keys-cells'
 import { useApiKeysColumns } from './api-keys-columns'
+import { CreateApiKeyButton } from './api-keys-primary-buttons'
 import { useApiKeys } from './api-keys-provider'
 import { DataTableBulkActions } from './data-table-bulk-actions'
 import { DataTableRowActions } from './data-table-row-actions'
@@ -102,10 +97,16 @@ function ApiKeysMobileList({
   table,
   isLoading,
   now,
+  emptyTitle,
+  emptyDescription,
+  emptyAction,
 }: {
   table: TanstackTable<ApiKey>
   isLoading: boolean
   now: number
+  emptyTitle: string
+  emptyDescription: string
+  emptyAction?: ReactNode
 }) {
   const { t } = useTranslation()
   const rows = table.getRowModel().rows
@@ -114,21 +115,14 @@ function ApiKeysMobileList({
 
   if (!rows.length) {
     return (
-      <div className='rounded-lg border p-8'>
-        <Empty className='border-none p-0'>
-          <EmptyHeader>
-            <EmptyMedia variant='icon'>
-              <Database className='size-6' />
-            </EmptyMedia>
-            <EmptyTitle>{t('No API Keys Found')}</EmptyTitle>
-            <EmptyDescription>
-              {t(
-                'No API keys available. Create your first API key to get started.'
-              )}
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
-      </div>
+      <EmptyState
+        bordered
+        icon={KeyRound}
+        title={emptyTitle}
+        description={emptyDescription}
+        action={emptyAction}
+        className='min-h-[280px] rounded-xl p-6'
+      />
     )
   }
 
@@ -303,6 +297,15 @@ export function ApiKeysTable() {
   })
 
   const apiKeys = data?.items || []
+  const hasActiveFilters = Boolean(globalFilter?.trim() || columnFilters.length)
+  const emptyTitle = hasActiveFilters
+    ? t('No results found')
+    : t('No API Keys Found')
+  const emptyDescription = hasActiveFilters
+    ? t('No records found. Try adjusting your filters.')
+    : t('No API keys available. Create your first API key to get started.')
+  const emptyAction =
+    !hasActiveFilters && data ? <CreateApiKeyButton /> : undefined
 
   const { table } = useDataTable({
     data: apiKeys,
@@ -344,10 +347,12 @@ export function ApiKeysTable() {
       columns={columns}
       isLoading={isLoading}
       isFetching={isFetching}
-      emptyTitle={t('No API Keys Found')}
-      emptyDescription={t(
-        'No API keys available. Create your first API key to get started.'
-      )}
+      className='keys-data-table'
+      tableClassName='rounded-xl border-border'
+      emptyTitle={emptyTitle}
+      emptyDescription={emptyDescription}
+      emptyIcon={<KeyRound className='size-6' aria-hidden='true' />}
+      emptyAction={emptyAction}
       skeletonKeyPrefix='api-keys-skeleton'
       applyHeaderSize
       toolbarProps={{
@@ -372,7 +377,14 @@ export function ApiKeysTable() {
         ],
       }}
       mobile={
-        <ApiKeysMobileList table={table} isLoading={isLoading} now={now} />
+        <ApiKeysMobileList
+          table={table}
+          isLoading={isLoading}
+          now={now}
+          emptyTitle={emptyTitle}
+          emptyDescription={emptyDescription}
+          emptyAction={emptyAction}
+        />
       }
       getRowClassName={(row) =>
         isDisabledApiKeyRow(row.original) ? DISABLED_ROW_DESKTOP : undefined

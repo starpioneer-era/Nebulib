@@ -44,9 +44,9 @@ export function resolveThemeColor(cssVariable: string): string | undefined {
 }
 
 /**
- * Track a theme color token. The light/dark class on `<html>` and the theme
- * preset attribute on `<body>` are applied by provider effects that run after
- * this hook's, so the color is re-resolved when either attribute changes.
+ * Track a theme color token. Re-resolve it when the light/dark class or
+ * visual style on `<html>`, or the theme preset on `<body>`, changes. These
+ * attributes can be applied by provider effects after the hook first runs.
  */
 export function useThemeColor(cssVariable: string): string | undefined {
   const [color, setColor] = useState<string | undefined>()
@@ -58,7 +58,7 @@ export function useThemeColor(cssVariable: string): string | undefined {
     const observer = new MutationObserver(update)
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['class'],
+      attributeFilter: ['class', 'data-site-style'],
     })
     observer.observe(document.body, {
       attributes: true,

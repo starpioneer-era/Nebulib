@@ -31,7 +31,11 @@ import { PaymentConfirmDialog } from './components/dialogs/payment-confirm-dialo
 import { TransferDialog } from './components/dialogs/transfer-dialog'
 import { RechargeFormCard } from './components/recharge-form-card'
 import { SubscriptionPlansCard } from './components/subscription-plans-card'
+import { WalletOverview } from './components/wallet-overview'
 import { WalletStatsCard } from './components/wallet-stats-card'
+
+import '@/styles/site-design.css'
+import '@/styles/wallet-trial.css'
 import { DEFAULT_DISCOUNT_RATE, PAYMENT_TYPES } from './constants'
 import {
   useTopupInfo,
@@ -283,18 +287,19 @@ export function Wallet(props: WalletProps) {
   )
 
   return (
-    <>
+    <div className='site-design-surface wallet-ui-trial flex min-h-0 flex-1 flex-col'>
       <SectionPageLayout>
         <SectionPageLayout.Title>{t('Wallet')}</SectionPageLayout.Title>
         <SectionPageLayout.Content>
-          <div className='mx-auto flex w-full max-w-7xl flex-col gap-4 sm:gap-5'>
+          <div className='wallet-page-content mx-auto flex w-full max-w-7xl flex-col gap-4 sm:gap-5'>
+            <WalletOverview />
             <WalletStatsCard user={user} loading={userLoading} />
 
             <div
               className={
                 showSubscriptionPanel
-                  ? 'grid gap-4 xl:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] xl:items-start'
-                  : 'grid gap-4'
+                  ? 'wallet-funding-grid grid gap-4 xl:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] xl:items-start'
+                  : 'wallet-funding-grid grid gap-4'
               }
             >
               <div id='wallet-add-funds' className='scroll-mt-4'>
@@ -385,6 +390,6 @@ export function Wallet(props: WalletProps) {
         product={selectedCreemProduct}
         processing={creemProcessing}
       />
-    </>
+    </div>
   )
 }

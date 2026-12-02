@@ -16,74 +16,298 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Settings, Zap, BarChart3 } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { ArrowUpRight, Terminal } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { AnimateInView } from '@/components/animate-in-view'
+import { CopyButton } from '@/components/copy-button'
+import { Button } from '@/components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { useSiteStyle } from '@/context/site-style-provider'
+import { useStatus } from '@/hooks/use-status'
+
+import { getGatewayBaseUrl } from '../../lib/gateway-address'
+import { IntegrationStage } from './integration-stage'
 
 export function HowItWorks() {
   const { t } = useTranslation()
+  const { style } = useSiteStyle()
+  const { status } = useStatus()
+  const baseUrl = getGatewayBaseUrl(
+    status?.server_address,
+    window.location.origin
+  )
+  const requestUrl = `${baseUrl}/chat/completions`
+  const shellUrl = `'${requestUrl.replaceAll("'", "'\\''")}'`
+  const examples = [
+    {
+      id: 'curl',
+      label: 'cURL',
+      code: String.raw`curl ${shellUrl} \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "YOUR_MODEL",
+    "messages": [
+      { "role": "user", "content": "Hello!" }
+    ]
+  }'`,
+    },
+    {
+      id: 'python',
+      label: 'Python',
+      code: `import json
+import urllib.request
 
+request = urllib.request.Request(
+    ${JSON.stringify(requestUrl)},
+    headers={
+        "Authorization": "Bearer YOUR_API_KEY",
+        "Content-Type": "application/json",
+    },
+    data=json.dumps({
+        "model": "YOUR_MODEL",
+        "messages": [{"role": "user", "content": "Hello!"}],
+    }).encode("utf-8"),
+)
+with urllib.request.urlopen(request) as response:
+    print(json.load(response))`,
+    },
+    {
+      id: 'javascript',
+      label: 'JavaScript',
+      code: `const response = await fetch(
+  ${JSON.stringify(requestUrl)},
+  {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer YOUR_API_KEY",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: "YOUR_MODEL",
+      messages: [{ role: "user", content: "Hello!" }],
+    }),
+  },
+);
+console.log(await response.json());`,
+    },
+  ]
   const steps = [
     {
-      num: '1',
-      title: t('Configure'),
-      desc: t(
-        'Add your API keys, set up channels and configure access permissions'
-      ),
-      icon: <Settings className='size-6' strokeWidth={1.5} />,
+      number: '01',
+      title: t('Choose your model'),
+      description: t('Check model availability and pricing before you start.'),
+      to: '/pricing' as const,
+      action: t('Models & pricing'),
     },
     {
-      num: '2',
-      title: t('Connect'),
-      desc: t(
-        'Connect through OpenAI, Claude, Gemini, and other compatible API routes'
+      number: '02',
+      title: t('Check your balance'),
+      description: t(
+        'Review the model price and make sure your balance covers the request.'
       ),
-      icon: <Zap className='size-6' strokeWidth={1.5} />,
+      to: '/wallet' as const,
+      action: t('Open wallet'),
     },
     {
-      num: '3',
-      title: t('Monitor'),
-      desc: t('Track usage, costs and performance with real-time analytics'),
-      icon: <BarChart3 className='size-6' strokeWidth={1.5} />,
+      number: '03',
+      title: t('Create your API key'),
+      description: t('Generate a key in the console and keep it private.'),
+      to: '/keys' as const,
+      action: t('Manage API keys'),
     },
   ]
 
-  return (
-    <section className='border-border/40 relative z-10 border-t px-6 py-24 md:py-32'>
-      <div className='mx-auto max-w-6xl'>
-        <AnimateInView className='mb-16 text-center md:mb-20'>
-          <p className='text-muted-foreground mb-3 text-xs font-medium tracking-widest uppercase'>
-            {t('How It Works')}
-          </p>
-          <h2 className='text-2xl font-bold tracking-tight md:text-3xl'>
-            {t('Three steps to get started')}
-          </h2>
-        </AnimateInView>
+  const preparation = (
+    <ol className='integration-steps'>
+      {steps.map((step) => (
+        <li key={step.number}>
+          <span className='step-number'>{step.number}</span>
+          <div>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+            <Link className='guide-link' to={step.to}>
+              {step.action}
+              <ArrowUpRight aria-hidden='true' />
+            </Link>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
 
-        <div className='grid gap-8 md:grid-cols-3 md:gap-12'>
-          {steps.map((step, i) => (
-            <AnimateInView
-              key={step.num}
-              delay={i * 150}
-              animation='fade-up'
-              className='relative flex flex-col items-center text-center'
-            >
-              <div className='relative mb-6'>
-                <div className='text-muted-foreground border-border/50 bg-muted/30 flex size-16 items-center justify-center rounded-2xl border transition-colors'>
-                  {step.icon}
-                </div>
-                <div className='bg-foreground text-background absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full text-xs font-bold'>
-                  {step.num}
-                </div>
-              </div>
-              <h3 className='mb-2 text-base font-semibold'>{step.title}</h3>
-              <p className='text-muted-foreground max-w-[240px] text-sm leading-relaxed'>
-                {step.desc}
-              </p>
-            </AnimateInView>
+  const gatewayAddress = (
+    <>
+      <div className='base-url-label'>
+        <span>{t('API base URL')}</span>
+        <CopyButton value={baseUrl} aria-label={t('Copy API base URL')} />
+      </div>
+      <code className='client-base-url'>{baseUrl}</code>
+    </>
+  )
+
+  const requestWindow = (
+    <div className='request-window'>
+      <div className='request-window-top'>
+        <Terminal size={16} aria-hidden='true' />
+        <span className='mono-label'>{t('Request template')}</span>
+      </div>
+      <Tabs defaultValue='curl' className='request-examples'>
+        <TabsList
+          className='request-tabs'
+          aria-label={t('API example language')}
+        >
+          {examples.map((example) => (
+            <TabsTrigger key={example.id} value={example.id}>
+              {example.label}
+            </TabsTrigger>
           ))}
+        </TabsList>
+        {examples.map((example) => (
+          <TabsContent key={example.id} value={example.id}>
+            <div className='request-code-label'>
+              <span>{example.label}</span>
+              <CopyButton
+                value={example.code}
+                aria-label={t('Copy to clipboard')}
+              />
+            </div>
+            <pre tabIndex={0} aria-label={t('Request template')}>
+              <code>{example.code}</code>
+            </pre>
+          </TabsContent>
+        ))}
+      </Tabs>
+      <p className='request-note'>
+        {t(
+          'Replace YOUR_API_KEY and YOUR_MODEL before running. Run code on your server and keep the key private.'
+        )}
+      </p>
+    </div>
+  )
+
+  return (
+    <section
+      id='get-connected'
+      tabIndex={-1}
+      className='landing-section integration-section'
+      aria-labelledby='integration-title'
+    >
+      <div className='landing-shell'>
+        <div className='section-heading'>
+          <div>
+            <p className='section-kicker'>{t('Quickstart')}</p>
+            <h2 id='integration-title'>
+              {t('Start with your first API request')}
+            </h2>
+          </div>
+          <p className='section-intro'>
+            {style === 'professional'
+              ? t(
+                  'Choose a model, create an API key, and connect your application with the code example.'
+                )
+              : t(
+                  'Choose a model, check your balance, and create a key. Then use the API example or configure a compatible client.'
+                )}
+          </p>
         </div>
+        {style === 'professional' ? (
+          <Tabs defaultValue='application' className='integration-journeys'>
+            <IntegrationStage>
+              <div className='integration-workbench'>
+                <TabsList
+                  className='integration-journey-tabs'
+                  aria-label={t('Choose how to get started')}
+                >
+                  <TabsTrigger value='application'>
+                    {t('Connect your application')}
+                  </TabsTrigger>
+                  <TabsTrigger value='client'>
+                    {t('Connect an AI client')}
+                  </TabsTrigger>
+                </TabsList>
+                <TabsContent
+                  value='application'
+                  keepMounted
+                  className='integration-journey-panel'
+                >
+                  {requestWindow}
+                </TabsContent>
+                <TabsContent
+                  value='client'
+                  className='integration-journey-panel'
+                >
+                  <div className='client-connection-guide'>
+                    <header>
+                      <h3>{t('Client setup')}</h3>
+                      <p>
+                        {t(
+                          'For clients using the OpenAI-compatible protocol, enter the base URL below, your own API key, and a model from the catalog.'
+                        )}
+                      </p>
+                    </header>
+                    <div className='client-address-guide'>{gatewayAddress}</div>
+                    <dl className='client-connection-fields'>
+                      <div>
+                        <dt>{t('API Key')}</dt>
+                        <dd>
+                          <code>YOUR_API_KEY</code>
+                          <p>
+                            {t(
+                              'Generate a key in the console and keep it private.'
+                            )}
+                          </p>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>{t('Model name')}</dt>
+                        <dd>
+                          <code>YOUR_MODEL</code>
+                          <p>
+                            {t(
+                              'Use the exact model name shown in the catalog.'
+                            )}
+                          </p>
+                        </dd>
+                      </div>
+                    </dl>
+                    <div className='client-connection-next'>
+                      <p>
+                        {t(
+                          'Available features depend on both the client and the selected model.'
+                        )}
+                      </p>
+                      <Button
+                        variant='outline'
+                        render={<Link to='/docs' hash='clients' />}
+                      >
+                        {t('View client setup')}
+                        <ArrowUpRight aria-hidden='true' />
+                      </Button>
+                    </div>
+                  </div>
+                </TabsContent>
+              </div>
+            </IntegrationStage>
+          </Tabs>
+        ) : (
+          <div className='integration-grid'>
+            <div className='integration-preparation'>
+              {preparation}
+              <div className='client-setup'>
+                <h3>{t('Connect an AI client')}</h3>
+                <p>
+                  {t(
+                    'For clients using the OpenAI-compatible protocol, enter the base URL below, your own API key, and a model from the catalog.'
+                  )}
+                </p>
+                {gatewayAddress}
+              </div>
+            </div>
+            {requestWindow}
+          </div>
+        )}
       </div>
     </section>
   )

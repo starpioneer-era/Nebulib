@@ -38,6 +38,7 @@ import {
   sideDrawerFormClassName,
   sideDrawerHeaderClassName,
 } from '@/components/drawer-layout'
+import { SiteStyleSwitcher } from '@/components/site-style-switcher'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -50,6 +51,7 @@ import {
 } from '@/components/ui/sheet'
 import { useDirection } from '@/context/direction-provider'
 import { type Collapsible, useLayout } from '@/context/layout-provider'
+import { useSiteStyle } from '@/context/site-style-provider'
 import { useThemeCustomization } from '@/context/theme-customization-provider'
 import { useTheme } from '@/context/theme-provider'
 import {
@@ -74,6 +76,7 @@ export function ConfigDrawer() {
   const { resetTheme } = useTheme()
   const { resetLayout } = useLayout()
   const { resetCustomization } = useThemeCustomization()
+  const { setStyle } = useSiteStyle()
 
   const handleReset = () => {
     setOpen(true)
@@ -81,6 +84,7 @@ export function ConfigDrawer() {
     resetTheme()
     resetLayout()
     resetCustomization()
+    if (import.meta.env.DEV) setStyle('professional')
   }
 
   return (
@@ -115,6 +119,17 @@ export function ConfigDrawer() {
           <LayoutConfig />
           <ContentLayoutConfig />
           <DirConfig />
+          {import.meta.env.DEV && (
+            <section aria-label={t('Development preview')}>
+              <SectionTitle title={t('Development preview')} />
+              <p className='text-muted-foreground mb-3 text-sm'>
+                {t(
+                  'Preview experimental visual styles in this development build.'
+                )}
+              </p>
+              <SiteStyleSwitcher />
+            </section>
+          )}
         </div>
         <SheetFooter className={sideDrawerFooterClassName('grid-cols-1')}>
           <Button

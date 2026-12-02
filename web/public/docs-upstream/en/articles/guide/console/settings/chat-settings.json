@@ -1,0 +1,4 @@
+{
+  "content": "Here you can configure NewAPI's chat integration, using the following variables:\n\n- `{key}`: Replaced with the key\n- `{address}`: Replaced with the server address (without / and /v1 at the end)\n\n![Chat Settings](https://docs.newapi.pro/assets/guide/chat-setting.png)\n",
+  "notes": []
+}

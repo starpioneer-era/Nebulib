@@ -17,9 +17,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import {
-  BarChartIcon,
   CodeSquareIcon,
-  GraduationCapIcon,
+  Languages,
+  Mail,
   MessageSquarePlusIcon,
   NotepadTextIcon,
 } from 'lucide-react'
@@ -31,53 +31,61 @@ type PlaygroundEmptyStateProps = {
   onSelectPrompt: (prompt: string) => void
 }
 
-const starterPrompts = [
-  { icon: BarChartIcon, text: 'Analyze data' },
-  { icon: NotepadTextIcon, text: 'Summarize text' },
-  { icon: CodeSquareIcon, text: 'Code' },
-  { icon: GraduationCapIcon, text: 'Get advice' },
-]
-
-export function PlaygroundEmptyState({
-  onSelectPrompt,
-}: PlaygroundEmptyStateProps) {
+export function PlaygroundEmptyState(props: PlaygroundEmptyStateProps) {
   const { t } = useTranslation()
+  const examples = [
+    {
+      icon: NotepadTextIcon,
+      label: t('Summarize text'),
+      prompt: t(`Summarize the following text in three key points:
+
+[Paste your text here]`),
+    },
+    {
+      icon: CodeSquareIcon,
+      label: t('Code'),
+      prompt: t(`Explain what this code does and suggest improvements:
+
+[Paste your code here]`),
+    },
+    {
+      icon: Languages,
+      label: t('Translate text'),
+      prompt:
+        t(`Translate the following text into English while preserving its meaning:
+
+[Paste your text here]`),
+    },
+    {
+      icon: Mail,
+      label: t('Write an email'),
+      prompt: t(`Write a short, polite reply to this email:
+
+[Paste the email here]`),
+    },
+  ]
 
   return (
-    <div className='flex min-h-[min(520px,calc(100svh-18rem))] items-center justify-center px-1 py-8 md:py-12'>
-      <div className='grid w-full max-w-2xl gap-5 text-center'>
-        <div className='bg-muted/50 text-muted-foreground mx-auto flex size-11 items-center justify-center rounded-xl border'>
-          <MessageSquarePlusIcon className='size-5' aria-hidden='true' />
-        </div>
-
-        <div className='grid gap-2'>
-          <h2 className='text-xl font-semibold tracking-tight text-balance md:text-2xl'>
-            {t('Start a playground chat')}
-          </h2>
-          <p className='text-muted-foreground mx-auto max-w-lg text-sm leading-6 text-balance'>
-            {t(
-              'Test a model with a starter prompt, or write your own request below.'
-            )}
-          </p>
-        </div>
-
-        <div className='grid gap-2 sm:grid-cols-2'>
-          {starterPrompts.map(({ icon: Icon, text }) => {
-            const prompt = t(text)
-
-            return (
-              <Button
-                className='h-auto min-h-11 justify-start gap-2 px-3 py-2.5 text-left whitespace-normal'
-                key={text}
-                onClick={() => onSelectPrompt(prompt)}
-                variant='outline'
-              >
-                <Icon className='text-muted-foreground size-4' />
-                <span>{prompt}</span>
-              </Button>
-            )
-          })}
-        </div>
+    <div className='playground-empty-state'>
+      <div className='playground-empty-icon' aria-hidden='true'>
+        <MessageSquarePlusIcon size={24} />
+      </div>
+      <h2>{t('Start a playground chat')}</h2>
+      <p>
+        {t('Select an example to fill the input, then edit it before sending.')}
+      </p>
+      <div className='playground-examples'>
+        {examples.map((example) => (
+          <Button
+            key={example.label}
+            variant='outline'
+            className='playground-example'
+            onClick={() => props.onSelectPrompt(example.prompt)}
+          >
+            <example.icon size={18} aria-hidden='true' />
+            <span>{example.label}</span>
+          </Button>
+        ))}
       </div>
     </div>
   )

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 190" fill="none">
+  <defs>
+    <linearGradient id="silver" x1="642" y1="45" x2="667" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eaf5ff"/><stop offset=".23" stop-color="#8eafcd"/><stop offset=".49" stop-color="#faffff"/><stop offset=".7" stop-color="#b8d1e6"/><stop offset="1" stop-color="#f9fdff"/>
+    </linearGradient>
+    <linearGradient id="light" x1="750" y1="0" x2="492" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9ad6ff"/><stop offset=".38" stop-color="#5daaf4"/><stop offset=".65" stop-color="#b9edff"/><stop offset="1" stop-color="#5597e3"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".16" stop-color="#fff" stop-opacity=".8"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="ends"><rect width="1000" height="190" fill="url(#fade)"/></mask>
+    <filter id="shadow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+    <path id="outer" d="M765 0V22C765 70 737 99 687 99H593C551 99 520 124 520 166V190"/>
+    <path id="middle" d="M742 0V18C742 60 715 83 673 83H578C532 83 500 118 500 163V190"/>
+    <path id="inner" d="M719 0V14C719 47 696 67 661 67H565C515 67 480 105 480 158V190"/>
+  </defs>
+  <g mask="url(#ends)" stroke-linecap="round">
+    <g stroke="#709ac2" stroke-width="12" opacity=".15" filter="url(#shadow)" transform="translate(0 5)">
+      <use href="#outer"/><use href="#middle"/><use href="#inner"/>
+    </g>
+    <g stroke="#d5e4f0" stroke-width="10"><use href="#outer"/><use href="#middle"/><use href="#inner"/></g>
+    <g stroke="url(#silver)" stroke-width="8"><use href="#outer"/><use href="#middle"/><use href="#inner"/></g>
+    <g stroke="url(#light)" stroke-width="2" opacity=".8"><use href="#outer"/><use href="#middle"/><use href="#inner"/></g>
+    <g stroke="#fff" stroke-width=".8" transform="translate(-1 -1)"><use href="#outer"/><use href="#middle"/><use href="#inner"/></g>
+  </g>
+</svg>

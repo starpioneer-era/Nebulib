@@ -1,0 +1,164 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+.keys-ui-trial .keys-workspace {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.keys-ui-trial .keys-page-description {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.keys-ui-trial .keys-connection-guide {
+  flex-shrink: 0;
+  min-width: 0;
+  padding: 3px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+.keys-ui-trial .keys-connection-guide [data-slot='accordion-trigger'] {
+  align-items: center;
+  min-height: 42px;
+  padding-inline: 0;
+  gap: 10px;
+  font-size: 13px;
+}
+.keys-ui-trial .keys-guide-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--border);
+}
+.keys-ui-trial .keys-guide-step {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 8px;
+  align-content: start;
+  align-items: start;
+  min-width: 0;
+}
+.keys-ui-trial .keys-guide-step h3 {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 550;
+}
+.keys-ui-trial .keys-guide-icon {
+  display: block;
+  grid-column: 1;
+  grid-row: 1;
+  margin-top: 3px;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--primary);
+}
+.keys-ui-trial .keys-guide-step p {
+  grid-column: 1 / -1;
+  margin-bottom: 10px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.keys-ui-trial .keys-guide-address {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  background: var(--background);
+}
+.keys-ui-trial .keys-guide-address code {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.keys-ui-trial .keys-guide-step a {
+  grid-column: 1 / -1;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 12px;
+  text-decoration: none;
+}
+.keys-ui-trial .keys-list-section {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 360px;
+  min-width: 0;
+}
+.keys-ui-trial .keys-list-heading {
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 550;
+}
+.keys-ui-trial .keys-list-content {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.keys-ui-trial [data-slot='table-head'] {
+  font-size: 11px;
+}
+.keys-ui-trial [data-slot='table-row']:hover {
+  background-color: #c5f27706;
+}
+@media (max-width: 767px) {
+  .keys-ui-trial .keys-workspace {
+    gap: 16px;
+  }
+  .keys-ui-trial .keys-connection-guide {
+    padding-inline: 14px;
+  }
+  .keys-ui-trial .keys-guide-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .keys-ui-trial .keys-guide-step + .keys-guide-step {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .keys-ui-trial .keys-list-section {
+    min-height: 380px;
+  }
+}
+
+.keys-ui-trial .keys-guide-step > [role='status'] {
+  grid-column: 1 / -1;
+}

@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark *, :root:has(.console-ui-trial, .rankings-ui-trial) *):where(:root:not([data-site-style='cartoon'], [data-site-style='professional']) *));
 
 @theme inline {
   --font-sans: var(--font-ui-sans);

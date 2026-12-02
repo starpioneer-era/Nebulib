@@ -1,0 +1,156 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+/* Keep portal controls and canvas color probes on the console palette too. */
+:root:has(.console-ui-trial),
+:root:has(.console-ui-trial) body,
+:root:has(.console-ui-trial) body[data-theme-preset],
+.console-ui-trial {
+  --success: #86d8a4;
+  --success-foreground: #12251a;
+  --warning: #f2c572;
+  --warning-foreground: #2d210d;
+  --destructive: #ff9292;
+  --destructive-foreground: #301313;
+  --info: #86bfff;
+  --info-foreground: #11263b;
+  --chart-1: #c5f277;
+  --chart-2: #70d9c4;
+  --chart-3: #8eb4ff;
+  --chart-4: #d3a3f1;
+  --chart-5: #efbd72;
+  --overview-accent-1: #c5f277;
+  --overview-accent-2: #70d9c4;
+  --overview-accent-3: #8eb4ff;
+}
+
+.console-ui-trial > header {
+  background: var(--sidebar);
+  border-bottom: 1px solid var(--border);
+}
+.console-ui-trial > header > div {
+  padding-inline: 20px;
+}
+.console-ui-trial [data-slot='sidebar-inner'] {
+  background: var(--sidebar);
+}
+.console-ui-trial [data-slot='sidebar-inset'] {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: none;
+  background: var(--background);
+}
+.console-ui-trial [data-slot='sidebar-group-label'] {
+  color: var(--muted-foreground);
+  letter-spacing: 0.08em;
+}
+/* The body selector also covers the mobile sidebar, which is portalled. */
+:root:has(.console-ui-trial) [data-slot='sidebar-menu-button'],
+:root:has(.console-ui-trial) [data-slot='sidebar-menu-sub-button'] {
+  border-radius: 6px;
+}
+:root:has(.console-ui-trial)
+  [data-slot='sidebar-menu-button'][data-active='true'],
+:root:has(.console-ui-trial)
+  [data-slot='sidebar-menu-sub-button'][data-active='true'] {
+  color: var(--primary);
+  background: #c5f27712;
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+.console-ui-trial [data-slot='section-page-header'] {
+  padding: 22px 24px 18px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.console-ui-trial [data-slot='section-page-header'] h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+.console-ui-trial [data-slot='section-page-content'] {
+  padding-inline: 24px;
+  padding-bottom: 20px;
+}
+.console-ui-trial [data-slot='section-page-footer'] {
+  background: var(--card);
+  padding-inline: 24px;
+}
+.console-ui-trial [data-slot='card'] {
+  border-color: var(--border);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.console-ui-trial
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='select-trigger']
+  ) {
+  background-color: var(--card);
+  border-radius: 6px;
+}
+.console-ui-trial [data-slot='table-header'] {
+  background: var(--card);
+}
+.console-ui-trial [data-slot='table-head'] {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+.console-ui-trial [data-slot='table-row'][data-state='selected'] {
+  background: #c5f2770d;
+}
+.console-ui-trial [data-slot='tabs-list'][data-variant='default'] {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.console-ui-trial [data-slot='tabs-trigger'][data-active] {
+  color: var(--primary);
+}
+.console-ui-trial
+  [data-slot='tabs-list'][data-variant='default']
+  [data-slot='tabs-trigger'][data-active] {
+  background: var(--accent);
+}
+.console-ui-trial [data-slot='tabs-trigger'][data-active]::after {
+  background: var(--primary);
+}
+.console-ui-trial [data-slot='empty'] {
+  border-color: var(--border);
+}
+@media (max-width: 767px) {
+  .console-ui-trial > header > div {
+    padding-inline: 10px;
+  }
+  .console-ui-trial [data-slot='sidebar-inset'] {
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .console-ui-trial [data-slot='section-page-header'] {
+    padding: 16px 14px 14px;
+    margin-bottom: 8px;
+  }
+  .console-ui-trial [data-slot='section-page-header'] h2 {
+    font-size: 19px;
+  }
+  .console-ui-trial [data-slot='section-page-content'],
+  .console-ui-trial [data-slot='section-page-footer'] {
+    padding-inline: 14px;
+  }
+}

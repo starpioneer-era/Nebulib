@@ -1,0 +1,27 @@
+{
+  "revision": "7a51d8d6aa72f15f9fff8d1eb46e83d2a88075e2",
+  "locales": {
+    "zh": {
+      "pages": 314,
+      "groups": 42,
+      "apiPages": 201
+    },
+    "en": {
+      "pages": 314,
+      "groups": 42,
+      "apiPages": 201
+    }
+  },
+  "notes": [
+    {
+      "lang": "zh",
+      "id": "support/community-interaction",
+      "note": "社区问卷需要在原版文档站点完成。"
+    },
+    {
+      "lang": "en",
+      "id": "support/community-interaction",
+      "note": "Complete the community questionnaire on the original documentation site."
+    }
+  ]
+}

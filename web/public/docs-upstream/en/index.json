@@ -1,0 +1,2458 @@
+{
+  "revision": "7a51d8d6aa72f15f9fff8d1eb46e83d2a88075e2",
+  "repository": "https://github.com/QuantumNous/new-api-docs-v1",
+  "license": "CC0-1.0",
+  "defaultId": "index",
+  "groups": [
+    {
+      "id": "guide",
+      "title": "User Guide",
+      "pages": [
+        {
+          "id": "index",
+          "title": "Quick Start",
+          "description": "Deploy New API, configure model channels and tokens, and make your first AI API call.",
+          "file": "articles/index.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs"
+        },
+        {
+          "id": "guide/wiki/basic-concepts/project-introduction",
+          "title": "Project Introduction",
+          "description": "Learn about New API, an AI API gateway and usage management system for legally authorized scenarios.",
+          "file": "articles/guide/wiki/basic-concepts/project-introduction.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/wiki/basic-concepts/project-introduction"
+        },
+        {
+          "id": "guide/wiki/basic-concepts/features-introduction",
+          "title": "Features Description",
+          "description": "",
+          "file": "articles/guide/wiki/basic-concepts/features-introduction.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/wiki/basic-concepts/features-introduction"
+        },
+        {
+          "id": "guide/wiki/basic-concepts/technical-architecture",
+          "title": "Technical Architecture",
+          "description": "",
+          "file": "articles/guide/wiki/basic-concepts/technical-architecture.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/wiki/basic-concepts/technical-architecture"
+        },
+        {
+          "id": "guide/wiki/basic-concepts/analytics-setup",
+          "title": "Analytics Tool Setup Guide",
+          "description": "",
+          "file": "articles/guide/wiki/basic-concepts/analytics-setup.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/wiki/basic-concepts/analytics-setup"
+        },
+        {
+          "id": "guide/wiki/basic-concepts/performance-analysis",
+          "title": "Performance Analysis Setup Guide",
+          "description": "",
+          "file": "articles/guide/wiki/basic-concepts/performance-analysis.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/wiki/basic-concepts/performance-analysis"
+        },
+        {
+          "id": "guide/wiki/changelog",
+          "title": "Changelog",
+          "description": "",
+          "file": "articles/guide/wiki/changelog.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/wiki/changelog"
+        },
+        {
+          "id": "guide/feature-guide",
+          "title": "Feature Guide Overview",
+          "description": "The New API Feature Guide is organized into three sections covering user features, administration, and system settings.",
+          "file": "articles/guide/feature-guide.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide"
+        },
+        {
+          "id": "guide/about",
+          "title": "About",
+          "description": "",
+          "file": "articles/guide/about.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/about"
+        },
+        {
+          "id": "guide/document",
+          "title": "Documentation",
+          "description": "",
+          "file": "articles/guide/document.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/document"
+        },
+        {
+          "id": "guide/home",
+          "title": "Home",
+          "description": "",
+          "file": "articles/guide/home.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/home"
+        },
+        {
+          "id": "guide/pricing",
+          "title": "Pricing",
+          "description": "",
+          "file": "articles/guide/pricing.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/pricing"
+        },
+        {
+          "id": "guide/console/dashboard",
+          "title": "Dashboard",
+          "description": "",
+          "file": "articles/guide/console/dashboard.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/dashboard"
+        },
+        {
+          "id": "guide/console/api-token",
+          "title": "API Tokens",
+          "description": "",
+          "file": "articles/guide/console/api-token.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/api-token"
+        },
+        {
+          "id": "guide/console/channel-management",
+          "title": "Channels",
+          "description": "",
+          "file": "articles/guide/console/channel-management.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/channel-management"
+        },
+        {
+          "id": "guide/console/chat",
+          "title": "Chat",
+          "description": "",
+          "file": "articles/guide/console/chat.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/chat"
+        },
+        {
+          "id": "guide/console/playground",
+          "title": "Playground",
+          "description": "",
+          "file": "articles/guide/console/playground.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/playground"
+        },
+        {
+          "id": "guide/console/usage-log",
+          "title": "Usage Logs",
+          "description": "",
+          "file": "articles/guide/console/usage-log.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/usage-log"
+        },
+        {
+          "id": "guide/console/drawing-log",
+          "title": "Drawing Log",
+          "description": "",
+          "file": "articles/guide/console/drawing-log.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/drawing-log"
+        },
+        {
+          "id": "guide/console/task-log",
+          "title": "Task Logs",
+          "description": "",
+          "file": "articles/guide/console/task-log.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/task-log"
+        },
+        {
+          "id": "guide/console/user-management",
+          "title": "User Management",
+          "description": "",
+          "file": "articles/guide/console/user-management.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/user-management"
+        },
+        {
+          "id": "guide/console/redeem-code-management",
+          "title": "Redemption Codes",
+          "description": "",
+          "file": "articles/guide/console/redeem-code-management.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/redeem-code-management"
+        },
+        {
+          "id": "guide/console/wallet",
+          "title": "Wallet",
+          "description": "",
+          "file": "articles/guide/console/wallet.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/wallet"
+        },
+        {
+          "id": "guide/console/profile",
+          "title": "Personal Settings",
+          "description": "",
+          "file": "articles/guide/console/profile.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/profile"
+        },
+        {
+          "id": "guide/console/settings/system-settings",
+          "title": "System Settings",
+          "description": "",
+          "file": "articles/guide/console/settings/system-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/settings/system-settings"
+        },
+        {
+          "id": "guide/console/settings/model-settings",
+          "title": "Model-Related Settings",
+          "description": "",
+          "file": "articles/guide/console/settings/model-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/settings/model-settings"
+        },
+        {
+          "id": "guide/console/settings/rate-settings",
+          "title": "Ratio Settings",
+          "description": "",
+          "file": "articles/guide/console/settings/rate-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/settings/rate-settings"
+        },
+        {
+          "id": "guide/console/settings/rate-limit-settings",
+          "title": "Rate Limit Settings",
+          "description": "",
+          "file": "articles/guide/console/settings/rate-limit-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/settings/rate-limit-settings"
+        },
+        {
+          "id": "guide/console/settings/dashboard-settings",
+          "title": "Data Dashboard",
+          "description": "",
+          "file": "articles/guide/console/settings/dashboard-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/settings/dashboard-settings"
+        },
+        {
+          "id": "guide/console/settings/chat-settings",
+          "title": "Chat Settings",
+          "description": "",
+          "file": "articles/guide/console/settings/chat-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/settings/chat-settings"
+        },
+        {
+          "id": "guide/console/settings/drawing-settings",
+          "title": "Drawing Settings",
+          "description": "",
+          "file": "articles/guide/console/settings/drawing-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/settings/drawing-settings"
+        },
+        {
+          "id": "guide/console/settings/payment-settings",
+          "title": "Payment Settings",
+          "description": "",
+          "file": "articles/guide/console/settings/payment-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/settings/payment-settings"
+        },
+        {
+          "id": "guide/console/settings/operation-settings",
+          "title": "Operational Settings",
+          "description": "",
+          "file": "articles/guide/console/settings/operation-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/settings/operation-settings"
+        },
+        {
+          "id": "guide/console/settings/other-settings",
+          "title": "Other Settings",
+          "description": "",
+          "file": "articles/guide/console/settings/other-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/console/settings/other-settings"
+        },
+        {
+          "id": "guide/wiki/project-records/changelog",
+          "title": "Changelog",
+          "description": "",
+          "file": "articles/guide/wiki/project-records/changelog.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/wiki/project-records/changelog"
+        }
+      ]
+    },
+    {
+      "id": "guide/feature-guide/user",
+      "title": "User Guide / User Guide",
+      "pages": [
+        {
+          "id": "guide/feature-guide/user/quick-start",
+          "title": "Quick Start",
+          "description": "Follow the shortest path from signing up and logging in to adding quota, creating an API key, sending your first request, and checking the charge in Usage Logs. This guide also introduces the console's top bar and sidebar.",
+          "file": "articles/guide/feature-guide/user/quick-start.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/quick-start"
+        },
+        {
+          "id": "guide/feature-guide/user/auth",
+          "title": "Registration and Login",
+          "description": "Create an account, log in with a username and password, a third-party account, or a Passkey, complete login verification, and reset a forgotten password by email.",
+          "file": "articles/guide/feature-guide/user/auth.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/auth"
+        },
+        {
+          "id": "guide/feature-guide/user/playground",
+          "title": "Playground",
+          "description": "Select a group and model, adjust request parameters, and chat with the model in your browser to evaluate its responses. Find the API base URL, authentication details, SDK examples, and supported endpoints.",
+          "file": "articles/guide/feature-guide/user/playground.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/playground"
+        },
+        {
+          "id": "guide/feature-guide/user/chat-apps",
+          "title": "Chat",
+          "description": "Quickly import your New API configuration into a variety of AI chat apps",
+          "file": "articles/guide/feature-guide/user/chat-apps.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/chat-apps"
+        },
+        {
+          "id": "guide/feature-guide/user/overview",
+          "title": "Overview",
+          "description": "Check your account quota, usage, and request count. Follow the setup guide and run the example command to make your first API call. View announcements, API information, FAQs, and uptime status configured by your administrator.",
+          "file": "articles/guide/feature-guide/user/overview.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/overview"
+        },
+        {
+          "id": "guide/feature-guide/user/dashboard",
+          "title": "Data Dashboard",
+          "description": "View model call counts, Token usage, and Quota consumption by time range, see how calls are routed across API keys, Groups, and models, and set the default chart views.",
+          "file": "articles/guide/feature-guide/user/dashboard.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/dashboard"
+        },
+        {
+          "id": "guide/feature-guide/user/token",
+          "title": "API Keys",
+          "description": "Create, copy, and manage API keys for calling models. Set quota and expiration limits, restrict models and IP addresses, and import keys into clients such as CC Switch in one click.",
+          "file": "articles/guide/feature-guide/user/token.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/token"
+        },
+        {
+          "id": "guide/feature-guide/user/log",
+          "title": "Usage Logs",
+          "description": "View usage and charges for each model call, along with Quota changes from top-ups, refunds, and other transactions. Filter and export records, and verify charges in the billing details.",
+          "file": "articles/guide/feature-guide/user/log.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/log"
+        },
+        {
+          "id": "guide/feature-guide/user/audit-log",
+          "title": "Audit Logs",
+          "description": "Review account activity such as sign-ins, security changes, API key operations, and access token operations. Check the time, source, and outcome of each action.",
+          "file": "articles/guide/feature-guide/user/audit-log.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/audit-log"
+        },
+        {
+          "id": "guide/feature-guide/user/task-log",
+          "title": "Task Logs",
+          "description": "View the status, progress, results, and failure reasons for asynchronous tasks such as video and music generation, as well as Midjourney image generation tasks. Learn about timeout and refund rules.",
+          "file": "articles/guide/feature-guide/user/task-log.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/task-log"
+        },
+        {
+          "id": "guide/feature-guide/user/wallet",
+          "title": "Wallet",
+          "description": "View your balance and usage, add funds online or redeem quota, purchase subscription plans and choose a billing preference, transfer referral rewards, and view your order history.",
+          "file": "articles/guide/feature-guide/user/wallet.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/wallet"
+        },
+        {
+          "id": "guide/feature-guide/user/personal-setting",
+          "title": "Personal Profile",
+          "description": "View account information and usage, configure notification methods and preferences, set the interface language, choose which pages appear in the left sidebar, and check in daily to earn quota.",
+          "file": "articles/guide/feature-guide/user/personal-setting.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/personal-setting"
+        },
+        {
+          "id": "guide/feature-guide/user/security",
+          "title": "Security & Access",
+          "description": "Change your password, link your email address and third-party accounts, enable two-step verification and Passkey, manage login sessions and access tokens, choose whether to log IP addresses, or delete your account.",
+          "file": "articles/guide/feature-guide/user/security.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/security"
+        },
+        {
+          "id": "guide/feature-guide/user/pricing",
+          "title": "Model Marketplace and Leaderboard",
+          "description": "Browse the models available on this site and their prices, view model performance and API examples, and see how models and providers rank by usage.",
+          "file": "articles/guide/feature-guide/user/pricing.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/pricing"
+        },
+        {
+          "id": "guide/feature-guide/user/faq",
+          "title": "Frequently Asked Questions",
+          "description": "Find causes and solutions for issues that span multiple pages, including request failures, quota and charges, accounts and sign-in, and interface and display issues. Look up an issue by the exact message or by what you observe.",
+          "file": "articles/guide/feature-guide/user/faq.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/user/faq"
+        }
+      ]
+    },
+    {
+      "id": "guide/feature-guide/admin",
+      "title": "User Guide / Administrator Guide",
+      "pages": [
+        {
+          "id": "guide/feature-guide/admin/billing-expression",
+          "title": "Billing Expressions",
+          "description": "Root users can price models with billing expressions. This guide covers editors and presets, pricing parameters and usage variables, functions and syntax, request rules, cost estimation and request simulation, and the rules for pre-deduction, settlement, and validation on save.",
+          "file": "articles/guide/feature-guide/admin/billing-expression.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/admin/billing-expression"
+        },
+        {
+          "id": "guide/feature-guide/admin/channel",
+          "title": "Channel Management",
+          "description": "Configure channels for AI service providers, plugins, gateways, and custom routing. Manage credentials, models, groups, and routing policies.",
+          "file": "articles/guide/feature-guide/admin/channel.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/admin/channel"
+        },
+        {
+          "id": "guide/feature-guide/admin/model",
+          "title": "Model Management",
+          "description": "Manage model metadata, name matching, pricing, metadata and price synchronization, prefilled groups, providers, and io.net model deployments.",
+          "file": "articles/guide/feature-guide/admin/model.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/admin/model"
+        },
+        {
+          "id": "guide/feature-guide/admin/user",
+          "title": "User Management",
+          "description": "Manage user accounts, roles, groups, quotas, login bindings, security credentials, and subscriptions.",
+          "file": "articles/guide/feature-guide/admin/user.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/admin/user"
+        },
+        {
+          "id": "guide/feature-guide/admin/redemption",
+          "title": "Redemption Code Management",
+          "description": "Create, distribute, and maintain redemption codes for user quota, and safely remove invalid records.",
+          "file": "articles/guide/feature-guide/admin/redemption.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/admin/redemption"
+        },
+        {
+          "id": "guide/feature-guide/admin/subscription",
+          "title": "Subscription Management",
+          "description": "Create and maintain subscription plans, configure validity periods, quota reset cycles, group benefits, and payment methods, and manage whether plans are published.",
+          "file": "articles/guide/feature-guide/admin/subscription.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/admin/subscription"
+        },
+        {
+          "id": "guide/feature-guide/admin/system-info",
+          "title": "System Information",
+          "description": "Root users can monitor deployment instances, resource usage, node sync status, and cross-instance system tasks, and remove records for offline instances.",
+          "file": "articles/guide/feature-guide/admin/system-info.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/admin/system-info"
+        },
+        {
+          "id": "guide/feature-guide/admin/task-plugins",
+          "title": "Plugin Management",
+          "description": "Manage task, channel, and request processing plugins. View built-in plugins, upload plugins or install them from the marketplace, create plugin channels, and manage plugin enablement, versions, and channel bindings.",
+          "file": "articles/guide/feature-guide/admin/task-plugins.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/admin/task-plugins"
+        },
+        {
+          "id": "guide/feature-guide/admin/request-processing",
+          "title": "Request Processing",
+          "description": "Root can add request processing instances to inspect or modify requests before they are sent upstream. Select plugins and their scope, adjust execution order, run tests, and add instances to Channels.",
+          "file": "articles/guide/feature-guide/admin/request-processing.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/admin/request-processing"
+        }
+      ]
+    },
+    {
+      "id": "guide/feature-guide/system-settings",
+      "title": "User Guide / System Settings Guide",
+      "pages": [
+        {
+          "id": "guide/feature-guide/system-settings/system-setting",
+          "title": "System Settings Overview",
+          "description": "Learn how to access System Settings as Root, what the eight settings areas and their sections cover, how settings are saved and applied across instances, and how to handle sensitive settings and verify changes.",
+          "file": "articles/guide/feature-guide/system-settings/system-setting.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/system-settings/system-setting"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-site",
+          "title": "Site and Branding Settings",
+          "description": "Configure the site identity, public content, legal documents, system announcements, top navigation, and sidebar modules as Root.",
+          "file": "articles/guide/feature-guide/system-settings/settings-site.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/system-settings/settings-site"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-auth",
+          "title": "Authentication Configuration",
+          "description": "Root configuration for password sign-in and registration, email verification and domain restrictions, third-party OAuth, passkeys, Turnstile bot protection, custom OAuth, and password encryption in transit.",
+          "file": "articles/guide/feature-guide/system-settings/settings-auth.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/system-settings/settings-auth"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-billing",
+          "title": "Billing and Payment Configuration",
+          "description": "Configure quotas, currency display, model and group pricing, payment gateways, and check-in rewards. Learn what each setting does, how to save changes, and what determines when payments are credited.",
+          "file": "articles/guide/feature-guide/system-settings/settings-billing.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/system-settings/settings-billing"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-models",
+          "title": "Model Configuration",
+          "description": "Root configures global model behavior, provider protocol adapters, and io.net model deployment.",
+          "file": "articles/guide/feature-guide/system-settings/settings-models.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/system-settings/settings-models"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-request-policies",
+          "title": "Request Policy Configuration",
+          "description": "Configure session persistence, retry budgets, channel health checks, and auto-disable rules as Root. Learn how settings are saved together and how request decisions are logged.",
+          "file": "articles/guide/feature-guide/system-settings/settings-request-policies.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/system-settings/settings-request-policies"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-security",
+          "title": "Security and Limits Settings",
+          "description": "Root can configure model request rate limits, SSRF protection, and the maximum number of API keys per user.",
+          "file": "articles/guide/feature-guide/system-settings/settings-security.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/system-settings/settings-security"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-content",
+          "title": "Console Content Configuration",
+          "description": "Root users can configure console content, including Data Dashboard export, announcements, API addresses, FAQs, Uptime Kuma, chat presets, and drawing toggles.",
+          "file": "articles/guide/feature-guide/system-settings/settings-content.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/system-settings/settings-content"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-operations",
+          "title": "Operations Configuration",
+          "description": "Configure system modes, model performance metrics, email delivery (SMTP / Resend) and low-balance alerts, the Worker proxy, log maintenance and system task records, performance safeguards, and version checks as Root.",
+          "file": "articles/guide/feature-guide/system-settings/settings-operations.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/guide/feature-guide/system-settings/settings-operations"
+        }
+      ]
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "pages": [
+        {
+          "id": "installation",
+          "title": "Installation & Deployment",
+          "description": "Choose the deployment method that suits you",
+          "file": "articles/installation.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/installation"
+        },
+        {
+          "id": "installation/deployment-methods/docker-compose-installation",
+          "title": "Docker Compose Deployment",
+          "description": "",
+          "file": "articles/installation/deployment-methods/docker-compose-installation.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/installation/deployment-methods/docker-compose-installation"
+        },
+        {
+          "id": "installation/deployment-methods/docker-installation",
+          "title": "Docker Deployment",
+          "description": "",
+          "file": "articles/installation/deployment-methods/docker-installation.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/installation/deployment-methods/docker-installation"
+        },
+        {
+          "id": "installation/deployment-methods/1panel-installation",
+          "title": "1Panel Panel Deployment",
+          "description": "",
+          "file": "articles/installation/deployment-methods/1panel-installation.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/installation/deployment-methods/1panel-installation"
+        },
+        {
+          "id": "installation/deployment-methods/bt-docker-installation",
+          "title": "Deploying with Baota Panel",
+          "description": "",
+          "file": "articles/installation/deployment-methods/bt-docker-installation.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/installation/deployment-methods/bt-docker-installation"
+        },
+        {
+          "id": "installation/deployment-methods/cluster-deployment",
+          "title": "Cluster Deployment",
+          "description": "",
+          "file": "articles/installation/deployment-methods/cluster-deployment.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/installation/deployment-methods/cluster-deployment"
+        },
+        {
+          "id": "installation/deployment-methods/local-development",
+          "title": "Local Development and Deployment",
+          "description": "",
+          "file": "articles/installation/deployment-methods/local-development.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/installation/deployment-methods/local-development"
+        },
+        {
+          "id": "installation/config-maintenance/system-update",
+          "title": "System Update Guide",
+          "description": "",
+          "file": "articles/installation/config-maintenance/system-update.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/installation/config-maintenance/system-update"
+        },
+        {
+          "id": "installation/config-maintenance/environment-variables",
+          "title": "Environment Variable Configuration Guide",
+          "description": "",
+          "file": "articles/installation/config-maintenance/environment-variables.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/installation/config-maintenance/environment-variables"
+        },
+        {
+          "id": "installation/config-maintenance/docker-compose-yml",
+          "title": "Docker Compose Configuration Guide",
+          "description": "",
+          "file": "articles/installation/config-maintenance/docker-compose-yml.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/installation/config-maintenance/docker-compose-yml"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api",
+          "title": "API Reference",
+          "description": "New API Complete API Documentation",
+          "file": "articles/api.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api"
+        }
+      ]
+    },
+    {
+      "id": "api/management/auth",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/auth",
+          "title": "Authentication System Description (Auth)",
+          "description": "Description of backend management interface authentication methods and permission levels",
+          "file": "articles/api/management/auth.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/auth"
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "AI Applications",
+      "pages": [
+        {
+          "id": "apps",
+          "title": "AI Applications",
+          "description": "Supported AI applications and integration solutions",
+          "file": "articles/apps.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps"
+        },
+        {
+          "id": "apps/aionui",
+          "title": "AionUi - Free Open-Source Desktop Office Agent",
+          "description": "AionUi Tutorial — A free open-source desktop office agent supporting various AI agents like Gemini CLI, Claude Code, Codex, and more. Integrates with New API to enable multi-model workflows.",
+          "file": "articles/apps/aionui.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/aionui"
+        },
+        {
+          "id": "apps/aqbot",
+          "title": "AQBot - Local-First Desktop AI Workbench",
+          "description": "AQBot guide — connect this local-first desktop AI workbench to New API. Import with aqbot:// in one click, or configure OpenAI / Claude / Gemini protocols manually.",
+          "file": "articles/apps/aqbot.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/aqbot"
+        },
+        {
+          "id": "apps/cc-switch",
+          "title": "CC Switch - All-in-One AI CLI Management Tool",
+          "description": "CC Switch tutorial — a cross-platform tool for unified management of Claude Code, Codex & Gemini CLI provider configs, MCP servers, and system prompts. One-click import from New API.",
+          "file": "articles/apps/cc-switch.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/cc-switch"
+        },
+        {
+          "id": "apps/cherry-studio",
+          "title": "Cherry Studio - Desktop AI Client",
+          "description": "Cherry Studio Tutorial — Connecting the desktop AI client to New API, one-click API Key entry. Built-in 30+ professional AI assistants, covering various work scenarios.",
+          "file": "articles/apps/cherry-studio.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/cherry-studio"
+        },
+        {
+          "id": "apps/deepchat",
+          "title": "DeepChat - Commercial-Friendly Full-Featured AI Agent Client",
+          "description": "DeepChat guide — connect this open-source, commercial-friendly full-featured AI Agent client to New API and import DeepChat configuration with DeepLink in one click.",
+          "file": "articles/apps/deepchat.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/deepchat"
+        },
+        {
+          "id": "apps/fluent-read",
+          "title": "FluentRead - Open Source Translation Plugin",
+          "description": "FluentRead configuration guide — open-source browser translation plugin with 20+ engines and AI model support. Connect to New API for immersive bilingual reading.",
+          "file": "articles/apps/fluent-read.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/fluent-read"
+        },
+        {
+          "id": "apps/memoh",
+          "title": "Memoh - Containerized AI Agent Platform",
+          "description": "Memoh integration guide — Connect the self-hosted containerized AI agent platform to New API, creating AI bots with long-term memory for Telegram, Discord, Lark, QQ, WeChat, and more.",
+          "file": "articles/apps/memoh.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/memoh"
+        },
+        {
+          "id": "apps/openclaw",
+          "title": "OpenClaw - Self-hosted AI Assistant Platform",
+          "description": "OpenClaw Tutorial — Install OpenClaw, integrate New API, and quickly set up a self-hosted AI assistant. Open-source project, supporting multi-channel integration like Telegram, Discord, WhatsApp.",
+          "file": "articles/apps/openclaw.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/openclaw"
+        },
+        {
+          "id": "apps/langbot",
+          "title": "LangBot - Instant Messaging Bot Development Platform",
+          "description": "LangBot integration guide — build AI-powered chatbots for Feishu, DingTalk, Telegram, Discord, and more. Supports Knowledge Base, Agent, and MCP with New API.",
+          "file": "articles/apps/langbot.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/langbot"
+        },
+        {
+          "id": "apps/luna-translator",
+          "title": "LunaTranslator - Open Source GalGame Translator",
+          "description": "LunaTranslator Tutorial — An open-source GalGame / visual novel translator that supports HOOK, OCR, and AI translation engines. Integrates with New API to improve translation quality.",
+          "file": "articles/apps/luna-translator.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/luna-translator"
+        },
+        {
+          "id": "apps/astrbot",
+          "title": "AstrBot - Agent Chatbot",
+          "description": "AstrBot Configuration Tutorial — Integrating the open-source Agent chatbot platform with New API to inject AI capabilities into instant messaging platforms like QQ, Feishu, DingTalk, and WeChat Work.",
+          "file": "articles/apps/astrbot.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/astrbot"
+        },
+        {
+          "id": "apps/claude-code",
+          "title": "Claude Code",
+          "description": "Claude Code configuration guide — use Anthropic's terminal-based coding agent with New API. Supports code understanding, multi-file editing, and IDE integration.",
+          "file": "articles/apps/claude-code.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/claude-code"
+        },
+        {
+          "id": "apps/codex-cli",
+          "title": "OpenAI Codex CLI",
+          "description": "OpenAI Codex CLI Installation Tutorial — Install a terminal AI coding assistant on Windows, macOS, Linux, connecting to New API. Supports sandbox policies and atomic patch editing.",
+          "file": "articles/apps/codex-cli.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/codex-cli"
+        },
+        {
+          "id": "apps/factory-droid-cli",
+          "title": "Factory Droid CLI",
+          "description": "Factory Droid CLI setup guide — install and configure this AI software engineering agent with New API. Supports end-to-end development from planning to testing.",
+          "file": "articles/apps/factory-droid-cli.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/apps/factory-droid-cli"
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "pages": [
+        {
+          "id": "skills",
+          "title": "Skills",
+          "description": "Official New API Skill plugins for Claude Code, Codex, and OpenClaw. Manage models, tokens, groups, balance, and ask New API usage questions directly inside your AI coding workflow.",
+          "file": "articles/skills.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/skills"
+        },
+        {
+          "id": "skills/newapi",
+          "title": "newapi",
+          "description": "newapi is the official New API user-level Skill for Claude Code, Codex, and OpenClaw. Query models, manage tokens, view groups, check balance, and ask New API usage questions directly inside your AI coding workflow.",
+          "file": "articles/skills/newapi.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/skills/newapi"
+        },
+        {
+          "id": "skills/newapi-admin",
+          "title": "newapi-admin (Coming Soon)",
+          "description": "newapi-admin is the official New API admin-level Skill plugin, enabling channel management, user management, system configuration, log queries and more directly from Claude Code, Cursor, Windsurf and other AI editors. Currently under development.",
+          "file": "articles/skills/newapi-admin.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/skills/newapi-admin"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "Help & Support",
+      "pages": [
+        {
+          "id": "support",
+          "title": "Help & Support",
+          "description": "Get help and participate in community discussions",
+          "file": "articles/support.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/support"
+        },
+        {
+          "id": "support/faq",
+          "title": "FAQ",
+          "description": "",
+          "file": "articles/support/faq.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/support/faq"
+        },
+        {
+          "id": "support/community-interaction",
+          "title": "Discord Community",
+          "description": "Read the community rules and complete the questionnaire to get an invitation to the New API Discord community.",
+          "file": "articles/support/community-interaction.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/support/community-interaction"
+        },
+        {
+          "id": "support/feedback-issues",
+          "title": "Feedback",
+          "description": "",
+          "file": "articles/support/feedback-issues.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/support/feedback-issues"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Business Cooperation",
+      "pages": [
+        {
+          "id": "business",
+          "title": "Business Collaboration",
+          "description": "",
+          "file": "articles/business.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/business"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/audio",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/ai-model/audio/geminirelayv1beta-383836364",
+          "title": "Native Gemini Format",
+          "description": "",
+          "file": "articles/api/ai-model/audio/geminirelayv1beta-383836364.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/audio/geminirelayv1beta-383836364"
+        },
+        {
+          "id": "api/ai-model/audio/openai/createspeech",
+          "title": "Text-to-Speech",
+          "description": "",
+          "file": "articles/api/ai-model/audio/openai/createspeech.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/audio/openai/createspeech"
+        },
+        {
+          "id": "api/ai-model/audio/openai/createtranscription",
+          "title": "Audio Transcriptions",
+          "description": "",
+          "file": "articles/api/ai-model/audio/openai/createtranscription.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/audio/openai/createtranscription"
+        },
+        {
+          "id": "api/ai-model/audio/openai/createtranslation",
+          "title": "Audio Translation",
+          "description": "",
+          "file": "articles/api/ai-model/audio/openai/createtranslation.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/audio/openai/createtranslation"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/chat",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/ai-model/chat/createmessage",
+          "title": "Native Claude Format",
+          "description": "",
+          "file": "articles/api/ai-model/chat/createmessage.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/chat/createmessage"
+        },
+        {
+          "id": "api/ai-model/chat/gemini/geminirelayv1beta-391536411",
+          "title": "Gemini Media Recognition",
+          "description": "",
+          "file": "articles/api/ai-model/chat/gemini/geminirelayv1beta-391536411.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/chat/gemini/geminirelayv1beta-391536411"
+        },
+        {
+          "id": "api/ai-model/chat/gemini/geminirelayv1beta",
+          "title": "Gemini Text Chat",
+          "description": "",
+          "file": "articles/api/ai-model/chat/gemini/geminirelayv1beta.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/chat/gemini/geminirelayv1beta"
+        },
+        {
+          "id": "api/ai-model/chat/openai/createchatcompletion",
+          "title": "ChatCompletions Format",
+          "description": "",
+          "file": "articles/api/ai-model/chat/openai/createchatcompletion.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/chat/openai/createchatcompletion"
+        },
+        {
+          "id": "api/ai-model/chat/openai/createresponse",
+          "title": "Responses Format",
+          "description": "",
+          "file": "articles/api/ai-model/chat/openai/createresponse.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/chat/openai/createresponse"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/completions",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/ai-model/completions/createcompletion",
+          "title": "Native OpenAI Format",
+          "description": "",
+          "file": "articles/api/ai-model/completions/createcompletion.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/completions/createcompletion"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/embeddings",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/ai-model/embeddings/createembedding",
+          "title": "Native OpenAI Format",
+          "description": "",
+          "file": "articles/api/ai-model/embeddings/createembedding.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/embeddings/createembedding"
+        },
+        {
+          "id": "api/ai-model/embeddings/createengineembedding",
+          "title": "Native Gemini Format",
+          "description": "",
+          "file": "articles/api/ai-model/embeddings/createengineembedding.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/embeddings/createengineembedding"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/images",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/ai-model/images/gemini/geminirelayv1beta-383837589",
+          "title": "Gemini Native Format",
+          "description": "",
+          "file": "articles/api/ai-model/images/gemini/geminirelayv1beta-383837589.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/images/gemini/geminirelayv1beta-383837589"
+        },
+        {
+          "id": "api/ai-model/images/gemini/geminirelayv1beta-389846313",
+          "title": "OpenAI Chat Format",
+          "description": "",
+          "file": "articles/api/ai-model/images/gemini/geminirelayv1beta-389846313.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/images/gemini/geminirelayv1beta-389846313"
+        },
+        {
+          "id": "api/ai-model/images/openai/post-v1-images-edits",
+          "title": "Edit Image",
+          "description": "",
+          "file": "articles/api/ai-model/images/openai/post-v1-images-edits.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/images/openai/post-v1-images-edits"
+        },
+        {
+          "id": "api/ai-model/images/openai/post-v1-images-generations",
+          "title": "Generate Images",
+          "description": "",
+          "file": "articles/api/ai-model/images/openai/post-v1-images-generations.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/images/openai/post-v1-images-generations"
+        },
+        {
+          "id": "api/ai-model/images/qwen/createimage",
+          "title": "Generate Images",
+          "description": "",
+          "file": "articles/api/ai-model/images/qwen/createimage.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/images/qwen/createimage"
+        },
+        {
+          "id": "api/ai-model/images/qwen/editimage",
+          "title": "Edit Image",
+          "description": "",
+          "file": "articles/api/ai-model/images/qwen/editimage.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/images/qwen/editimage"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/models",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/ai-model/models/list/listmodels",
+          "title": "Native OpenAI Format",
+          "description": "",
+          "file": "articles/api/ai-model/models/list/listmodels.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/models/list/listmodels"
+        },
+        {
+          "id": "api/ai-model/models/list/listmodelsgemini",
+          "title": "Native Gemini Format",
+          "description": "",
+          "file": "articles/api/ai-model/models/list/listmodelsgemini.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/models/list/listmodelsgemini"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/moderations",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/ai-model/moderations/createmoderation",
+          "title": "Native OpenAI Format",
+          "description": "",
+          "file": "articles/api/ai-model/moderations/createmoderation.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/moderations/createmoderation"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/realtime",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/ai-model/realtime/createrealtimesession",
+          "title": "Native OpenAI Format",
+          "description": "",
+          "file": "articles/api/ai-model/realtime/createrealtimesession.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/realtime/createrealtimesession"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/rerank",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/ai-model/rerank/creatererank",
+          "title": "Document Reranking",
+          "description": "",
+          "file": "articles/api/ai-model/rerank/creatererank.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/rerank/creatererank"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/unimplemented",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/ai-model/unimplemented/files/createfile",
+          "title": "Upload File (Unimplemented)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/files/createfile.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/unimplemented/files/createfile"
+        },
+        {
+          "id": "api/ai-model/unimplemented/files/deletefile",
+          "title": "Delete File (Unimplemented)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/files/deletefile.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/unimplemented/files/deletefile"
+        },
+        {
+          "id": "api/ai-model/unimplemented/files/downloadfile",
+          "title": "Get File Content (Unimplemented)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/files/downloadfile.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/unimplemented/files/downloadfile"
+        },
+        {
+          "id": "api/ai-model/unimplemented/files/listfiles",
+          "title": "List Files (Unimplemented)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/files/listfiles.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/unimplemented/files/listfiles"
+        },
+        {
+          "id": "api/ai-model/unimplemented/files/retrievefile",
+          "title": "Get File Information (Unimplemented)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/files/retrievefile.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/unimplemented/files/retrievefile"
+        },
+        {
+          "id": "api/ai-model/unimplemented/fine-tuning/cancelfinetune",
+          "title": "Cancel Fine-tuning Task (Unimplemented)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/fine-tuning/cancelfinetune.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/unimplemented/fine-tuning/cancelfinetune"
+        },
+        {
+          "id": "api/ai-model/unimplemented/fine-tuning/createfinetune",
+          "title": "Create Fine-tuning Task (Unimplemented)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/fine-tuning/createfinetune.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/unimplemented/fine-tuning/createfinetune"
+        },
+        {
+          "id": "api/ai-model/unimplemented/fine-tuning/listfinetuneevents",
+          "title": "Get Fine-tune Job Events (Unimplemented)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/fine-tuning/listfinetuneevents.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/unimplemented/fine-tuning/listfinetuneevents"
+        },
+        {
+          "id": "api/ai-model/unimplemented/fine-tuning/listfinetunes",
+          "title": "List Fine-tuning Jobs (Unimplemented)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/fine-tuning/listfinetunes.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/unimplemented/fine-tuning/listfinetunes"
+        },
+        {
+          "id": "api/ai-model/unimplemented/fine-tuning/retrievefinetune",
+          "title": "Get Fine-tuning Job Details (Unimplemented)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/fine-tuning/retrievefinetune.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/unimplemented/fine-tuning/retrievefinetune"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/videos",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/ai-model/videos/createvideogeneration",
+          "title": "Create Video Generation Task",
+          "description": "",
+          "file": "articles/api/ai-model/videos/createvideogeneration.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/videos/createvideogeneration"
+        },
+        {
+          "id": "api/ai-model/videos/getvideogeneration",
+          "title": "Get Video Generation Task Status",
+          "description": "",
+          "file": "articles/api/ai-model/videos/getvideogeneration.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/videos/getvideogeneration"
+        },
+        {
+          "id": "api/ai-model/videos/jimeng/createjimengvideo",
+          "title": "Jimeng Video Generation",
+          "description": "",
+          "file": "articles/api/ai-model/videos/jimeng/createjimengvideo.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/videos/jimeng/createjimengvideo"
+        },
+        {
+          "id": "api/ai-model/videos/kling/createklingimage2video",
+          "title": "Kling Image to Video",
+          "description": "",
+          "file": "articles/api/ai-model/videos/kling/createklingimage2video.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/videos/kling/createklingimage2video"
+        },
+        {
+          "id": "api/ai-model/videos/kling/createklingtext2video",
+          "title": "Kling Text-to-Video",
+          "description": "",
+          "file": "articles/api/ai-model/videos/kling/createklingtext2video.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/videos/kling/createklingtext2video"
+        },
+        {
+          "id": "api/ai-model/videos/kling/getklingimage2video",
+          "title": "Get Kling Image-to-Video Task Status",
+          "description": "",
+          "file": "articles/api/ai-model/videos/kling/getklingimage2video.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/videos/kling/getklingimage2video"
+        },
+        {
+          "id": "api/ai-model/videos/kling/getklingtext2video",
+          "title": "Get Kling Text-to-Video Task Status",
+          "description": "",
+          "file": "articles/api/ai-model/videos/kling/getklingtext2video.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/videos/kling/getklingtext2video"
+        },
+        {
+          "id": "api/ai-model/videos/sora/createvideo",
+          "title": "Create Video ",
+          "description": "",
+          "file": "articles/api/ai-model/videos/sora/createvideo.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/videos/sora/createvideo"
+        },
+        {
+          "id": "api/ai-model/videos/sora/getvideo",
+          "title": "Get Video Task Status ",
+          "description": "",
+          "file": "articles/api/ai-model/videos/sora/getvideo.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/videos/sora/getvideo"
+        },
+        {
+          "id": "api/ai-model/videos/sora/getvideocontent",
+          "title": "Get Video Content",
+          "description": "",
+          "file": "articles/api/ai-model/videos/sora/getvideocontent.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/ai-model/videos/sora/getvideocontent"
+        }
+      ]
+    },
+    {
+      "id": "api/management/channel-management",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/channel-management/channel-batch-post",
+          "title": "Batch Delete Channels",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-batch-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-batch-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-batch-tag-post",
+          "title": "Batch Set Channel Tags",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-batch-tag-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-batch-tag-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-copy-id-post",
+          "title": "Copy Channel",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-copy-id-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-copy-id-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-disabled-delete",
+          "title": "Delete Disabled Channels",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-disabled-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-disabled-delete"
+        },
+        {
+          "id": "api/management/channel-management/channel-fetch_models-id-get",
+          "title": "Get Upstream Model List",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-fetch_models-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-fetch_models-id-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-fetch_models-post",
+          "title": "Get Model List",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-fetch_models-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-fetch_models-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-fix-post",
+          "title": "Fix Channel Capability",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-fix-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-fix-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-get",
+          "title": "Get All Channels",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-id-delete",
+          "title": "Delete Channel",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-id-delete"
+        },
+        {
+          "id": "api/management/channel-management/channel-id-get",
+          "title": "Get Specific Channel",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-id-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-id-key-post",
+          "title": "Get Channel Key",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-id-key-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-id-key-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-models-get",
+          "title": "Get Channel Model List",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-models-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-models-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-models_enabled-get",
+          "title": "Get Enabled Model List",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-models_enabled-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-models_enabled-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-multi_key-manage-post",
+          "title": "Manage Multiple Keys",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-multi_key-manage-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-multi_key-manage-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-post",
+          "title": "Add Channel",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-put",
+          "title": "Update Channel",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-put.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-put"
+        },
+        {
+          "id": "api/management/channel-management/channel-search-get",
+          "title": "Search Channels",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-search-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-tag-disabled-post",
+          "title": "Disable Tag Channel",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-tag-disabled-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-tag-disabled-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-tag-enabled-post",
+          "title": "Enable Tag Channel",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-tag-enabled-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-tag-enabled-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-tag-models-get",
+          "title": "Get Tag Models",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-tag-models-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-tag-models-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-tag-put",
+          "title": "Edit Tag Channel",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-tag-put.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-tag-put"
+        },
+        {
+          "id": "api/management/channel-management/channel-test-get",
+          "title": "Test All Channels",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-test-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-test-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-test-id-get",
+          "title": "Test Specific Channel",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-test-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-test-id-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-update_balance-get",
+          "title": "Update All Channel Balances",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-update_balance-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-update_balance-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-update_balance-id-get",
+          "title": "Update Specified Channel Balance",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-update_balance-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/channel-management/channel-update_balance-id-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/default",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/default/user-topup-post",
+          "title": "Redeem Code",
+          "description": "",
+          "file": "articles/api/management/default/user-topup-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/default/user-topup-post"
+        }
+      ]
+    },
+    {
+      "id": "api/management/groups",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/groups/group-get",
+          "title": "Get All Groups",
+          "description": "",
+          "file": "articles/api/management/groups/group-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/groups/group-get"
+        },
+        {
+          "id": "api/management/groups/prefill_group-get",
+          "title": "Get Prefill Group",
+          "description": "",
+          "file": "articles/api/management/groups/prefill_group-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/groups/prefill_group-get"
+        },
+        {
+          "id": "api/management/groups/prefill_group-id-delete",
+          "title": "Delete Prefill Group",
+          "description": "",
+          "file": "articles/api/management/groups/prefill_group-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/groups/prefill_group-id-delete"
+        },
+        {
+          "id": "api/management/groups/prefill_group-post",
+          "title": "Create Prefill Group",
+          "description": "",
+          "file": "articles/api/management/groups/prefill_group-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/groups/prefill_group-post"
+        },
+        {
+          "id": "api/management/groups/prefill_group-put",
+          "title": "Update Prefill Group",
+          "description": "",
+          "file": "articles/api/management/groups/prefill_group-put.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/groups/prefill_group-put"
+        }
+      ]
+    },
+    {
+      "id": "api/management/logs",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/logs/log-delete",
+          "title": "Delete Historical Logs",
+          "description": "",
+          "file": "articles/api/management/logs/log-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/logs/log-delete"
+        },
+        {
+          "id": "api/management/logs/log-get",
+          "title": "Get All Logs",
+          "description": "",
+          "file": "articles/api/management/logs/log-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/logs/log-get"
+        },
+        {
+          "id": "api/management/logs/log-search-get",
+          "title": "Search Logs",
+          "description": "",
+          "file": "articles/api/management/logs/log-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/logs/log-search-get"
+        },
+        {
+          "id": "api/management/logs/log-self-get",
+          "title": "Get Personal Logs",
+          "description": "",
+          "file": "articles/api/management/logs/log-self-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/logs/log-self-get"
+        },
+        {
+          "id": "api/management/logs/log-self-search-get",
+          "title": "Search Personal Logs",
+          "description": "",
+          "file": "articles/api/management/logs/log-self-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/logs/log-self-search-get"
+        },
+        {
+          "id": "api/management/logs/log-self-stat-get",
+          "title": "Get Personal Log Statistics",
+          "description": "",
+          "file": "articles/api/management/logs/log-self-stat-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/logs/log-self-stat-get"
+        },
+        {
+          "id": "api/management/logs/log-stat-get",
+          "title": "Get Log Statistics",
+          "description": "",
+          "file": "articles/api/management/logs/log-stat-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/logs/log-stat-get"
+        },
+        {
+          "id": "api/management/logs/log-token-get",
+          "title": "Get Logs by Token",
+          "description": "",
+          "file": "articles/api/management/logs/log-token-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/logs/log-token-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/model-management",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/model-management/models-get",
+          "title": "Get All Model Metadata",
+          "description": "",
+          "file": "articles/api/management/model-management/models-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/model-management/models-get"
+        },
+        {
+          "id": "api/management/model-management/models-id-delete",
+          "title": "Delete Model",
+          "description": "",
+          "file": "articles/api/management/model-management/models-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/model-management/models-id-delete"
+        },
+        {
+          "id": "api/management/model-management/models-id-get",
+          "title": "Get Specific Model",
+          "description": "",
+          "file": "articles/api/management/model-management/models-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/model-management/models-id-get"
+        },
+        {
+          "id": "api/management/model-management/models-missing-get",
+          "title": "Get Missing Models",
+          "description": "",
+          "file": "articles/api/management/model-management/models-missing-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/model-management/models-missing-get"
+        },
+        {
+          "id": "api/management/model-management/models-post",
+          "title": "Create Model Metadata",
+          "description": "",
+          "file": "articles/api/management/model-management/models-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/model-management/models-post"
+        },
+        {
+          "id": "api/management/model-management/models-put",
+          "title": "Update Model Metadata",
+          "description": "",
+          "file": "articles/api/management/model-management/models-put.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/model-management/models-put"
+        },
+        {
+          "id": "api/management/model-management/models-search-get",
+          "title": "Search Models",
+          "description": "",
+          "file": "articles/api/management/model-management/models-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/model-management/models-search-get"
+        },
+        {
+          "id": "api/management/model-management/models-sync_upstream-post",
+          "title": "Sync Upstream Models",
+          "description": "",
+          "file": "articles/api/management/model-management/models-sync_upstream-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/model-management/models-sync_upstream-post"
+        },
+        {
+          "id": "api/management/model-management/models-sync_upstream-preview-get",
+          "title": "Preview Upstream Model Synchronization",
+          "description": "",
+          "file": "articles/api/management/model-management/models-sync_upstream-preview-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/model-management/models-sync_upstream-preview-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/oauth",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/oauth/oauth-discord-get",
+          "title": "Discord OAuth Login",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-discord-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/oauth/oauth-discord-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-email-bind-get",
+          "title": "Bind Email",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-email-bind-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/oauth/oauth-email-bind-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-github-get",
+          "title": "GitHub OAuth Login",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-github-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/oauth/oauth-github-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-linuxdo-get",
+          "title": "LinuxDO OAuth Login",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-linuxdo-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/oauth/oauth-linuxdo-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-oidc-get",
+          "title": "OIDC Login",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-oidc-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/oauth/oauth-oidc-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-state-get",
+          "title": "Generate OAuth State",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-state-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/oauth/oauth-state-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-telegram-bind-get",
+          "title": "Bind Telegram",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-telegram-bind-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/oauth/oauth-telegram-bind-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-telegram-login-get",
+          "title": "Telegram Login",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-telegram-login-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/oauth/oauth-telegram-login-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-wechat-bind-get",
+          "title": "Bind WeChat",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-wechat-bind-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/oauth/oauth-wechat-bind-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-wechat-get",
+          "title": "WeChat OAuth Login",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-wechat-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/oauth/oauth-wechat-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/payment",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/payment/creem-webhook-post",
+          "title": "Creem Webhook",
+          "description": "",
+          "file": "articles/api/management/payment/creem-webhook-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/payment/creem-webhook-post"
+        },
+        {
+          "id": "api/management/payment/stripe-webhook-post",
+          "title": "Stripe Webhook",
+          "description": "",
+          "file": "articles/api/management/payment/stripe-webhook-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/payment/stripe-webhook-post"
+        },
+        {
+          "id": "api/management/payment/user-amount-post",
+          "title": "Get Payment Amount",
+          "description": "",
+          "file": "articles/api/management/payment/user-amount-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/payment/user-amount-post"
+        },
+        {
+          "id": "api/management/payment/user-creem-pay-post",
+          "title": "Initiate Creem Payment",
+          "description": "",
+          "file": "articles/api/management/payment/user-creem-pay-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/payment/user-creem-pay-post"
+        },
+        {
+          "id": "api/management/payment/user-epay-notify-get",
+          "title": "Epay Callback",
+          "description": "",
+          "file": "articles/api/management/payment/user-epay-notify-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/payment/user-epay-notify-get"
+        },
+        {
+          "id": "api/management/payment/user-pay-post",
+          "title": "Initiate Easy Payment",
+          "description": "",
+          "file": "articles/api/management/payment/user-pay-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/payment/user-pay-post"
+        },
+        {
+          "id": "api/management/payment/user-stripe-amount-post",
+          "title": "Get Stripe Payment Amount",
+          "description": "",
+          "file": "articles/api/management/payment/user-stripe-amount-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/payment/user-stripe-amount-post"
+        },
+        {
+          "id": "api/management/payment/user-stripe-pay-post",
+          "title": "Initiate Stripe Payment",
+          "description": "",
+          "file": "articles/api/management/payment/user-stripe-pay-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/payment/user-stripe-pay-post"
+        },
+        {
+          "id": "api/management/payment/user-topup-info-get",
+          "title": "Get Top-up Information",
+          "description": "",
+          "file": "articles/api/management/payment/user-topup-info-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/payment/user-topup-info-get"
+        },
+        {
+          "id": "api/management/payment/user-topup-self-get",
+          "title": "Get User Top-up Records",
+          "description": "",
+          "file": "articles/api/management/payment/user-topup-self-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/payment/user-topup-self-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/redemption",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/redemption/redemption-get",
+          "title": "Get All Redemption Codes",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/redemption/redemption-get"
+        },
+        {
+          "id": "api/management/redemption/redemption-id-delete",
+          "title": "Delete Redemption Code",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/redemption/redemption-id-delete"
+        },
+        {
+          "id": "api/management/redemption/redemption-id-get",
+          "title": "Get Specific Redemption Code",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/redemption/redemption-id-get"
+        },
+        {
+          "id": "api/management/redemption/redemption-invalid-delete",
+          "title": "Delete Invalid Redemption Codes",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-invalid-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/redemption/redemption-invalid-delete"
+        },
+        {
+          "id": "api/management/redemption/redemption-post",
+          "title": "Create Redemption Code",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/redemption/redemption-post"
+        },
+        {
+          "id": "api/management/redemption/redemption-put",
+          "title": "Update Redemption Code",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-put.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/redemption/redemption-put"
+        },
+        {
+          "id": "api/management/redemption/redemption-search-get",
+          "title": "Search Redemption Codes",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/redemption/redemption-search-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/security-verification",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/security-verification/verify-post",
+          "title": "General Security Verification",
+          "description": "",
+          "file": "articles/api/management/security-verification/verify-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/security-verification/verify-post"
+        },
+        {
+          "id": "api/management/security-verification/verify-status-get",
+          "title": "Get Verification Status",
+          "description": "",
+          "file": "articles/api/management/security-verification/verify-status-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/security-verification/verify-status-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/statistics",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/statistics/data-get",
+          "title": "Get All Quota Data",
+          "description": "",
+          "file": "articles/api/management/statistics/data-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/statistics/data-get"
+        },
+        {
+          "id": "api/management/statistics/data-self-get",
+          "title": "Get Personal Quota Data",
+          "description": "",
+          "file": "articles/api/management/statistics/data-self-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/statistics/data-self-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/system-settings",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/system-settings/option-get",
+          "title": "Get System Options",
+          "description": "",
+          "file": "articles/api/management/system-settings/option-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system-settings/option-get"
+        },
+        {
+          "id": "api/management/system-settings/option-migrate_console_setting-post",
+          "title": "Migrate Console Settings",
+          "description": "",
+          "file": "articles/api/management/system-settings/option-migrate_console_setting-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system-settings/option-migrate_console_setting-post"
+        },
+        {
+          "id": "api/management/system-settings/option-put",
+          "title": "Update System Options",
+          "description": "",
+          "file": "articles/api/management/system-settings/option-put.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system-settings/option-put"
+        },
+        {
+          "id": "api/management/system-settings/option-rest_model_ratio-post",
+          "title": "Reset Model Ratio",
+          "description": "",
+          "file": "articles/api/management/system-settings/option-rest_model_ratio-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system-settings/option-rest_model_ratio-post"
+        },
+        {
+          "id": "api/management/system-settings/ratio_sync-channels-get",
+          "title": "Get Syncable Channels",
+          "description": "",
+          "file": "articles/api/management/system-settings/ratio_sync-channels-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system-settings/ratio_sync-channels-get"
+        },
+        {
+          "id": "api/management/system-settings/ratio_sync-fetch-post",
+          "title": "Fetch Upstream Ratios",
+          "description": "",
+          "file": "articles/api/management/system-settings/ratio_sync-fetch-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system-settings/ratio_sync-fetch-post"
+        }
+      ]
+    },
+    {
+      "id": "api/management/system",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/system/about-get",
+          "title": "Get About Information",
+          "description": "",
+          "file": "articles/api/management/system/about-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/about-get"
+        },
+        {
+          "id": "api/management/system/home_page_content-get",
+          "title": "Get Home Page Content",
+          "description": "",
+          "file": "articles/api/management/system/home_page_content-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/home_page_content-get"
+        },
+        {
+          "id": "api/management/system/models-get",
+          "title": "Get Model List",
+          "description": "",
+          "file": "articles/api/management/system/models-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/models-get"
+        },
+        {
+          "id": "api/management/system/notice-get",
+          "title": "Get Announcements",
+          "description": "",
+          "file": "articles/api/management/system/notice-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/notice-get"
+        },
+        {
+          "id": "api/management/system/pricing-get",
+          "title": "Get Pricing Information",
+          "description": "",
+          "file": "articles/api/management/system/pricing-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/pricing-get"
+        },
+        {
+          "id": "api/management/system/privacy-policy-get",
+          "title": "Get Privacy Policy",
+          "description": "",
+          "file": "articles/api/management/system/privacy-policy-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/privacy-policy-get"
+        },
+        {
+          "id": "api/management/system/ratio_config-get",
+          "title": "Get Ratio Configuration",
+          "description": "",
+          "file": "articles/api/management/system/ratio_config-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/ratio_config-get"
+        },
+        {
+          "id": "api/management/system/setup-get",
+          "title": "Get Initialization Status",
+          "description": "",
+          "file": "articles/api/management/system/setup-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/setup-get"
+        },
+        {
+          "id": "api/management/system/setup-post",
+          "title": "Initialize System",
+          "description": "",
+          "file": "articles/api/management/system/setup-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/setup-post"
+        },
+        {
+          "id": "api/management/system/status-get",
+          "title": "Get System Status",
+          "description": "",
+          "file": "articles/api/management/system/status-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/status-get"
+        },
+        {
+          "id": "api/management/system/status-test-get",
+          "title": "Test System Status",
+          "description": "",
+          "file": "articles/api/management/system/status-test-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/status-test-get"
+        },
+        {
+          "id": "api/management/system/uptime-status-get",
+          "title": "Get Uptime Kuma Status",
+          "description": "",
+          "file": "articles/api/management/system/uptime-status-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/uptime-status-get"
+        },
+        {
+          "id": "api/management/system/user-agreement-get",
+          "title": "Get User Agreement",
+          "description": "",
+          "file": "articles/api/management/system/user-agreement-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/system/user-agreement-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/tasks",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/tasks/mj-get",
+          "title": "Get All Midjourney Tasks",
+          "description": "",
+          "file": "articles/api/management/tasks/mj-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/tasks/mj-get"
+        },
+        {
+          "id": "api/management/tasks/mj-self-get",
+          "title": "Get Personal Midjourney Tasks",
+          "description": "",
+          "file": "articles/api/management/tasks/mj-self-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/tasks/mj-self-get"
+        },
+        {
+          "id": "api/management/tasks/task-get",
+          "title": "Get All Tasks",
+          "description": "",
+          "file": "articles/api/management/tasks/task-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/tasks/task-get"
+        },
+        {
+          "id": "api/management/tasks/task-self-get",
+          "title": "Get Personal Tasks",
+          "description": "",
+          "file": "articles/api/management/tasks/task-self-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/tasks/task-self-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/token-management",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/token-management/token-batch-post",
+          "title": "Batch Delete Tokens",
+          "description": "",
+          "file": "articles/api/management/token-management/token-batch-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/token-management/token-batch-post"
+        },
+        {
+          "id": "api/management/token-management/token-get",
+          "title": "Get All Tokens",
+          "description": "",
+          "file": "articles/api/management/token-management/token-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/token-management/token-get"
+        },
+        {
+          "id": "api/management/token-management/token-id-delete",
+          "title": "Delete Token",
+          "description": "",
+          "file": "articles/api/management/token-management/token-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/token-management/token-id-delete"
+        },
+        {
+          "id": "api/management/token-management/token-id-get",
+          "title": "Get Specified Token",
+          "description": "",
+          "file": "articles/api/management/token-management/token-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/token-management/token-id-get"
+        },
+        {
+          "id": "api/management/token-management/token-post",
+          "title": "Create Token",
+          "description": "",
+          "file": "articles/api/management/token-management/token-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/token-management/token-post"
+        },
+        {
+          "id": "api/management/token-management/token-put",
+          "title": "Update Token",
+          "description": "",
+          "file": "articles/api/management/token-management/token-put.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/token-management/token-put"
+        },
+        {
+          "id": "api/management/token-management/token-search-get",
+          "title": "Search Tokens",
+          "description": "",
+          "file": "articles/api/management/token-management/token-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/token-management/token-search-get"
+        },
+        {
+          "id": "api/management/token-management/usage-token-get",
+          "title": "Get Token Usage",
+          "description": "",
+          "file": "articles/api/management/token-management/usage-token-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/token-management/usage-token-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/two-factor-auth",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/two-factor-auth/user-2fa-backup_codes-post",
+          "title": "Regenerate Backup Codes",
+          "description": "",
+          "file": "articles/api/management/two-factor-auth/user-2fa-backup_codes-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/two-factor-auth/user-2fa-backup_codes-post"
+        },
+        {
+          "id": "api/management/two-factor-auth/user-2fa-disable-post",
+          "title": "Disable 2FA",
+          "description": "",
+          "file": "articles/api/management/two-factor-auth/user-2fa-disable-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/two-factor-auth/user-2fa-disable-post"
+        },
+        {
+          "id": "api/management/two-factor-auth/user-2fa-enable-post",
+          "title": "Enable 2FA",
+          "description": "",
+          "file": "articles/api/management/two-factor-auth/user-2fa-enable-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/two-factor-auth/user-2fa-enable-post"
+        },
+        {
+          "id": "api/management/two-factor-auth/user-2fa-setup-post",
+          "title": "Set Up 2FA",
+          "description": "",
+          "file": "articles/api/management/two-factor-auth/user-2fa-setup-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/two-factor-auth/user-2fa-setup-post"
+        },
+        {
+          "id": "api/management/two-factor-auth/user-2fa-stats-get",
+          "title": "Get 2FA Statistics",
+          "description": "",
+          "file": "articles/api/management/two-factor-auth/user-2fa-stats-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/two-factor-auth/user-2fa-stats-get"
+        },
+        {
+          "id": "api/management/two-factor-auth/user-2fa-status-get",
+          "title": "Get 2FA Status",
+          "description": "",
+          "file": "articles/api/management/two-factor-auth/user-2fa-status-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/two-factor-auth/user-2fa-status-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/user-auth",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/user-auth/reset_password-get",
+          "title": "Send Password Reset Email",
+          "description": "",
+          "file": "articles/api/management/user-auth/reset_password-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-auth/reset_password-get"
+        },
+        {
+          "id": "api/management/user-auth/user-groups-get",
+          "title": "Get User Group List",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-groups-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-auth/user-groups-get"
+        },
+        {
+          "id": "api/management/user-auth/user-login-2fa-post",
+          "title": "Two-Factor Authentication Login",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-login-2fa-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-auth/user-login-2fa-post"
+        },
+        {
+          "id": "api/management/user-auth/user-login-post",
+          "title": "User Login",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-login-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-auth/user-login-post"
+        },
+        {
+          "id": "api/management/user-auth/user-logout-get",
+          "title": "User Logout",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-logout-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-auth/user-logout-get"
+        },
+        {
+          "id": "api/management/user-auth/user-passkey-login-begin-post",
+          "title": "Start Passkey Login",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-passkey-login-begin-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-auth/user-passkey-login-begin-post"
+        },
+        {
+          "id": "api/management/user-auth/user-passkey-login-finish-post",
+          "title": "Complete Passkey Login",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-passkey-login-finish-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-auth/user-passkey-login-finish-post"
+        },
+        {
+          "id": "api/management/user-auth/user-register-post",
+          "title": "User Registration",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-register-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-auth/user-register-post"
+        },
+        {
+          "id": "api/management/user-auth/user-reset-post",
+          "title": "Reset Password",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-reset-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-auth/user-reset-post"
+        },
+        {
+          "id": "api/management/user-auth/verification-get",
+          "title": "Send Email Verification Code",
+          "description": "",
+          "file": "articles/api/management/user-auth/verification-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-auth/verification-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/user-management",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/user-management/user-aff-get",
+          "title": "Get Invitation Code",
+          "description": "",
+          "file": "articles/api/management/user-management/user-aff-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-aff-get"
+        },
+        {
+          "id": "api/management/user-management/user-aff_transfer-post",
+          "title": "Convert Invitation Quota",
+          "description": "",
+          "file": "articles/api/management/user-management/user-aff_transfer-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-aff_transfer-post"
+        },
+        {
+          "id": "api/management/user-management/user-get",
+          "title": "Get All Users",
+          "description": "",
+          "file": "articles/api/management/user-management/user-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-get"
+        },
+        {
+          "id": "api/management/user-management/user-id-2fa-delete",
+          "title": "Admin Disable User 2FA",
+          "description": "",
+          "file": "articles/api/management/user-management/user-id-2fa-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-id-2fa-delete"
+        },
+        {
+          "id": "api/management/user-management/user-id-delete",
+          "title": "Delete User",
+          "description": "",
+          "file": "articles/api/management/user-management/user-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-id-delete"
+        },
+        {
+          "id": "api/management/user-management/user-id-get",
+          "title": "Get Specific User",
+          "description": "",
+          "file": "articles/api/management/user-management/user-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-id-get"
+        },
+        {
+          "id": "api/management/user-management/user-id-reset_passkey-delete",
+          "title": "Admin Reset User Passkey",
+          "description": "",
+          "file": "articles/api/management/user-management/user-id-reset_passkey-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-id-reset_passkey-delete"
+        },
+        {
+          "id": "api/management/user-management/user-manage-post",
+          "title": "Manage User Status",
+          "description": "",
+          "file": "articles/api/management/user-management/user-manage-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-manage-post"
+        },
+        {
+          "id": "api/management/user-management/user-models-get",
+          "title": "Get User Available Models",
+          "description": "",
+          "file": "articles/api/management/user-management/user-models-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-models-get"
+        },
+        {
+          "id": "api/management/user-management/user-passkey-delete",
+          "title": "Delete Passkey",
+          "description": "",
+          "file": "articles/api/management/user-management/user-passkey-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-passkey-delete"
+        },
+        {
+          "id": "api/management/user-management/user-passkey-get",
+          "title": "Get Passkey Status",
+          "description": "",
+          "file": "articles/api/management/user-management/user-passkey-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-passkey-get"
+        },
+        {
+          "id": "api/management/user-management/user-passkey-register-begin-post",
+          "title": "Start Passkey Registration",
+          "description": "",
+          "file": "articles/api/management/user-management/user-passkey-register-begin-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-passkey-register-begin-post"
+        },
+        {
+          "id": "api/management/user-management/user-passkey-register-finish-post",
+          "title": "Complete Passkey Registration",
+          "description": "",
+          "file": "articles/api/management/user-management/user-passkey-register-finish-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-passkey-register-finish-post"
+        },
+        {
+          "id": "api/management/user-management/user-passkey-verify-begin-post",
+          "title": "Start Passkey Verification",
+          "description": "",
+          "file": "articles/api/management/user-management/user-passkey-verify-begin-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-passkey-verify-begin-post"
+        },
+        {
+          "id": "api/management/user-management/user-passkey-verify-finish-post",
+          "title": "Complete Passkey Verification",
+          "description": "",
+          "file": "articles/api/management/user-management/user-passkey-verify-finish-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-passkey-verify-finish-post"
+        },
+        {
+          "id": "api/management/user-management/user-post",
+          "title": "Create User",
+          "description": "",
+          "file": "articles/api/management/user-management/user-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-post"
+        },
+        {
+          "id": "api/management/user-management/user-put",
+          "title": "Update User",
+          "description": "",
+          "file": "articles/api/management/user-management/user-put.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-put"
+        },
+        {
+          "id": "api/management/user-management/user-search-get",
+          "title": "Search Users",
+          "description": "",
+          "file": "articles/api/management/user-management/user-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-search-get"
+        },
+        {
+          "id": "api/management/user-management/user-self-delete",
+          "title": "Delete Current User",
+          "description": "",
+          "file": "articles/api/management/user-management/user-self-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-self-delete"
+        },
+        {
+          "id": "api/management/user-management/user-self-get",
+          "title": "Get Current User Information",
+          "description": "",
+          "file": "articles/api/management/user-management/user-self-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-self-get"
+        },
+        {
+          "id": "api/management/user-management/user-self-groups-get",
+          "title": "Get Current User Groups",
+          "description": "",
+          "file": "articles/api/management/user-management/user-self-groups-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-self-groups-get"
+        },
+        {
+          "id": "api/management/user-management/user-self-put",
+          "title": "Update Current User Information",
+          "description": "",
+          "file": "articles/api/management/user-management/user-self-put.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-self-put"
+        },
+        {
+          "id": "api/management/user-management/user-setting-put",
+          "title": "Update User Settings",
+          "description": "",
+          "file": "articles/api/management/user-management/user-setting-put.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-setting-put"
+        },
+        {
+          "id": "api/management/user-management/user-token-get",
+          "title": "Generate Access Token",
+          "description": "",
+          "file": "articles/api/management/user-management/user-token-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-token-get"
+        },
+        {
+          "id": "api/management/user-management/user-topup-complete-post",
+          "title": "Admin Completes Top-up",
+          "description": "",
+          "file": "articles/api/management/user-management/user-topup-complete-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-topup-complete-post"
+        },
+        {
+          "id": "api/management/user-management/user-topup-get",
+          "title": "Get All Top-up Records",
+          "description": "",
+          "file": "articles/api/management/user-management/user-topup-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/user-management/user-topup-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/vendors",
+      "title": "API Reference",
+      "pages": [
+        {
+          "id": "api/management/vendors/vendors-get",
+          "title": "Get All Vendors",
+          "description": "",
+          "file": "articles/api/management/vendors/vendors-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/vendors/vendors-get"
+        },
+        {
+          "id": "api/management/vendors/vendors-id-delete",
+          "title": "Delete Vendor",
+          "description": "",
+          "file": "articles/api/management/vendors/vendors-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/vendors/vendors-id-delete"
+        },
+        {
+          "id": "api/management/vendors/vendors-id-get",
+          "title": "Get Specific Vendor",
+          "description": "",
+          "file": "articles/api/management/vendors/vendors-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/vendors/vendors-id-get"
+        },
+        {
+          "id": "api/management/vendors/vendors-post",
+          "title": "Create Vendor",
+          "description": "",
+          "file": "articles/api/management/vendors/vendors-post.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/vendors/vendors-post"
+        },
+        {
+          "id": "api/management/vendors/vendors-put",
+          "title": "Update Vendor",
+          "description": "",
+          "file": "articles/api/management/vendors/vendors-put.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/vendors/vendors-put"
+        },
+        {
+          "id": "api/management/vendors/vendors-search-get",
+          "title": "Search Vendors",
+          "description": "",
+          "file": "articles/api/management/vendors/vendors-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/api/management/vendors/vendors-search-get"
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "title": "User Guide",
+      "pages": [
+        {
+          "id": "legal/acceptable-use",
+          "title": "Compliance and Acceptable Use Policy",
+          "description": "Compliance Statement and Acceptable Use Policy for the New API Project",
+          "file": "articles/legal/acceptable-use.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/legal/acceptable-use"
+        }
+      ]
+    },
+    {
+      "id": "plugins",
+      "title": "User Guide",
+      "pages": [
+        {
+          "id": "plugins/api-reference",
+          "title": "Task Plugin API v1 Reference",
+          "description": "Manifest, context, lifecycle, native routes, host protocols, usage, artifacts, and streaming capabilities of task plugins.",
+          "file": "articles/plugins/api-reference.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/plugins/api-reference"
+        },
+        {
+          "id": "plugins/billing",
+          "title": "Usage and Billing",
+          "description": "Understand plugin usage fields, model usage grouping, billing expressions, and plugin-level price overrides.",
+          "file": "articles/plugins/billing.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/plugins/billing"
+        },
+        {
+          "id": "plugins/configuration",
+          "title": "Channel Configuration",
+          "description": "Configure channels, upstream addresses, keys, models, and groups for task plugins, and understand model mapping and compatibility with old channels.",
+          "file": "articles/plugins/configuration.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/plugins/configuration"
+        },
+        {
+          "id": "plugins/development",
+          "title": "Development Guide",
+          "description": "Write a complete minimal task plugin, verify request construction, response submission, and polling status, and debug with fixtures and sandbox.",
+          "file": "articles/plugins/development.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/plugins/development"
+        },
+        {
+          "id": "plugins/faq",
+          "title": "FAQ",
+          "description": "Troubleshooting issues with task plugin permissions, import, compatibility, routing, channels, billing, and artifacts.",
+          "file": "articles/plugins/faq.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/plugins/faq"
+        },
+        {
+          "id": "plugins",
+          "title": "Plugins",
+          "description": "Extend New API's image, video, music, and other task capabilities through task plugins. Learn about installation, configuration, and development processes.",
+          "file": "articles/plugins.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/plugins"
+        },
+        {
+          "id": "plugins/installation",
+          "title": "Installation and Management",
+          "description": "Import task plugins using the plugin marketplace or official installation URL, and manage their enabled status, versions, and market sources.",
+          "file": "articles/plugins/installation.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/plugins/installation"
+        },
+        {
+          "id": "plugins/publishing",
+          "title": "Release Specification",
+          "description": "Organize plugin versions, write release notes according to official repository conventions, and generate and verify market indexes.",
+          "file": "articles/plugins/publishing.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/plugins/publishing"
+        },
+        {
+          "id": "plugins/usage",
+          "title": "Calling Guide",
+          "description": "Submit tasks, query status, and retrieve artifacts with your instance API key using native routes and Image, Video, and Responses protocols.",
+          "file": "articles/plugins/usage.json",
+          "sourceUrl": "https://docs.newapi.pro/en/docs/plugins/usage"
+        }
+      ]
+    }
+  ]
+}

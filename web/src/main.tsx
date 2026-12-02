@@ -30,6 +30,7 @@ import { readCachedStatus, statusQueryOptions } from '@/lib/status-query'
 
 import { DirectionProvider } from './context/direction-provider'
 import { FontProvider } from './context/font-provider'
+import { SiteStyleProvider } from './context/site-style-provider'
 import { ThemeProvider } from './context/theme-provider'
 import './i18n/config'
 // Generated Routes
@@ -37,6 +38,24 @@ import { routeTree } from './routeTree.gen'
 
 // Styles
 import './styles/index.css'
+import './styles/cartoon-theme.css'
+import './styles/cartoon-home.css'
+import './styles/cartoon-pages.css'
+import './styles/professional-theme.css'
+import './styles/professional-home.css'
+import './styles/professional-showcase.css'
+import './styles/professional-integration.css'
+import './styles/professional-capabilities.css'
+import './styles/professional-footer.css'
+import './styles/professional-pages.css'
+import './styles/professional-continuity.css'
+import './styles/professional-depth.css'
+import './styles/professional-model-depth.css'
+import './styles/professional-studio.css'
+import './styles/professional-capability-studio.css'
+import './styles/professional-integration-studio.css'
+import './styles/professional-controls.css'
+import './styles/professional-scene-navigation.css'
 
 // Ensure VChart theme is initialized before any chart mounts (prevents white default theme flash)
 // VChart theme is driven by our ThemeProvider (html.light/html.dark) via per-chart `theme` prop.
@@ -106,11 +125,13 @@ if (!rootElement.innerHTML) {
     <StrictMode>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
-          <FontProvider>
-            <DirectionProvider>
-              <RouterProvider router={router} />
-            </DirectionProvider>
-          </FontProvider>
+          <SiteStyleProvider>
+            <FontProvider>
+              <DirectionProvider>
+                <RouterProvider router={router} />
+              </DirectionProvider>
+            </FontProvider>
+          </SiteStyleProvider>
         </ThemeProvider>
       </QueryClientProvider>
     </StrictMode>

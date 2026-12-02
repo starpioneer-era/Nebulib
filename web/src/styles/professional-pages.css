@@ -1,0 +1,988 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+
+/* Professional surfaces override route palettes without changing their layouts. */
+:root[data-site-style='professional']
+  .console-ui-trial
+  [data-slot='section-page-header'],
+:root[data-site-style='professional'] .playground-ui-trial .playground-header {
+  background: #f7f9fc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+:root[data-site-style='professional']
+  .console-ui-trial
+  [data-slot='section-page-header']
+  h2,
+:root[data-site-style='professional'] .docs-ui-trial h1,
+:root[data-site-style='professional'] .pricing-ui-trial .pricing-page-title h1,
+:root[data-site-style='professional'] .wallet-ui-trial .wallet-overview h1,
+:root[data-site-style='professional'] .rankings-ui-trial .rankings-hero h1,
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-heading
+  h1,
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-empty-state
+  h2 {
+  color: #172033;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+/* Overview: preserve all numeric and chart geometry. */
+:root[data-site-style='professional']
+  .console-ui-trial
+  :is(
+    .dashboard-summary,
+    .dashboard-panel,
+    .dashboard-setup-panel,
+    .dashboard-quick-actions
+  ),
+:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-results
+  [data-slot='card'],
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  :is(.wallet-stat, [data-slot='card']),
+:root[data-site-style='professional'] .rankings-ui-trial .rankings-card,
+:root[data-site-style='professional'] .keys-ui-trial .keys-connection-guide {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px #17203308;
+}
+
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-overview-title::before {
+  background: #eef4ff;
+  border: 1px solid #e2e8f0;
+}
+
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-balance-panel {
+  background: #eef4ff;
+  border-color: #e2e8f0;
+}
+
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-balance-value,
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  .wallet-stat[data-emphasis='balance']
+  .wallet-stat-value,
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  .rankings-total
+  > div:first-child {
+  color: #172033;
+}
+
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-balance-details
+  > div,
+:root[data-site-style='professional'] .console-ui-trial .dashboard-stat-tile {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+:root[data-site-style='professional'] .console-ui-trial .dashboard-panel-header,
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  .wallet-recharge-card
+  [data-slot='card-header'] {
+  background: #f7f9fc;
+}
+
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-request-preview {
+  color: #172033;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px #17203308;
+}
+
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-quick-action {
+  background: #f7f9fc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-quick-action:hover {
+  background: #eef4ff;
+  border-color: #e2e8f0;
+}
+
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-quick-action
+  > span:first-child {
+  color: #172033;
+  background: #eef4ff;
+}
+
+/* Docs keep their reading width, anchor positions, and code scrolling. */
+:root[data-site-style='professional'] .docs-ui-trial .docs-article:target {
+  border-bottom-color: #245eea;
+}
+
+:root[data-site-style='professional'] .docs-ui-trial .docs-page-intro,
+:root[data-site-style='professional'] .rankings-ui-trial .rankings-hero {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+:root[data-site-style='professional'] .docs-ui-trial .docs-reference-link {
+  color: #172033;
+  background: #eef4ff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px #17203308;
+  font-weight: 600;
+}
+
+:root[data-site-style='professional']
+  .docs-ui-trial
+  .docs-reference-link:hover {
+  background: #e5edff;
+}
+
+:root[data-site-style='professional'] .docs-ui-trial .docs-topic-nav a {
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+:root[data-site-style='professional']
+  .docs-ui-trial
+  .docs-topic-nav
+  a[aria-current='page'] {
+  color: #172033;
+  background: #eef4ff;
+  border-color: #e2e8f0;
+  box-shadow: 0 1px 3px #17203308;
+  font-weight: 600;
+}
+
+:root[data-site-style='professional']
+  .docs-ui-trial
+  .docs-topic-nav
+  a[aria-current='page']
+  .docs-nav-mark {
+  background: #172033;
+  border-color: #e2e8f0;
+}
+
+:root[data-site-style='professional']
+  .docs-ui-trial
+  :is(.docs-address-box, .docs-code-block) {
+  color: #172033;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px #17203308;
+}
+
+:root[data-site-style='professional'] .docs-ui-trial .docs-code-header {
+  color: #172033;
+  background: #eef4ff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+:root[data-site-style='professional'] .docs-ui-trial .docs-code-block pre,
+:root[data-site-style='professional'] .docs-ui-trial .docs-address-box > code {
+  color: #172033;
+}
+
+:root[data-site-style='professional'] .docs-ui-trial .docs-callout {
+  color: #172033;
+  background: #eef4ff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+:root[data-site-style='professional'] .docs-ui-trial .docs-step-number {
+  color: #172033;
+  background: #eef4ff;
+  border: 1px solid #e2e8f0;
+  font-weight: 600;
+}
+
+:root[data-site-style='professional'] .docs-ui-trial .docs-client-fields li {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+/* The marketplace shares the homepage palette while preserving its controls. */
+html:root[data-site-style='professional'] .pricing-ui-trial {
+  --foreground: #172b49;
+  --card-foreground: #172b49;
+  --muted-foreground: #536981;
+  --primary: #245eea;
+  --border: #cfdeef;
+  --accent: #eef5ff;
+  color: #172b49;
+  background: linear-gradient(180deg, #ffffff 0, #f4f8fd 480px, #f8fafd 100%);
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-page-shell {
+  width: min(1200px, calc(100% - 80px));
+  padding-block: 100px 64px;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-page-intro {
+  gap: 40px;
+  align-items: start;
+  padding-block: 36px 32px;
+}
+
+html:root[data-site-style='professional'] .pricing-ui-trial .pricing-eyebrow {
+  margin-bottom: 14px;
+  color: #245eea;
+  letter-spacing: 0.08em;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-page-title
+  h1 {
+  color: #172b49;
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  :is(
+    .pricing-page-description,
+    .pricing-model-count,
+    .pricing-reading-guide p
+  ) {
+  color: #536981;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-model-count {
+  margin-top: 24px;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-model-count
+  > span {
+  flex-shrink: 0;
+  border-color: #245eea;
+  background: #245eea;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-reading-guide {
+  border-color: #cfdeef;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  :is(
+    .pricing-reading-guide h2,
+    .pricing-reading-guide h3,
+    .pricing-search-caption
+  ) {
+  color: #172b49;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-reading-guide
+  li
+  > div {
+  min-width: 0;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-reading-guide
+  svg {
+  color: #245eea;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-search-panel {
+  gap: 24px;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  border: 1px solid #cfdeef;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #ffffff, #f4f8ff);
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-model-search {
+  max-width: none;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-search-panel
+  input {
+  border-color: #cfdeef;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-search-panel
+  input:focus-visible {
+  border-color: #245eea;
+  outline: 2px solid #245eea;
+  outline-offset: 2px;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  :is(.pricing-sidebar, .pricing-toolbar, .pricing-catalog-empty),
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-results
+  [data-slot='card'] {
+  background: #ffffff;
+  border: 1px solid #cfdeef;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #17375c04;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-sidebar
+  button[aria-pressed='true'] {
+  color: #245eea;
+  background: #eaf2ff;
+  border-color: #bed3f1;
+  box-shadow: none;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-results
+  [data-slot='card']:hover {
+  border-color: #a9c4eb;
+  box-shadow: 0 4px 14px #17375c09;
+}
+
+html:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-catalog-empty
+  [data-slot='empty-icon'] {
+  color: #245eea;
+  background: #eef5ff;
+  border: 1px solid #cfdeef;
+}
+
+@media (max-width: 767px) {
+  html:root[data-site-style='professional']
+    .pricing-ui-trial
+    .pricing-page-shell {
+    width: calc(100% - 40px);
+    padding-block: 80px 40px;
+  }
+
+  html:root[data-site-style='professional']
+    .pricing-ui-trial
+    .pricing-page-intro {
+    gap: 28px;
+    padding-block: 28px;
+  }
+
+  html:root[data-site-style='professional']
+    .pricing-ui-trial
+    .pricing-search-panel {
+    gap: 12px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  html:root[data-site-style='professional']
+    .pricing-ui-trial
+    .pricing-reading-guide
+    ul {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  html:root[data-site-style='professional']
+    .pricing-ui-trial
+    .pricing-reading-guide
+    li {
+    display: flex;
+  }
+
+  html:root[data-site-style='professional']
+    .pricing-ui-trial
+    .pricing-reading-guide
+    li
+    > svg {
+    margin-bottom: 0;
+  }
+}
+
+/* Wallet tables, amounts, and selected states remain independent. */
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  .wallet-stat[data-emphasis='balance'] {
+  background: #eef4ff;
+  border-color: #e2e8f0;
+}
+
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  :is(.wallet-amount-option, .wallet-payment-option) {
+  color: #172033;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  .wallet-amount-option[aria-pressed='true'] {
+  color: #172033;
+  background: #eef4ff;
+  border-color: #e2e8f0;
+  box-shadow: inset 0 0 0 1px #245eea;
+}
+
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  .wallet-amount-option:not(:disabled):hover,
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  .wallet-payment-option:not(:disabled):hover {
+  color: #172033;
+  background: #eef4ff;
+  border-color: #e2e8f0;
+}
+
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  .wallet-amount-option[aria-pressed='true']:not(:disabled):hover {
+  background: #eef4ff;
+}
+
+/* Connection guide and chat: no changes to scrolling or collapse geometry. */
+:root[data-site-style='professional'] .keys-ui-trial .keys-guide-address {
+  color: #172033;
+  background: #f7f9fc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+:root[data-site-style='professional']
+  .keys-ui-trial
+  [data-slot='table-row']:hover {
+  background: #eef4ff;
+}
+
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-model-selector {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-composer-surface {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px #17203308;
+}
+
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-composer-surface:focus-within {
+  border-color: #245eea;
+  box-shadow: 0 1px 3px #17203308;
+  outline: 2px solid #245eea;
+  outline-offset: 3px;
+}
+
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-composer-footer {
+  background: #f7f9fc;
+  border-top: 1px solid #e2e8f0;
+}
+
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-parameter-sidebar {
+  background: #ffffff;
+  border-left: 1px solid #e2e8f0;
+}
+
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-empty-icon {
+  color: #172033;
+  background: #eef4ff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px #17203308;
+}
+
+:root[data-site-style='professional'] .playground-ui-trial .playground-example {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px #17203308;
+}
+
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-example:hover {
+  background: #eef4ff;
+  border-color: #e2e8f0;
+}
+
+/* Rankings keep positive/negative semantics and the original ordering. */
+:root[data-site-style='professional'] .rankings-ui-trial {
+  --success: #24724e;
+  --destructive: #b0324b;
+}
+
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  .rankings-period-tabs
+  [data-slot='tabs-list'] {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  .rankings-period-tabs
+  [data-slot='tabs-trigger'][aria-selected='true'] {
+  color: #172033;
+  background: #eef4ff;
+  border-color: #e2e8f0;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #245eea;
+}
+
+:root[data-site-style='professional'] .rankings-ui-trial .rankings-list-block {
+  background: #f7f9fc;
+}
+
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  :is(.rankings-model-row, .rankings-vendor-row, .rankings-pulse-row) {
+  border-bottom-color: #e2e8f0;
+}
+
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  [data-top-rank='true']
+  > .rankings-rank {
+  color: #172033;
+  background: #eef4ff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-weight: 650;
+}
+
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  [data-rank='2'][data-top-rank='true']
+  > .rankings-rank {
+  background: #eef4ff;
+}
+
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  [data-rank='3'][data-top-rank='true']
+  > .rankings-rank {
+  background: #eef4ff;
+}
+
+/* Typography stays readable at both the full-width and stacked breakpoints. */
+:root[data-site-style='professional'] .docs-ui-trial h1,
+:root[data-site-style='professional'] .pricing-ui-trial .pricing-page-title h1,
+:root[data-site-style='professional'] .wallet-ui-trial .wallet-overview h1,
+:root[data-site-style='professional'] .rankings-ui-trial .rankings-hero h1 {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+:root[data-site-style='professional']
+  .docs-ui-trial
+  :is(.docs-page-description, .docs-article p),
+:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-page-description,
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  .wallet-overview-description,
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  .rankings-hero-description,
+:root[data-site-style='professional']
+  .playground-ui-trial
+  :is(.playground-textarea, .playground-empty-state > p) {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+:root[data-site-style='professional']
+  .docs-ui-trial
+  :is(
+    .docs-reference-link,
+    .docs-topic-nav a,
+    .docs-sidebar-note p,
+    .docs-text-link,
+    .docs-client-fields li,
+    .docs-field-list dt,
+    .docs-field-list code,
+    .docs-address-box > code,
+    .docs-code-block pre
+  ),
+:root[data-site-style='professional']
+  .pricing-ui-trial
+  :is(
+    .pricing-model-count,
+    .pricing-reading-guide h3,
+    .pricing-reading-guide p,
+    .pricing-search-caption
+  ),
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  :is(.wallet-guide h2, .wallet-guide li p, .wallet-stat-label),
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  :is(
+    .rankings-period-tabs [data-slot='tabs-trigger'],
+    .rankings-card-header > p,
+    .rankings-card-header > div > p
+  ),
+:root[data-site-style='professional']
+  .keys-ui-trial
+  :is(
+    .keys-page-description,
+    .keys-guide-step h3,
+    .keys-guide-step p,
+    .keys-guide-step a,
+    .keys-connection-guide [data-slot='accordion-trigger']
+  ),
+:root[data-site-style='professional']
+  .playground-ui-trial
+  :is(
+    .playground-heading p,
+    .playground-example,
+    .playground-clear,
+    .playground-model-notice
+  ) {
+  font-size: 0.875rem;
+}
+:root[data-site-style='professional']
+  .docs-ui-trial
+  :is(
+    .docs-eyebrow,
+    .docs-search-label,
+    .docs-sidebar-label,
+    .docs-search-hint,
+    .docs-sidebar-note a,
+    .docs-results-bar,
+    .docs-code-header,
+    .docs-address-box > div,
+    .docs-article .docs-note
+  ),
+:root[data-site-style='professional']
+  .pricing-ui-trial
+  :is(.pricing-eyebrow, .pricing-reading-guide h2),
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  :is(.wallet-kicker, .wallet-guide-title, .wallet-stat-description),
+:root[data-site-style='professional'] .rankings-ui-trial .rankings-period-label,
+:root[data-site-style='professional']
+  .keys-ui-trial
+  :is(.keys-guide-address code, [data-slot='table-head']),
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-parameter-heading
+  p {
+  font-size: 0.8125rem;
+}
+:root[data-site-style='professional'] .docs-ui-trial .docs-article h2 {
+  color: #172033;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+:root[data-site-style='professional'] .docs-ui-trial .docs-article h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+:root[data-site-style='professional']
+  .docs-ui-trial
+  .docs-faq
+  [data-slot='accordion-trigger'] {
+  font-size: 1rem;
+}
+:root[data-site-style='professional']
+  .docs-ui-trial
+  .docs-topic-nav
+  a[aria-current='page'],
+:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-sidebar
+  button[aria-pressed='true'],
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  .wallet-amount-option[aria-pressed='true'] {
+  color: #245eea;
+  border-color: #b5cafc;
+  box-shadow: none;
+}
+:root[data-site-style='professional']
+  .docs-ui-trial
+  .docs-topic-nav
+  a[aria-current='page'] {
+  box-shadow: inset 2px 0 0 #245eea;
+}
+:root[data-site-style='professional']
+  .docs-ui-trial
+  .docs-topic-nav
+  a[aria-current='page']
+  .docs-nav-mark {
+  background: #245eea;
+  border-color: #245eea;
+}
+:root[data-site-style='professional'] .docs-ui-trial .docs-callout {
+  border-left: 3px solid #245eea;
+  box-shadow: none;
+}
+:root[data-site-style='professional'] .docs-ui-trial .docs-code-header {
+  background: #f7f9fc;
+  color: #64748b;
+}
+:root[data-site-style='professional'] .docs-ui-trial .docs-code-block pre {
+  color: #334155;
+}
+:root[data-site-style='professional'] .docs-ui-trial .docs-step-number {
+  color: #245eea;
+  background: #eef4ff;
+  border-color: #d5e2ff;
+}
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-balance-panel {
+  border-color: #d5e2ff;
+}
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-overview-title::before {
+  background: #245eea;
+  border: 0;
+}
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-balance-value,
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  .wallet-stat[data-emphasis='balance']
+  .wallet-stat-value,
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  .rankings-total
+  > div:first-child {
+  color: #172033;
+}
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-quick-action
+  > span:first-child,
+:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-catalog-empty
+  [data-slot='empty-icon'],
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-empty-icon {
+  color: #245eea;
+  border-color: #d5e2ff;
+  box-shadow: none;
+}
+:root[data-site-style='professional']
+  .console-ui-trial
+  .dashboard-quick-action:hover,
+:root[data-site-style='professional']
+  .pricing-ui-trial
+  .pricing-results
+  [data-slot='card']:hover,
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-example:hover {
+  border-color: #b5cafc;
+  box-shadow: 0 2px 6px #1720330a;
+}
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  .wallet-stat[data-emphasis='balance'] {
+  border-color: #d5e2ff;
+}
+:root[data-site-style='professional']
+  .wallet-ui-trial
+  .wallet-amount-option[aria-pressed='true']:not(:disabled):hover {
+  color: #245eea;
+  border-color: #245eea;
+}
+:root[data-site-style='professional']
+  .playground-ui-trial
+  .playground-composer-surface:focus-within {
+  box-shadow: 0 0 0 3px #245eea15;
+  outline: none;
+}
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  .rankings-period-tabs
+  [data-slot='tabs-list'] {
+  background: #eef2f7;
+}
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  .rankings-period-tabs
+  [data-slot='tabs-trigger'][aria-selected='true'] {
+  color: #245eea;
+  background: #ffffff;
+  border-color: #d5e2ff;
+  box-shadow: 0 1px 3px #1720330a;
+}
+:root[data-site-style='professional']
+  .rankings-ui-trial
+  [data-top-rank='true']
+  > .rankings-rank {
+  color: #245eea;
+  background: #eef4ff;
+  border-color: #d5e2ff;
+  font-weight: 600;
+}
+
+/* Public page headers share the homepage glass edge outside the reading area. */
+html:root[data-site-style='professional']:not(.dark)
+  :is(.docs-page-intro, .rankings-hero, .pricing-page-intro) {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      #3778d0,
+      #9adaef 12%,
+      #d7e4ee 33%,
+      transparent 93%
+    );
+  }
+}
+html:root[data-site-style='professional'] .pricing-category-nav {
+  align-items: center;
+  gap: 6px;
+  padding-block: 8px 16px;
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    border-radius: 999px;
+    padding-inline: 16px;
+  }
+  a[aria-current='page'] {
+    color: white;
+    background: #2559ac;
+    border-color: #2559ac;
+  }
+}
+html:root[data-site-style='professional'] .docs-ui-trial {
+  .docs-sidebar:focus-within .docs-search-field:focus-within {
+    outline: 2px solid #437ec0;
+    outline-offset: 2px;
+  }
+  .docs-mobile-directory [data-slot='accordion-trigger'] {
+    min-height: 44px;
+  }
+  .docs-article :is(h2, h3) {
+    scroll-margin-top: 92px;
+  }
+}
+html:root[data-site-style='professional'] .rankings-ui-trial {
+  .rankings-row-metric {
+    font-variant-numeric: tabular-nums;
+  }
+  .rankings-vendor-row + .rankings-vendor-row {
+    border-block-start: 1px solid var(--border);
+  }
+}
+@media (max-width: 640px) {
+  html:root[data-site-style='professional'] {
+    .rankings-ui-trial .rankings-period-control {
+      width: 100%;
+      min-width: 0;
+    }
+    .rankings-period-tabs [role='tablist'] {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: 100%;
+      height: auto;
+    }
+    .rankings-period-tabs [role='tab'] {
+      min-height: 44px;
+      white-space: normal;
+      line-height: 1.3;
+    }
+    .pricing-category-nav a {
+      min-height: 44px;
+      padding-inline: 12px;
+    }
+  }
+}

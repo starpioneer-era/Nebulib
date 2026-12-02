@@ -46,6 +46,7 @@ export function NavLinkItem({ link, className }: NavLinkItemProps) {
         rel='noopener noreferrer'
         className={linkClassName}
         aria-disabled={link.disabled}
+        aria-current={link.isActive ? 'page' : undefined}
       >
         {link.title}
       </a>
@@ -53,7 +54,12 @@ export function NavLinkItem({ link, className }: NavLinkItemProps) {
   }
 
   return (
-    <Link to={link.href} className={linkClassName} disabled={link.disabled}>
+    <Link
+      to={link.href}
+      className={linkClassName}
+      disabled={link.disabled}
+      aria-current={link.isActive ? 'page' : undefined}
+    >
       {link.title}
     </Link>
   )
@@ -76,9 +82,9 @@ export function NavLinkList({
 }: NavLinkListProps) {
   return (
     <>
-      {links.map((link, index) => (
+      {links.map((link) => (
         <NavLinkItem
-          key={index}
+          key={`${link.href}-${link.title}`}
           link={link}
           className={cn(className, itemClassName)}
         />

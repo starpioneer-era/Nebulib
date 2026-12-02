@@ -1,0 +1,6 @@
+Documentation snapshot from https://github.com/QuantumNous/new-api-docs-v1
+Revision: 7a51d8d6aa72f15f9fff8d1eb46e83d2a88075e2
+Documentation content: CC0 1.0 Universal. OpenAPI definitions: upstream dual-license notice preserved.
+MDX layout components are converted to static Markdown, API operations retain their complete OpenAPI definition.
+Interactive community questionnaires remain linked to the original site. Trademarks/logos are not imported.
+Images are loaded from the original documentation origin. This is a fixed snapshot, not a live mirror.

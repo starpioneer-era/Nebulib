@@ -1,0 +1,92 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+/* Light, architectural connection motif for the professional homepage. */
+:root[data-site-style='professional'] .home-ui-trial .routing-figure {
+  position: relative;
+  isolation: isolate;
+  padding: 24px 18px 18px;
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+:root[data-site-style='professional'] .home-ui-trial .routing-figure::before {
+  display: none;
+}
+
+:root[data-site-style='professional'] .home-ui-trial .routing-stage::before {
+  content: '';
+  position: absolute;
+  inset: -2% -4% -4%;
+  z-index: -1;
+  height: auto;
+  border: 1px solid #e6edf6;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #edf4ff80,
+    #f8fbff40 60%,
+    transparent 72%
+  );
+  transform: rotate(-24deg);
+}
+
+:root[data-site-style='professional'] .home-ui-trial .routing-stage {
+  background: none;
+}
+
+:root[data-site-style='professional'] .home-ui-trial .routing-gateway-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+:root[data-site-style='professional'] .home-ui-trial .routing-app,
+:root[data-site-style='professional'] .home-ui-trial .routing-provider {
+  border-color: #d7e2ef;
+  background: #ffffffed;
+  box-shadow: 0 6px 18px -10px #355c8e26;
+}
+
+:root[data-site-style='professional'] .home-ui-trial .routing-core {
+  border-color: #326de3;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #3978ee, #245bd5);
+  box-shadow:
+    0 0 0 7px #ffffffb3,
+    0 10px 26px -10px #2b61ba66;
+}
+
+:root[data-site-style='professional']
+  .home-ui-trial
+  .routing-figure
+  figcaption {
+  margin-top: 12px;
+  padding-top: 18px;
+  border-color: #dfe7f2;
+}
+
+@media (max-width: 767px) {
+  :root[data-site-style='professional'] .home-ui-trial .routing-figure {
+    padding: 16px 8px 4px;
+  }
+}

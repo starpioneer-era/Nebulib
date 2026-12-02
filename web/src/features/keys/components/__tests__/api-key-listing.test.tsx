@@ -53,6 +53,7 @@ import {
 import { apiKeySchema, type ApiKey } from '../../types'
 import { ApiKeyQuotaCell } from '../api-key-quota-cell'
 import { useApiKeysColumns } from '../api-keys-columns'
+import { ApiKeysDialogs } from '../api-keys-dialogs'
 import { ApiKeysProvider } from '../api-keys-provider'
 import { ApiKeysTable } from '../api-keys-table'
 
@@ -302,6 +303,115 @@ function KeysPage() {
     </ApiKeysProvider>
   )
 }
+
+function EmptyKeysPage() {
+  return (
+    <ApiKeysProvider>
+      <ApiKeysTable />
+      <ApiKeysDialogs />
+    </ApiKeysProvider>
+  )
+}
+
+async function renderEmptyKeysPage(initialEntry: string, mobile: boolean) {
+  const matchMedia = window.matchMedia
+  vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
+    ...matchMedia(query),
+    matches: query.includes('max-width') ? mobile : matchMedia(query).matches,
+  }))
+  vi.mocked(api.get).mockImplementation(async (url) => {
+    if (url === '/api/user/models') {
+      return { data: { success: true, data: [] } }
+    }
+    if (url === '/api/user/self/groups') {
+      return { data: { success: true, data: { default: { ratio: 1 } } } }
+    }
+    if (url === '/api/token/auto-groups') {
+      return { data: { success: true, data: { groups: [], max_count: 3 } } }
+    }
+    if (
+      url.startsWith('/api/token/?') ||
+      url.startsWith('/api/token/search?')
+    ) {
+      return { data: { success: true, data: { items: [], total: 0 } } }
+    }
+    throw new Error(`Unexpected test request: ${url}`)
+  })
+  const post = vi.spyOn(api, 'post').mockResolvedValue({
+    data: { success: true },
+  })
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+  client.setQueryData(['status'], {})
+  clients.push(client)
+  const root = createRootRoute()
+  const auth = createRoute({ getParentRoute: () => root, id: '_authenticated' })
+  const keysRoute = createRoute({
+    getParentRoute: () => auth,
+    path: 'keys/',
+    component: EmptyKeysPage,
+  })
+  const router = createRouter({
+    routeTree: root.addChildren([auth.addChildren([keysRoute])]),
+    history: createMemoryHistory({ initialEntries: [initialEntry] }),
+  })
+  await router.load()
+  render(
+    <I18nextProvider i18n={i18n}>
+      <QueryClientProvider client={client}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>
+    </I18nextProvider>
+  )
+  return { post }
+}
+
+it.each([
+  { viewport: 'desktop', mobile: false },
+  { viewport: 'mobile', mobile: true },
+])(
+  'offers the original create drawer for an unfiltered empty $viewport list',
+  async ({ mobile }) => {
+    const user = userEvent.setup()
+    const { post } = await renderEmptyKeysPage('/keys/', mobile)
+    expect(await screen.findByText('No API Keys Found')).toBeVisible()
+    expect(
+      screen.getByText(
+        'No API keys available. Create your first API key to get started.'
+      )
+    ).toBeVisible()
+    const create = screen.getByRole('button', { name: 'Create API Key' })
+    act(() => create.focus())
+    await user.keyboard('{Enter}')
+    const drawer = await screen.findByRole('dialog', { name: 'Create API Key' })
+    expect(within(drawer).getByRole('textbox', { name: 'Name' })).toBeVisible()
+    expect(post).not.toHaveBeenCalled()
+  }
+)
+
+it.each([
+  { viewport: 'desktop', mobile: false, search: '?filter=missing-key' },
+  { viewport: 'mobile', mobile: true, search: '?status=%5B%222%22%5D' },
+])(
+  'shows search guidance instead of first-key creation for a filtered empty $viewport list',
+  async ({ mobile, search }) => {
+    await renderEmptyKeysPage(`/keys/${search}`, mobile)
+    expect(await screen.findByText('No results found')).toBeVisible()
+    expect(
+      screen.getByText('No records found. Try adjusting your filters.')
+    ).toBeVisible()
+    expect(
+      screen.queryByText(
+        'No API keys available. Create your first API key to get started.'
+      )
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Create API Key' })
+    ).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Reset' })).toBeVisible()
+  }
+)
 
 async function renderKeysPage(status = 1, overrides: Partial<ApiKey> = {}) {
   let currentKey = { ...key, status, ...overrides }

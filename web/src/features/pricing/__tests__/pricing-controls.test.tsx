@@ -25,6 +25,7 @@ import {
   PricingToolbar,
   type PricingToolbarProps,
 } from '../components/pricing-toolbar'
+import { SearchBar } from '../components/search-bar'
 import { filterByQuotaType } from '../lib/filters'
 import type { PricingModel } from '../types'
 
@@ -384,6 +385,40 @@ describe('pricing controls', () => {
     expect(props.onSortChange).toHaveBeenCalledWith('requests')
   })
 
+  it('shows only one accessible heading and description when opening mobile filters', async () => {
+    const user = userEvent.setup()
+    render(<PricingToolbar {...toolbarProps()} />)
+    await user.click(screen.getByRole('button', { name: 'Filter' }))
+
+    const dialog = await screen.findByRole('dialog', { name: 'Filter' })
+    expect(
+      within(dialog).getAllByRole('heading', { name: 'Filter' })
+    ).toHaveLength(1)
+    expect(dialog).toHaveAccessibleDescription(
+      'Filter models by provider, group, type, endpoint, and tags.'
+    )
+    expect(
+      within(dialog).getByText(
+        'Filter models by provider, group, type, endpoint, and tags.'
+      )
+    ).toBeVisible()
+    expect(
+      within(dialog).queryByText(
+        'Refine models by provider, group, type, and tags.'
+      )
+    ).not.toBeInTheDocument()
+  })
+
+  it('keeps the desktop sidebar heading and description by default', () => {
+    render(<PricingSidebar {...toolbarProps()} />)
+
+    expect(screen.getByRole('heading', { name: 'Filter' })).toBeVisible()
+    expect(
+      screen.getByText('Refine models by provider, group, type, and tags.')
+    ).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Reset' })).toBeDisabled()
+  })
+
   it('opens mobile filters from the left, selects a group, and restores focus on close', async () => {
     const props = toolbarProps()
     const user = userEvent.setup()
@@ -405,9 +440,39 @@ describe('pricing controls', () => {
     expect(
       within(dialog).getByRole('button', { name: /premium/ })
     ).toHaveAttribute('aria-pressed', 'true')
+    expect(within(dialog).getByText('Filters active')).toBeVisible()
     await user.click(within(dialog).getByRole('button', { name: 'Reset' }))
     expect(props.onClearFilters).toHaveBeenCalledOnce()
     await user.keyboard('{Escape}')
     expect(await screen.findByRole('button', { name: /Filter/ })).toHaveFocus()
+  })
+})
+
+describe('model catalog search controls', () => {
+  it('keeps keyboard search focus and escape behavior after styling', async () => {
+    const user = userEvent.setup()
+    render(<SearchBar value='' onChange={vi.fn()} onClear={vi.fn()} />)
+    const input = screen.getByRole('textbox', { name: 'Search models' })
+    await user.keyboard('{Control>}k{/Control}')
+    expect(input).toHaveFocus()
+    await user.keyboard('{Escape}')
+    expect(input).not.toHaveFocus()
+  })
+
+  it('offers an accessible clear action only when a search is present', async () => {
+    const user = userEvent.setup()
+    const onClear = vi.fn()
+    const onChange = vi.fn()
+    const { rerender } = render(
+      <SearchBar value='' onChange={onChange} onClear={onClear} />
+    )
+    expect(
+      screen.queryByRole('button', { name: 'Clear search' })
+    ).not.toBeInTheDocument()
+    rerender(
+      <SearchBar value='example-model' onChange={onChange} onClear={onClear} />
+    )
+    await user.click(screen.getByRole('button', { name: 'Clear search' }))
+    expect(onClear).toHaveBeenCalledOnce()
   })
 })

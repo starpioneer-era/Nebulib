@@ -1,0 +1,2458 @@
+{
+  "revision": "7a51d8d6aa72f15f9fff8d1eb46e83d2a88075e2",
+  "repository": "https://github.com/QuantumNous/new-api-docs-v1",
+  "license": "CC0-1.0",
+  "defaultId": "index",
+  "groups": [
+    {
+      "id": "guide",
+      "title": "使用指南",
+      "pages": [
+        {
+          "id": "index",
+          "title": "快速开始",
+          "description": "部署 New API，配置模型渠道与 API 密钥，完成第一次 AI API 调用。",
+          "file": "articles/index.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs"
+        },
+        {
+          "id": "guide/wiki/basic-concepts/project-introduction",
+          "title": "项目介绍",
+          "description": "了解 New API，面向合法授权场景的 AI API 网关与用量管理系统",
+          "file": "articles/guide/wiki/basic-concepts/project-introduction.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/wiki/basic-concepts/project-introduction"
+        },
+        {
+          "id": "guide/wiki/basic-concepts/features-introduction",
+          "title": "特性说明",
+          "description": "",
+          "file": "articles/guide/wiki/basic-concepts/features-introduction.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/wiki/basic-concepts/features-introduction"
+        },
+        {
+          "id": "guide/wiki/basic-concepts/technical-architecture",
+          "title": "技术架构",
+          "description": "",
+          "file": "articles/guide/wiki/basic-concepts/technical-architecture.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/wiki/basic-concepts/technical-architecture"
+        },
+        {
+          "id": "guide/wiki/basic-concepts/analytics-setup",
+          "title": "分析工具设置指南",
+          "description": "",
+          "file": "articles/guide/wiki/basic-concepts/analytics-setup.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/wiki/basic-concepts/analytics-setup"
+        },
+        {
+          "id": "guide/wiki/basic-concepts/performance-analysis",
+          "title": "性能分析设置指南",
+          "description": "",
+          "file": "articles/guide/wiki/basic-concepts/performance-analysis.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/wiki/basic-concepts/performance-analysis"
+        },
+        {
+          "id": "guide/wiki/changelog",
+          "title": "更新日志",
+          "description": "",
+          "file": "articles/guide/wiki/changelog.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/wiki/changelog"
+        },
+        {
+          "id": "guide/feature-guide",
+          "title": "功能指南概述",
+          "description": "New API 功能指南，按用户指南、管理员指南和系统设置指南组织。",
+          "file": "articles/guide/feature-guide.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide"
+        },
+        {
+          "id": "guide/about",
+          "title": "关于",
+          "description": "",
+          "file": "articles/guide/about.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/about"
+        },
+        {
+          "id": "guide/document",
+          "title": "文档",
+          "description": "",
+          "file": "articles/guide/document.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/document"
+        },
+        {
+          "id": "guide/home",
+          "title": "首页",
+          "description": "",
+          "file": "articles/guide/home.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/home"
+        },
+        {
+          "id": "guide/pricing",
+          "title": "定价",
+          "description": "",
+          "file": "articles/guide/pricing.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/pricing"
+        },
+        {
+          "id": "guide/console/dashboard",
+          "title": "数据看板",
+          "description": "",
+          "file": "articles/guide/console/dashboard.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/dashboard"
+        },
+        {
+          "id": "guide/console/api-token",
+          "title": "API 令牌",
+          "description": "",
+          "file": "articles/guide/console/api-token.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/api-token"
+        },
+        {
+          "id": "guide/console/channel-management",
+          "title": "渠道",
+          "description": "",
+          "file": "articles/guide/console/channel-management.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/channel-management"
+        },
+        {
+          "id": "guide/console/chat",
+          "title": "聊天",
+          "description": "",
+          "file": "articles/guide/console/chat.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/chat"
+        },
+        {
+          "id": "guide/console/playground",
+          "title": "操练场",
+          "description": "",
+          "file": "articles/guide/console/playground.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/playground"
+        },
+        {
+          "id": "guide/console/usage-log",
+          "title": "使用日志",
+          "description": "",
+          "file": "articles/guide/console/usage-log.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/usage-log"
+        },
+        {
+          "id": "guide/console/drawing-log",
+          "title": "绘图日志",
+          "description": "",
+          "file": "articles/guide/console/drawing-log.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/drawing-log"
+        },
+        {
+          "id": "guide/console/task-log",
+          "title": "任务日志",
+          "description": "",
+          "file": "articles/guide/console/task-log.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/task-log"
+        },
+        {
+          "id": "guide/console/user-management",
+          "title": "用户管理",
+          "description": "",
+          "file": "articles/guide/console/user-management.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/user-management"
+        },
+        {
+          "id": "guide/console/redeem-code-management",
+          "title": "兑换码",
+          "description": "",
+          "file": "articles/guide/console/redeem-code-management.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/redeem-code-management"
+        },
+        {
+          "id": "guide/console/wallet",
+          "title": "钱包",
+          "description": "",
+          "file": "articles/guide/console/wallet.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/wallet"
+        },
+        {
+          "id": "guide/console/profile",
+          "title": "个人设置",
+          "description": "",
+          "file": "articles/guide/console/profile.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/profile"
+        },
+        {
+          "id": "guide/console/settings/system-settings",
+          "title": "系统设置",
+          "description": "",
+          "file": "articles/guide/console/settings/system-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/settings/system-settings"
+        },
+        {
+          "id": "guide/console/settings/model-settings",
+          "title": "模型相关设置",
+          "description": "",
+          "file": "articles/guide/console/settings/model-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/settings/model-settings"
+        },
+        {
+          "id": "guide/console/settings/rate-settings",
+          "title": "倍率设置",
+          "description": "",
+          "file": "articles/guide/console/settings/rate-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/settings/rate-settings"
+        },
+        {
+          "id": "guide/console/settings/rate-limit-settings",
+          "title": "速率限制设置",
+          "description": "",
+          "file": "articles/guide/console/settings/rate-limit-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/settings/rate-limit-settings"
+        },
+        {
+          "id": "guide/console/settings/dashboard-settings",
+          "title": "数据看板",
+          "description": "",
+          "file": "articles/guide/console/settings/dashboard-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/settings/dashboard-settings"
+        },
+        {
+          "id": "guide/console/settings/chat-settings",
+          "title": "聊天设置",
+          "description": "",
+          "file": "articles/guide/console/settings/chat-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/settings/chat-settings"
+        },
+        {
+          "id": "guide/console/settings/drawing-settings",
+          "title": "绘图设置",
+          "description": "",
+          "file": "articles/guide/console/settings/drawing-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/settings/drawing-settings"
+        },
+        {
+          "id": "guide/console/settings/payment-settings",
+          "title": "支付设置",
+          "description": "",
+          "file": "articles/guide/console/settings/payment-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/settings/payment-settings"
+        },
+        {
+          "id": "guide/console/settings/operation-settings",
+          "title": "运营设置",
+          "description": "",
+          "file": "articles/guide/console/settings/operation-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/settings/operation-settings"
+        },
+        {
+          "id": "guide/console/settings/other-settings",
+          "title": "其它设置",
+          "description": "",
+          "file": "articles/guide/console/settings/other-settings.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/console/settings/other-settings"
+        },
+        {
+          "id": "guide/wiki/project-records/changelog",
+          "title": "更新日志",
+          "description": "",
+          "file": "articles/guide/wiki/project-records/changelog.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/wiki/project-records/changelog"
+        }
+      ]
+    },
+    {
+      "id": "guide/feature-guide/user",
+      "title": "使用指南 / 用户指南",
+      "pages": [
+        {
+          "id": "guide/feature-guide/user/quick-start",
+          "title": "快速上手",
+          "description": "第一次使用本站时，从注册登录、添加额度、创建 API 密钥到发送第一个请求并在使用日志中查看扣费的最短步骤，并介绍控制台的顶部栏和侧边栏。",
+          "file": "articles/guide/feature-guide/user/quick-start.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/quick-start"
+        },
+        {
+          "id": "guide/feature-guide/user/auth",
+          "title": "注册与登录",
+          "description": "注册账户，使用账号密码、第三方账号或 Passkey 登录并完成登录验证，忘记密码时通过邮箱重置。",
+          "file": "articles/guide/feature-guide/user/auth.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/auth"
+        },
+        {
+          "id": "guide/feature-guide/user/playground",
+          "title": "游乐场",
+          "description": "在网页中选择分组和模型、调整参数并与模型对话，测试模型效果；并提供用 API 调用模型的地址、认证方式、SDK 示例和支持的接口端点。",
+          "file": "articles/guide/feature-guide/user/playground.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/playground"
+        },
+        {
+          "id": "guide/feature-guide/user/chat-apps",
+          "title": "聊天",
+          "description": "快速将 New API 配置导入到各类 AI 聊天应用中",
+          "file": "articles/guide/feature-guide/user/chat-apps.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/chat-apps"
+        },
+        {
+          "id": "guide/feature-guide/user/overview",
+          "title": "概览",
+          "description": "查看账户的额度、用量和请求次数，按设置引导和示例命令完成首次调用，并查看管理员发布的公告、API 信息、常见问答和运行状态。",
+          "file": "articles/guide/feature-guide/user/overview.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/overview"
+        },
+        {
+          "id": "guide/feature-guide/user/dashboard",
+          "title": "数据看板",
+          "description": "按时间范围查看模型调用次数、Token 和额度消耗，查看调用在 API 密钥、分组和模型之间的分流，并设置图表的默认显示。",
+          "file": "articles/guide/feature-guide/user/dashboard.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/dashboard"
+        },
+        {
+          "id": "guide/feature-guide/user/token",
+          "title": "API 密钥",
+          "description": "创建、复制和管理调用模型用的 API 密钥，可限制额度、过期时间、可用模型和 IP，并能一键导入 CC Switch 等客户端。",
+          "file": "articles/guide/feature-guide/user/token.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/token"
+        },
+        {
+          "id": "guide/feature-guide/user/log",
+          "title": "使用日志",
+          "description": "查看每次调用模型的用量和扣费，以及充值、退款等额度变动记录，可按条件筛选和导出，并在详情中核对计费明细。",
+          "file": "articles/guide/feature-guide/user/log.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/log"
+        },
+        {
+          "id": "guide/feature-guide/user/audit-log",
+          "title": "审计日志",
+          "description": "查看账户的登录、安全设置、API 密钥和访问令牌等操作记录，核对每次操作的时间、来源和结果。",
+          "file": "articles/guide/feature-guide/user/audit-log.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/audit-log"
+        },
+        {
+          "id": "guide/feature-guide/user/task-log",
+          "title": "任务日志",
+          "description": "查看视频、音乐等异步任务和 Midjourney 绘图任务的状态、进度、生成结果和失败原因，了解超时和退款规则。",
+          "file": "articles/guide/feature-guide/user/task-log.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/task-log"
+        },
+        {
+          "id": "guide/feature-guide/user/wallet",
+          "title": "钱包",
+          "description": "查看余额和用量，在线充值或兑换额度，购买订阅套餐并选择计费偏好，转移邀请奖励，查看订单历史。",
+          "file": "articles/guide/feature-guide/user/wallet.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/wallet"
+        },
+        {
+          "id": "guide/feature-guide/user/personal-setting",
+          "title": "个人资料",
+          "description": "查看账户信息和用量，设置通知方式和偏好、界面语言、左侧边栏显示的页面，并每日签到领取额度。",
+          "file": "articles/guide/feature-guide/user/personal-setting.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/personal-setting"
+        },
+        {
+          "id": "guide/feature-guide/user/security",
+          "title": "安全与访问",
+          "description": "修改密码、绑定邮箱和第三方账号，启用两步验证和 Passkey，管理登录会话和访问令牌，设置是否记录 IP 地址，或删除账户。",
+          "file": "articles/guide/feature-guide/user/security.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/security"
+        },
+        {
+          "id": "guide/feature-guide/user/pricing",
+          "title": "模型广场与排行榜",
+          "description": "查看本站可用的模型和价格，查看模型的性能和调用示例，以及按用量统计的模型和厂商排行。",
+          "file": "articles/guide/feature-guide/user/pricing.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/pricing"
+        },
+        {
+          "id": "guide/feature-guide/user/faq",
+          "title": "常见问题",
+          "description": "按提示原文或现象查找调用失败、额度与费用、账号与登录、界面与显示等跨页面问题的原因和处理方法。",
+          "file": "articles/guide/feature-guide/user/faq.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/user/faq"
+        }
+      ]
+    },
+    {
+      "id": "guide/feature-guide/admin",
+      "title": "使用指南 / 管理员指南",
+      "pages": [
+        {
+          "id": "guide/feature-guide/admin/billing-expression",
+          "title": "计费表达式",
+          "description": "Root 使用计费表达式为模型定价：编辑器与预设、价格参数与用量变量、函数与语法、请求规则、费用估算与请求模拟，以及预扣、结算和保存校验规则。",
+          "file": "articles/guide/feature-guide/admin/billing-expression.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/admin/billing-expression"
+        },
+        {
+          "id": "guide/feature-guide/admin/channel",
+          "title": "渠道管理",
+          "description": "配置 AI 服务商、插件、网关和自定义路由渠道，维护凭证、模型、分组与路由策略。",
+          "file": "articles/guide/feature-guide/admin/channel.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/admin/channel"
+        },
+        {
+          "id": "guide/feature-guide/admin/model",
+          "title": "模型管理",
+          "description": "管理模型资料、名称匹配、定价入口、资料与价格同步、预填充分组、供应商和 io.net 模型部署。",
+          "file": "articles/guide/feature-guide/admin/model.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/admin/model"
+        },
+        {
+          "id": "guide/feature-guide/admin/user",
+          "title": "用户管理",
+          "description": "管理用户账户、角色、分组、额度、登录绑定、安全凭证和订阅。",
+          "file": "articles/guide/feature-guide/admin/user.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/admin/user"
+        },
+        {
+          "id": "guide/feature-guide/admin/redemption",
+          "title": "兑换码管理",
+          "description": "创建、分发和维护用户额度兑换码，并安全清理无效记录。",
+          "file": "articles/guide/feature-guide/admin/redemption.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/admin/redemption"
+        },
+        {
+          "id": "guide/feature-guide/admin/subscription",
+          "title": "订阅管理",
+          "description": "创建和维护订阅套餐，配置有效期、额度周期、分组权益与支付方式，并管理套餐的发布状态。",
+          "file": "articles/guide/feature-guide/admin/subscription.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/admin/subscription"
+        },
+        {
+          "id": "guide/feature-guide/admin/system-info",
+          "title": "系统信息",
+          "description": "Root 监控部署实例、资源状态、各节点的同步状态与跨实例系统任务，并清理失联实例记录。",
+          "file": "articles/guide/feature-guide/admin/system-info.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/admin/system-info"
+        },
+        {
+          "id": "guide/feature-guide/admin/task-plugins",
+          "title": "插件管理",
+          "description": "管理任务、渠道和请求处理三类插件：查看内置插件、上传或从市场安装插件、创建插件渠道，并控制启用状态、插件版本与渠道绑定。",
+          "file": "articles/guide/feature-guide/admin/task-plugins.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/admin/task-plugins"
+        },
+        {
+          "id": "guide/feature-guide/admin/request-processing",
+          "title": "请求处理",
+          "description": "Root 添加请求处理实例，在请求发往上游前检查或修改请求：选择插件与适用范围、调整运行顺序、试运行，并在渠道中添加实例。",
+          "file": "articles/guide/feature-guide/admin/request-processing.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/admin/request-processing"
+        }
+      ]
+    },
+    {
+      "id": "guide/feature-guide/system-settings",
+      "title": "使用指南 / 系统设置指南",
+      "pages": [
+        {
+          "id": "guide/feature-guide/system-settings/system-setting",
+          "title": "系统设置概览",
+          "description": "了解系统设置（仅 Root 可用）的入口与权限、八个设置域与分区、保存与生效机制、多实例同步、敏感配置和变更验证要求。",
+          "file": "articles/guide/feature-guide/system-settings/system-setting.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/system-settings/system-setting"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-site",
+          "title": "站点与品牌配置",
+          "description": "Root 配置站点身份、公开内容、法律文档、系统公告、顶部导航和侧边栏模块。",
+          "file": "articles/guide/feature-guide/system-settings/settings-site.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/system-settings/settings-site"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-auth",
+          "title": "身份验证配置",
+          "description": "Root 配置密码登录与注册、邮箱验证与域名限制、第三方 OAuth、通行密钥、Turnstile 机器人保护、自定义 OAuth 与密码传输加密。",
+          "file": "articles/guide/feature-guide/system-settings/settings-auth.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/system-settings/settings-auth"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-billing",
+          "title": "计费与支付配置",
+          "description": "配置额度、货币显示、模型与分组价格、支付网关和签到奖励，了解参数、保存流程与入账边界。",
+          "file": "articles/guide/feature-guide/system-settings/settings-billing.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/system-settings/settings-billing"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-models",
+          "title": "模型配置",
+          "description": "Root 配置全局模型行为、供应商适配和 io.net 模型部署。",
+          "file": "articles/guide/feature-guide/system-settings/settings-models.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/system-settings/settings-models"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-request-policies",
+          "title": "请求策略配置",
+          "description": "Root 配置会话保持与重试预算、渠道健康检查与自动禁用规则，并了解整体保存方式和请求决策记录。",
+          "file": "articles/guide/feature-guide/system-settings/settings-request-policies.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/system-settings/settings-request-policies"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-security",
+          "title": "安全与限制配置",
+          "description": "Root 配置模型请求速率限制、SSRF 防护和用户 API 密钥数量限制。",
+          "file": "articles/guide/feature-guide/system-settings/settings-security.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/system-settings/settings-security"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-content",
+          "title": "控制台内容配置",
+          "description": "Root 配置控制台内容：数据仪表板导出、公告、API 地址、常见问答、Uptime Kuma、聊天预设与绘图开关。",
+          "file": "articles/guide/feature-guide/system-settings/settings-content.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/system-settings/settings-content"
+        },
+        {
+          "id": "guide/feature-guide/system-settings/settings-operations",
+          "title": "运维配置",
+          "description": "Root 配置系统模式、模型性能指标、邮件发送（SMTP / Resend）与余额提醒、Worker、日志维护与系统任务记录、性能保护和版本检查。",
+          "file": "articles/guide/feature-guide/system-settings/settings-operations.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/guide/feature-guide/system-settings/settings-operations"
+        }
+      ]
+    },
+    {
+      "id": "installation",
+      "title": "部署安装",
+      "pages": [
+        {
+          "id": "installation",
+          "title": "安装部署",
+          "description": "选择适合您的部署方式",
+          "file": "articles/installation.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/installation"
+        },
+        {
+          "id": "installation/deployment-methods/docker-compose-installation",
+          "title": "Docker Compose 部署",
+          "description": "",
+          "file": "articles/installation/deployment-methods/docker-compose-installation.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/installation/deployment-methods/docker-compose-installation"
+        },
+        {
+          "id": "installation/deployment-methods/docker-installation",
+          "title": "Docker 部署",
+          "description": "",
+          "file": "articles/installation/deployment-methods/docker-installation.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/installation/deployment-methods/docker-installation"
+        },
+        {
+          "id": "installation/deployment-methods/1panel-installation",
+          "title": "1Panel 面板部署",
+          "description": "",
+          "file": "articles/installation/deployment-methods/1panel-installation.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/installation/deployment-methods/1panel-installation"
+        },
+        {
+          "id": "installation/deployment-methods/bt-docker-installation",
+          "title": "宝塔面板部署",
+          "description": "",
+          "file": "articles/installation/deployment-methods/bt-docker-installation.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/installation/deployment-methods/bt-docker-installation"
+        },
+        {
+          "id": "installation/deployment-methods/cluster-deployment",
+          "title": "集群部署",
+          "description": "",
+          "file": "articles/installation/deployment-methods/cluster-deployment.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/installation/deployment-methods/cluster-deployment"
+        },
+        {
+          "id": "installation/deployment-methods/local-development",
+          "title": "本地开发部署",
+          "description": "",
+          "file": "articles/installation/deployment-methods/local-development.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/installation/deployment-methods/local-development"
+        },
+        {
+          "id": "installation/config-maintenance/system-update",
+          "title": "系统更新指南",
+          "description": "",
+          "file": "articles/installation/config-maintenance/system-update.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/installation/config-maintenance/system-update"
+        },
+        {
+          "id": "installation/config-maintenance/environment-variables",
+          "title": "环境变量配置指南",
+          "description": "",
+          "file": "articles/installation/config-maintenance/environment-variables.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/installation/config-maintenance/environment-variables"
+        },
+        {
+          "id": "installation/config-maintenance/docker-compose-yml",
+          "title": "Docker Compose 配置说明",
+          "description": "",
+          "file": "articles/installation/config-maintenance/docker-compose-yml.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/installation/config-maintenance/docker-compose-yml"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "title": "API 参考",
+      "pages": [
+        {
+          "id": "api",
+          "title": "API 参考",
+          "description": "New API 完整接口文档",
+          "file": "articles/api.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/audio",
+      "title": "API 参考 / 音频（Audio）",
+      "pages": [
+        {
+          "id": "api/ai-model/audio/geminirelayv1beta-383836364",
+          "title": "原生Gemini格式",
+          "description": "",
+          "file": "articles/api/ai-model/audio/geminirelayv1beta-383836364.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/audio/geminirelayv1beta-383836364"
+        },
+        {
+          "id": "api/ai-model/audio/openai/createspeech",
+          "title": "文本转语音",
+          "description": "",
+          "file": "articles/api/ai-model/audio/openai/createspeech.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/audio/openai/createspeech"
+        },
+        {
+          "id": "api/ai-model/audio/openai/createtranscription",
+          "title": "音频转录",
+          "description": "",
+          "file": "articles/api/ai-model/audio/openai/createtranscription.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/audio/openai/createtranscription"
+        },
+        {
+          "id": "api/ai-model/audio/openai/createtranslation",
+          "title": "音频翻译",
+          "description": "",
+          "file": "articles/api/ai-model/audio/openai/createtranslation.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/audio/openai/createtranslation"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/chat",
+      "title": "API 参考 / 聊天（Chat）",
+      "pages": [
+        {
+          "id": "api/ai-model/chat/createmessage",
+          "title": "原生Claude格式",
+          "description": "",
+          "file": "articles/api/ai-model/chat/createmessage.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/chat/createmessage"
+        },
+        {
+          "id": "api/ai-model/chat/gemini/geminirelayv1beta-391536411",
+          "title": "Gemini媒体识别",
+          "description": "",
+          "file": "articles/api/ai-model/chat/gemini/geminirelayv1beta-391536411.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/chat/gemini/geminirelayv1beta-391536411"
+        },
+        {
+          "id": "api/ai-model/chat/gemini/geminirelayv1beta",
+          "title": "Gemini文本聊天",
+          "description": "",
+          "file": "articles/api/ai-model/chat/gemini/geminirelayv1beta.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/chat/gemini/geminirelayv1beta"
+        },
+        {
+          "id": "api/ai-model/chat/openai/createchatcompletion",
+          "title": "ChatCompletions格式",
+          "description": "",
+          "file": "articles/api/ai-model/chat/openai/createchatcompletion.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/chat/openai/createchatcompletion"
+        },
+        {
+          "id": "api/ai-model/chat/openai/createresponse",
+          "title": "Responses格式",
+          "description": "",
+          "file": "articles/api/ai-model/chat/openai/createresponse.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/chat/openai/createresponse"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/completions",
+      "title": "API 参考 / 补全（Completions）",
+      "pages": [
+        {
+          "id": "api/ai-model/completions/createcompletion",
+          "title": "原生OpenAI格式",
+          "description": "",
+          "file": "articles/api/ai-model/completions/createcompletion.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/completions/createcompletion"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/embeddings",
+      "title": "API 参考 / 嵌入（Embeddings）",
+      "pages": [
+        {
+          "id": "api/ai-model/embeddings/createembedding",
+          "title": "原生OpenAI格式",
+          "description": "",
+          "file": "articles/api/ai-model/embeddings/createembedding.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/embeddings/createembedding"
+        },
+        {
+          "id": "api/ai-model/embeddings/createengineembedding",
+          "title": "原生Gemini格式",
+          "description": "",
+          "file": "articles/api/ai-model/embeddings/createengineembedding.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/embeddings/createengineembedding"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/images",
+      "title": "API 参考 / 图像（Images）",
+      "pages": [
+        {
+          "id": "api/ai-model/images/gemini/geminirelayv1beta-383837589",
+          "title": "Gemini原生格式",
+          "description": "",
+          "file": "articles/api/ai-model/images/gemini/geminirelayv1beta-383837589.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/images/gemini/geminirelayv1beta-383837589"
+        },
+        {
+          "id": "api/ai-model/images/gemini/geminirelayv1beta-389846313",
+          "title": "OpenAI聊天格式",
+          "description": "",
+          "file": "articles/api/ai-model/images/gemini/geminirelayv1beta-389846313.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/images/gemini/geminirelayv1beta-389846313"
+        },
+        {
+          "id": "api/ai-model/images/openai/post-v1-images-edits",
+          "title": "编辑图像",
+          "description": "",
+          "file": "articles/api/ai-model/images/openai/post-v1-images-edits.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/images/openai/post-v1-images-edits"
+        },
+        {
+          "id": "api/ai-model/images/openai/post-v1-images-generations",
+          "title": "生成图像",
+          "description": "",
+          "file": "articles/api/ai-model/images/openai/post-v1-images-generations.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/images/openai/post-v1-images-generations"
+        },
+        {
+          "id": "api/ai-model/images/qwen/createimage",
+          "title": "生成图像",
+          "description": "",
+          "file": "articles/api/ai-model/images/qwen/createimage.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/images/qwen/createimage"
+        },
+        {
+          "id": "api/ai-model/images/qwen/editimage",
+          "title": "编辑图像",
+          "description": "",
+          "file": "articles/api/ai-model/images/qwen/editimage.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/images/qwen/editimage"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/models",
+      "title": "API 参考 / 模型（Models）",
+      "pages": [
+        {
+          "id": "api/ai-model/models/list/listmodels",
+          "title": "原生OpenAI格式",
+          "description": "",
+          "file": "articles/api/ai-model/models/list/listmodels.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/models/list/listmodels"
+        },
+        {
+          "id": "api/ai-model/models/list/listmodelsgemini",
+          "title": "原生Gemini格式",
+          "description": "",
+          "file": "articles/api/ai-model/models/list/listmodelsgemini.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/models/list/listmodelsgemini"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/moderations",
+      "title": "API 参考 / 审查（Moderations）",
+      "pages": [
+        {
+          "id": "api/ai-model/moderations/createmoderation",
+          "title": "原生OpenAI格式",
+          "description": "",
+          "file": "articles/api/ai-model/moderations/createmoderation.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/moderations/createmoderation"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/realtime",
+      "title": "API 参考 / 实时语音（Realtime）",
+      "pages": [
+        {
+          "id": "api/ai-model/realtime/createrealtimesession",
+          "title": "原生OpenAI格式",
+          "description": "",
+          "file": "articles/api/ai-model/realtime/createrealtimesession.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/realtime/createrealtimesession"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/rerank",
+      "title": "API 参考 / 重排序（Rerank）",
+      "pages": [
+        {
+          "id": "api/ai-model/rerank/creatererank",
+          "title": "文档重排序",
+          "description": "",
+          "file": "articles/api/ai-model/rerank/creatererank.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/rerank/creatererank"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/unimplemented",
+      "title": "API 参考 / 未实现（Unimplemented）",
+      "pages": [
+        {
+          "id": "api/ai-model/unimplemented/files/createfile",
+          "title": "上传文件 (未实现)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/files/createfile.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/unimplemented/files/createfile"
+        },
+        {
+          "id": "api/ai-model/unimplemented/files/deletefile",
+          "title": "删除文件 (未实现)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/files/deletefile.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/unimplemented/files/deletefile"
+        },
+        {
+          "id": "api/ai-model/unimplemented/files/downloadfile",
+          "title": "获取文件内容 (未实现)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/files/downloadfile.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/unimplemented/files/downloadfile"
+        },
+        {
+          "id": "api/ai-model/unimplemented/files/listfiles",
+          "title": "列出文件 (未实现)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/files/listfiles.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/unimplemented/files/listfiles"
+        },
+        {
+          "id": "api/ai-model/unimplemented/files/retrievefile",
+          "title": "获取文件信息 (未实现)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/files/retrievefile.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/unimplemented/files/retrievefile"
+        },
+        {
+          "id": "api/ai-model/unimplemented/fine-tuning/cancelfinetune",
+          "title": "取消微调任务 (未实现)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/fine-tuning/cancelfinetune.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/unimplemented/fine-tuning/cancelfinetune"
+        },
+        {
+          "id": "api/ai-model/unimplemented/fine-tuning/createfinetune",
+          "title": "创建微调任务 (未实现)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/fine-tuning/createfinetune.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/unimplemented/fine-tuning/createfinetune"
+        },
+        {
+          "id": "api/ai-model/unimplemented/fine-tuning/listfinetuneevents",
+          "title": "获取微调任务事件 (未实现)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/fine-tuning/listfinetuneevents.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/unimplemented/fine-tuning/listfinetuneevents"
+        },
+        {
+          "id": "api/ai-model/unimplemented/fine-tuning/listfinetunes",
+          "title": "列出微调任务 (未实现)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/fine-tuning/listfinetunes.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/unimplemented/fine-tuning/listfinetunes"
+        },
+        {
+          "id": "api/ai-model/unimplemented/fine-tuning/retrievefinetune",
+          "title": "获取微调任务详情 (未实现)",
+          "description": "",
+          "file": "articles/api/ai-model/unimplemented/fine-tuning/retrievefinetune.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/unimplemented/fine-tuning/retrievefinetune"
+        }
+      ]
+    },
+    {
+      "id": "api/ai-model/videos",
+      "title": "API 参考 / 视频（Videos）",
+      "pages": [
+        {
+          "id": "api/ai-model/videos/createvideogeneration",
+          "title": "创建视频生成任务",
+          "description": "",
+          "file": "articles/api/ai-model/videos/createvideogeneration.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/videos/createvideogeneration"
+        },
+        {
+          "id": "api/ai-model/videos/getvideogeneration",
+          "title": "获取视频生成任务状态",
+          "description": "",
+          "file": "articles/api/ai-model/videos/getvideogeneration.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/videos/getvideogeneration"
+        },
+        {
+          "id": "api/ai-model/videos/jimeng/createjimengvideo",
+          "title": "即梦视频生成",
+          "description": "",
+          "file": "articles/api/ai-model/videos/jimeng/createjimengvideo.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/videos/jimeng/createjimengvideo"
+        },
+        {
+          "id": "api/ai-model/videos/kling/createklingimage2video",
+          "title": "Kling 图生视频",
+          "description": "",
+          "file": "articles/api/ai-model/videos/kling/createklingimage2video.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/videos/kling/createklingimage2video"
+        },
+        {
+          "id": "api/ai-model/videos/kling/createklingtext2video",
+          "title": "Kling 文生视频",
+          "description": "",
+          "file": "articles/api/ai-model/videos/kling/createklingtext2video.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/videos/kling/createklingtext2video"
+        },
+        {
+          "id": "api/ai-model/videos/kling/getklingimage2video",
+          "title": "获取 Kling 图生视频任务状态",
+          "description": "",
+          "file": "articles/api/ai-model/videos/kling/getklingimage2video.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/videos/kling/getklingimage2video"
+        },
+        {
+          "id": "api/ai-model/videos/kling/getklingtext2video",
+          "title": "获取 Kling 文生视频任务状态",
+          "description": "",
+          "file": "articles/api/ai-model/videos/kling/getklingtext2video.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/videos/kling/getklingtext2video"
+        },
+        {
+          "id": "api/ai-model/videos/sora/createvideo",
+          "title": "创建视频 ",
+          "description": "",
+          "file": "articles/api/ai-model/videos/sora/createvideo.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/videos/sora/createvideo"
+        },
+        {
+          "id": "api/ai-model/videos/sora/getvideo",
+          "title": "获取视频任务状态 ",
+          "description": "",
+          "file": "articles/api/ai-model/videos/sora/getvideo.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/videos/sora/getvideo"
+        },
+        {
+          "id": "api/ai-model/videos/sora/getvideocontent",
+          "title": "获取视频内容",
+          "description": "",
+          "file": "articles/api/ai-model/videos/sora/getvideocontent.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/ai-model/videos/sora/getvideocontent"
+        }
+      ]
+    },
+    {
+      "id": "api/management/auth",
+      "title": "API 参考",
+      "pages": [
+        {
+          "id": "api/management/auth",
+          "title": "鉴权体系说明（Auth）",
+          "description": "后台管理接口鉴权方式与权限级别说明",
+          "file": "articles/api/management/auth.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/auth"
+        }
+      ]
+    },
+    {
+      "id": "api/management/channel-management",
+      "title": "API 参考 / 渠道管理",
+      "pages": [
+        {
+          "id": "api/management/channel-management/channel-batch-post",
+          "title": "批量删除渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-batch-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-batch-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-batch-tag-post",
+          "title": "批量设置渠道标签",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-batch-tag-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-batch-tag-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-copy-id-post",
+          "title": "复制渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-copy-id-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-copy-id-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-disabled-delete",
+          "title": "删除已禁用渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-disabled-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-disabled-delete"
+        },
+        {
+          "id": "api/management/channel-management/channel-fetch_models-id-get",
+          "title": "获取上游模型列表",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-fetch_models-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-fetch_models-id-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-fetch_models-post",
+          "title": "获取模型列表",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-fetch_models-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-fetch_models-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-fix-post",
+          "title": "修复渠道能力",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-fix-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-fix-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-get",
+          "title": "获取所有渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-id-delete",
+          "title": "删除渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-id-delete"
+        },
+        {
+          "id": "api/management/channel-management/channel-id-get",
+          "title": "获取指定渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-id-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-id-key-post",
+          "title": "获取渠道密钥",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-id-key-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-id-key-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-models-get",
+          "title": "获取渠道模型列表",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-models-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-models-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-models_enabled-get",
+          "title": "获取已启用模型列表",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-models_enabled-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-models_enabled-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-multi_key-manage-post",
+          "title": "管理多密钥",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-multi_key-manage-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-multi_key-manage-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-post",
+          "title": "添加渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-put",
+          "title": "更新渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-put.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-put"
+        },
+        {
+          "id": "api/management/channel-management/channel-search-get",
+          "title": "搜索渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-search-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-tag-disabled-post",
+          "title": "禁用标签渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-tag-disabled-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-tag-disabled-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-tag-enabled-post",
+          "title": "启用标签渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-tag-enabled-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-tag-enabled-post"
+        },
+        {
+          "id": "api/management/channel-management/channel-tag-models-get",
+          "title": "获取标签模型",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-tag-models-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-tag-models-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-tag-put",
+          "title": "编辑标签渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-tag-put.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-tag-put"
+        },
+        {
+          "id": "api/management/channel-management/channel-test-get",
+          "title": "测试所有渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-test-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-test-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-test-id-get",
+          "title": "测试指定渠道",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-test-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-test-id-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-update_balance-get",
+          "title": "更新所有渠道余额",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-update_balance-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-update_balance-get"
+        },
+        {
+          "id": "api/management/channel-management/channel-update_balance-id-get",
+          "title": "更新指定渠道余额",
+          "description": "",
+          "file": "articles/api/management/channel-management/channel-update_balance-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/channel-management/channel-update_balance-id-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/default",
+      "title": "API 参考 / default",
+      "pages": [
+        {
+          "id": "api/management/default/user-topup-post",
+          "title": "使用兑换码",
+          "description": "",
+          "file": "articles/api/management/default/user-topup-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/default/user-topup-post"
+        }
+      ]
+    },
+    {
+      "id": "api/management/groups",
+      "title": "API 参考 / 分组",
+      "pages": [
+        {
+          "id": "api/management/groups/group-get",
+          "title": "获取所有分组",
+          "description": "",
+          "file": "articles/api/management/groups/group-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/groups/group-get"
+        },
+        {
+          "id": "api/management/groups/prefill_group-get",
+          "title": "获取预填分组",
+          "description": "",
+          "file": "articles/api/management/groups/prefill_group-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/groups/prefill_group-get"
+        },
+        {
+          "id": "api/management/groups/prefill_group-id-delete",
+          "title": "删除预填分组",
+          "description": "",
+          "file": "articles/api/management/groups/prefill_group-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/groups/prefill_group-id-delete"
+        },
+        {
+          "id": "api/management/groups/prefill_group-post",
+          "title": "创建预填分组",
+          "description": "",
+          "file": "articles/api/management/groups/prefill_group-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/groups/prefill_group-post"
+        },
+        {
+          "id": "api/management/groups/prefill_group-put",
+          "title": "更新预填分组",
+          "description": "",
+          "file": "articles/api/management/groups/prefill_group-put.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/groups/prefill_group-put"
+        }
+      ]
+    },
+    {
+      "id": "api/management/logs",
+      "title": "API 参考 / 日志",
+      "pages": [
+        {
+          "id": "api/management/logs/log-delete",
+          "title": "删除历史日志",
+          "description": "",
+          "file": "articles/api/management/logs/log-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/logs/log-delete"
+        },
+        {
+          "id": "api/management/logs/log-get",
+          "title": "获取所有日志",
+          "description": "",
+          "file": "articles/api/management/logs/log-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/logs/log-get"
+        },
+        {
+          "id": "api/management/logs/log-search-get",
+          "title": "搜索日志",
+          "description": "",
+          "file": "articles/api/management/logs/log-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/logs/log-search-get"
+        },
+        {
+          "id": "api/management/logs/log-self-get",
+          "title": "获取个人日志",
+          "description": "",
+          "file": "articles/api/management/logs/log-self-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/logs/log-self-get"
+        },
+        {
+          "id": "api/management/logs/log-self-search-get",
+          "title": "搜索个人日志",
+          "description": "",
+          "file": "articles/api/management/logs/log-self-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/logs/log-self-search-get"
+        },
+        {
+          "id": "api/management/logs/log-self-stat-get",
+          "title": "获取个人日志统计",
+          "description": "",
+          "file": "articles/api/management/logs/log-self-stat-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/logs/log-self-stat-get"
+        },
+        {
+          "id": "api/management/logs/log-stat-get",
+          "title": "获取日志统计",
+          "description": "",
+          "file": "articles/api/management/logs/log-stat-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/logs/log-stat-get"
+        },
+        {
+          "id": "api/management/logs/log-token-get",
+          "title": "通过令牌获取日志",
+          "description": "",
+          "file": "articles/api/management/logs/log-token-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/logs/log-token-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/model-management",
+      "title": "API 参考 / 模型管理",
+      "pages": [
+        {
+          "id": "api/management/model-management/models-get",
+          "title": "获取所有模型元数据",
+          "description": "",
+          "file": "articles/api/management/model-management/models-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/model-management/models-get"
+        },
+        {
+          "id": "api/management/model-management/models-id-delete",
+          "title": "删除模型",
+          "description": "",
+          "file": "articles/api/management/model-management/models-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/model-management/models-id-delete"
+        },
+        {
+          "id": "api/management/model-management/models-id-get",
+          "title": "获取指定模型",
+          "description": "",
+          "file": "articles/api/management/model-management/models-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/model-management/models-id-get"
+        },
+        {
+          "id": "api/management/model-management/models-missing-get",
+          "title": "获取缺失模型",
+          "description": "",
+          "file": "articles/api/management/model-management/models-missing-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/model-management/models-missing-get"
+        },
+        {
+          "id": "api/management/model-management/models-post",
+          "title": "创建模型元数据",
+          "description": "",
+          "file": "articles/api/management/model-management/models-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/model-management/models-post"
+        },
+        {
+          "id": "api/management/model-management/models-put",
+          "title": "更新模型元数据",
+          "description": "",
+          "file": "articles/api/management/model-management/models-put.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/model-management/models-put"
+        },
+        {
+          "id": "api/management/model-management/models-search-get",
+          "title": "搜索模型",
+          "description": "",
+          "file": "articles/api/management/model-management/models-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/model-management/models-search-get"
+        },
+        {
+          "id": "api/management/model-management/models-sync_upstream-post",
+          "title": "同步上游模型",
+          "description": "",
+          "file": "articles/api/management/model-management/models-sync_upstream-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/model-management/models-sync_upstream-post"
+        },
+        {
+          "id": "api/management/model-management/models-sync_upstream-preview-get",
+          "title": "预览上游模型同步",
+          "description": "",
+          "file": "articles/api/management/model-management/models-sync_upstream-preview-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/model-management/models-sync_upstream-preview-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/oauth",
+      "title": "API 参考 / OAuth",
+      "pages": [
+        {
+          "id": "api/management/oauth/oauth-discord-get",
+          "title": "Discord OAuth登录",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-discord-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/oauth/oauth-discord-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-email-bind-get",
+          "title": "绑定邮箱",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-email-bind-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/oauth/oauth-email-bind-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-github-get",
+          "title": "GitHub OAuth登录",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-github-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/oauth/oauth-github-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-linuxdo-get",
+          "title": "LinuxDO OAuth登录",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-linuxdo-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/oauth/oauth-linuxdo-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-oidc-get",
+          "title": "OIDC登录",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-oidc-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/oauth/oauth-oidc-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-state-get",
+          "title": "生成OAuth State",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-state-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/oauth/oauth-state-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-telegram-bind-get",
+          "title": "绑定Telegram",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-telegram-bind-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/oauth/oauth-telegram-bind-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-telegram-login-get",
+          "title": "Telegram登录",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-telegram-login-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/oauth/oauth-telegram-login-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-wechat-bind-get",
+          "title": "绑定微信",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-wechat-bind-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/oauth/oauth-wechat-bind-get"
+        },
+        {
+          "id": "api/management/oauth/oauth-wechat-get",
+          "title": "微信OAuth登录",
+          "description": "",
+          "file": "articles/api/management/oauth/oauth-wechat-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/oauth/oauth-wechat-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/payment",
+      "title": "API 参考 / 充值",
+      "pages": [
+        {
+          "id": "api/management/payment/creem-webhook-post",
+          "title": "Creem Webhook",
+          "description": "",
+          "file": "articles/api/management/payment/creem-webhook-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/payment/creem-webhook-post"
+        },
+        {
+          "id": "api/management/payment/stripe-webhook-post",
+          "title": "Stripe Webhook",
+          "description": "",
+          "file": "articles/api/management/payment/stripe-webhook-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/payment/stripe-webhook-post"
+        },
+        {
+          "id": "api/management/payment/user-amount-post",
+          "title": "获取支付金额",
+          "description": "",
+          "file": "articles/api/management/payment/user-amount-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/payment/user-amount-post"
+        },
+        {
+          "id": "api/management/payment/user-creem-pay-post",
+          "title": "发起Creem支付",
+          "description": "",
+          "file": "articles/api/management/payment/user-creem-pay-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/payment/user-creem-pay-post"
+        },
+        {
+          "id": "api/management/payment/user-epay-notify-get",
+          "title": "易支付回调",
+          "description": "",
+          "file": "articles/api/management/payment/user-epay-notify-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/payment/user-epay-notify-get"
+        },
+        {
+          "id": "api/management/payment/user-pay-post",
+          "title": "发起易支付",
+          "description": "",
+          "file": "articles/api/management/payment/user-pay-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/payment/user-pay-post"
+        },
+        {
+          "id": "api/management/payment/user-stripe-amount-post",
+          "title": "获取Stripe支付金额",
+          "description": "",
+          "file": "articles/api/management/payment/user-stripe-amount-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/payment/user-stripe-amount-post"
+        },
+        {
+          "id": "api/management/payment/user-stripe-pay-post",
+          "title": "发起Stripe支付",
+          "description": "",
+          "file": "articles/api/management/payment/user-stripe-pay-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/payment/user-stripe-pay-post"
+        },
+        {
+          "id": "api/management/payment/user-topup-info-get",
+          "title": "获取充值信息",
+          "description": "",
+          "file": "articles/api/management/payment/user-topup-info-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/payment/user-topup-info-get"
+        },
+        {
+          "id": "api/management/payment/user-topup-self-get",
+          "title": "获取用户充值记录",
+          "description": "",
+          "file": "articles/api/management/payment/user-topup-self-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/payment/user-topup-self-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/redemption",
+      "title": "API 参考 / 兑换码",
+      "pages": [
+        {
+          "id": "api/management/redemption/redemption-get",
+          "title": "获取所有兑换码",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/redemption/redemption-get"
+        },
+        {
+          "id": "api/management/redemption/redemption-id-delete",
+          "title": "删除兑换码",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/redemption/redemption-id-delete"
+        },
+        {
+          "id": "api/management/redemption/redemption-id-get",
+          "title": "获取指定兑换码",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/redemption/redemption-id-get"
+        },
+        {
+          "id": "api/management/redemption/redemption-invalid-delete",
+          "title": "删除无效兑换码",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-invalid-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/redemption/redemption-invalid-delete"
+        },
+        {
+          "id": "api/management/redemption/redemption-post",
+          "title": "创建兑换码",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/redemption/redemption-post"
+        },
+        {
+          "id": "api/management/redemption/redemption-put",
+          "title": "更新兑换码",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-put.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/redemption/redemption-put"
+        },
+        {
+          "id": "api/management/redemption/redemption-search-get",
+          "title": "搜索兑换码",
+          "description": "",
+          "file": "articles/api/management/redemption/redemption-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/redemption/redemption-search-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/security-verification",
+      "title": "API 参考 / 安全验证",
+      "pages": [
+        {
+          "id": "api/management/security-verification/verify-post",
+          "title": "通用安全验证",
+          "description": "",
+          "file": "articles/api/management/security-verification/verify-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/security-verification/verify-post"
+        },
+        {
+          "id": "api/management/security-verification/verify-status-get",
+          "title": "获取验证状态",
+          "description": "",
+          "file": "articles/api/management/security-verification/verify-status-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/security-verification/verify-status-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/statistics",
+      "title": "API 参考 / 数据统计",
+      "pages": [
+        {
+          "id": "api/management/statistics/data-get",
+          "title": "获取所有额度数据",
+          "description": "",
+          "file": "articles/api/management/statistics/data-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/statistics/data-get"
+        },
+        {
+          "id": "api/management/statistics/data-self-get",
+          "title": "获取个人额度数据",
+          "description": "",
+          "file": "articles/api/management/statistics/data-self-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/statistics/data-self-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/system-settings",
+      "title": "API 参考 / 系统设置",
+      "pages": [
+        {
+          "id": "api/management/system-settings/option-get",
+          "title": "获取系统选项",
+          "description": "",
+          "file": "articles/api/management/system-settings/option-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system-settings/option-get"
+        },
+        {
+          "id": "api/management/system-settings/option-migrate_console_setting-post",
+          "title": "迁移控制台设置",
+          "description": "",
+          "file": "articles/api/management/system-settings/option-migrate_console_setting-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system-settings/option-migrate_console_setting-post"
+        },
+        {
+          "id": "api/management/system-settings/option-put",
+          "title": "更新系统选项",
+          "description": "",
+          "file": "articles/api/management/system-settings/option-put.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system-settings/option-put"
+        },
+        {
+          "id": "api/management/system-settings/option-rest_model_ratio-post",
+          "title": "重置模型倍率",
+          "description": "",
+          "file": "articles/api/management/system-settings/option-rest_model_ratio-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system-settings/option-rest_model_ratio-post"
+        },
+        {
+          "id": "api/management/system-settings/ratio_sync-channels-get",
+          "title": "获取可同步渠道",
+          "description": "",
+          "file": "articles/api/management/system-settings/ratio_sync-channels-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system-settings/ratio_sync-channels-get"
+        },
+        {
+          "id": "api/management/system-settings/ratio_sync-fetch-post",
+          "title": "获取上游倍率",
+          "description": "",
+          "file": "articles/api/management/system-settings/ratio_sync-fetch-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system-settings/ratio_sync-fetch-post"
+        }
+      ]
+    },
+    {
+      "id": "api/management/system",
+      "title": "API 参考 / 系统",
+      "pages": [
+        {
+          "id": "api/management/system/about-get",
+          "title": "获取关于信息",
+          "description": "",
+          "file": "articles/api/management/system/about-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/about-get"
+        },
+        {
+          "id": "api/management/system/home_page_content-get",
+          "title": "获取首页内容",
+          "description": "",
+          "file": "articles/api/management/system/home_page_content-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/home_page_content-get"
+        },
+        {
+          "id": "api/management/system/models-get",
+          "title": "获取模型列表",
+          "description": "",
+          "file": "articles/api/management/system/models-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/models-get"
+        },
+        {
+          "id": "api/management/system/notice-get",
+          "title": "获取公告",
+          "description": "",
+          "file": "articles/api/management/system/notice-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/notice-get"
+        },
+        {
+          "id": "api/management/system/pricing-get",
+          "title": "获取定价信息",
+          "description": "",
+          "file": "articles/api/management/system/pricing-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/pricing-get"
+        },
+        {
+          "id": "api/management/system/privacy-policy-get",
+          "title": "获取隐私政策",
+          "description": "",
+          "file": "articles/api/management/system/privacy-policy-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/privacy-policy-get"
+        },
+        {
+          "id": "api/management/system/ratio_config-get",
+          "title": "获取倍率配置",
+          "description": "",
+          "file": "articles/api/management/system/ratio_config-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/ratio_config-get"
+        },
+        {
+          "id": "api/management/system/setup-get",
+          "title": "获取初始化状态",
+          "description": "",
+          "file": "articles/api/management/system/setup-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/setup-get"
+        },
+        {
+          "id": "api/management/system/setup-post",
+          "title": "初始化系统",
+          "description": "",
+          "file": "articles/api/management/system/setup-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/setup-post"
+        },
+        {
+          "id": "api/management/system/status-get",
+          "title": "获取系统状态",
+          "description": "",
+          "file": "articles/api/management/system/status-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/status-get"
+        },
+        {
+          "id": "api/management/system/status-test-get",
+          "title": "测试系统状态",
+          "description": "",
+          "file": "articles/api/management/system/status-test-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/status-test-get"
+        },
+        {
+          "id": "api/management/system/uptime-status-get",
+          "title": "获取Uptime Kuma状态",
+          "description": "",
+          "file": "articles/api/management/system/uptime-status-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/uptime-status-get"
+        },
+        {
+          "id": "api/management/system/user-agreement-get",
+          "title": "获取用户协议",
+          "description": "",
+          "file": "articles/api/management/system/user-agreement-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/system/user-agreement-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/tasks",
+      "title": "API 参考 / 任务",
+      "pages": [
+        {
+          "id": "api/management/tasks/mj-get",
+          "title": "获取所有Midjourney任务",
+          "description": "",
+          "file": "articles/api/management/tasks/mj-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/tasks/mj-get"
+        },
+        {
+          "id": "api/management/tasks/mj-self-get",
+          "title": "获取个人Midjourney任务",
+          "description": "",
+          "file": "articles/api/management/tasks/mj-self-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/tasks/mj-self-get"
+        },
+        {
+          "id": "api/management/tasks/task-get",
+          "title": "获取所有任务",
+          "description": "",
+          "file": "articles/api/management/tasks/task-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/tasks/task-get"
+        },
+        {
+          "id": "api/management/tasks/task-self-get",
+          "title": "获取个人任务",
+          "description": "",
+          "file": "articles/api/management/tasks/task-self-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/tasks/task-self-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/token-management",
+      "title": "API 参考 / 令牌管理",
+      "pages": [
+        {
+          "id": "api/management/token-management/token-batch-post",
+          "title": "批量删除令牌",
+          "description": "",
+          "file": "articles/api/management/token-management/token-batch-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/token-management/token-batch-post"
+        },
+        {
+          "id": "api/management/token-management/token-get",
+          "title": "获取所有令牌",
+          "description": "",
+          "file": "articles/api/management/token-management/token-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/token-management/token-get"
+        },
+        {
+          "id": "api/management/token-management/token-id-delete",
+          "title": "删除令牌",
+          "description": "",
+          "file": "articles/api/management/token-management/token-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/token-management/token-id-delete"
+        },
+        {
+          "id": "api/management/token-management/token-id-get",
+          "title": "获取指定令牌",
+          "description": "",
+          "file": "articles/api/management/token-management/token-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/token-management/token-id-get"
+        },
+        {
+          "id": "api/management/token-management/token-post",
+          "title": "创建令牌",
+          "description": "",
+          "file": "articles/api/management/token-management/token-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/token-management/token-post"
+        },
+        {
+          "id": "api/management/token-management/token-put",
+          "title": "更新令牌",
+          "description": "",
+          "file": "articles/api/management/token-management/token-put.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/token-management/token-put"
+        },
+        {
+          "id": "api/management/token-management/token-search-get",
+          "title": "搜索令牌",
+          "description": "",
+          "file": "articles/api/management/token-management/token-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/token-management/token-search-get"
+        },
+        {
+          "id": "api/management/token-management/usage-token-get",
+          "title": "获取令牌使用情况",
+          "description": "",
+          "file": "articles/api/management/token-management/usage-token-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/token-management/usage-token-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/two-factor-auth",
+      "title": "API 参考 / 两步验证",
+      "pages": [
+        {
+          "id": "api/management/two-factor-auth/user-2fa-backup_codes-post",
+          "title": "重新生成备用码",
+          "description": "",
+          "file": "articles/api/management/two-factor-auth/user-2fa-backup_codes-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/two-factor-auth/user-2fa-backup_codes-post"
+        },
+        {
+          "id": "api/management/two-factor-auth/user-2fa-disable-post",
+          "title": "禁用2FA",
+          "description": "",
+          "file": "articles/api/management/two-factor-auth/user-2fa-disable-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/two-factor-auth/user-2fa-disable-post"
+        },
+        {
+          "id": "api/management/two-factor-auth/user-2fa-enable-post",
+          "title": "启用2FA",
+          "description": "",
+          "file": "articles/api/management/two-factor-auth/user-2fa-enable-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/two-factor-auth/user-2fa-enable-post"
+        },
+        {
+          "id": "api/management/two-factor-auth/user-2fa-setup-post",
+          "title": "设置2FA",
+          "description": "",
+          "file": "articles/api/management/two-factor-auth/user-2fa-setup-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/two-factor-auth/user-2fa-setup-post"
+        },
+        {
+          "id": "api/management/two-factor-auth/user-2fa-stats-get",
+          "title": "获取2FA统计",
+          "description": "",
+          "file": "articles/api/management/two-factor-auth/user-2fa-stats-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/two-factor-auth/user-2fa-stats-get"
+        },
+        {
+          "id": "api/management/two-factor-auth/user-2fa-status-get",
+          "title": "获取2FA状态",
+          "description": "",
+          "file": "articles/api/management/two-factor-auth/user-2fa-status-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/two-factor-auth/user-2fa-status-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/user-auth",
+      "title": "API 参考 / 用户登陆注册",
+      "pages": [
+        {
+          "id": "api/management/user-auth/reset_password-get",
+          "title": "发送密码重置邮件",
+          "description": "",
+          "file": "articles/api/management/user-auth/reset_password-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-auth/reset_password-get"
+        },
+        {
+          "id": "api/management/user-auth/user-groups-get",
+          "title": "获取用户分组列表",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-groups-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-auth/user-groups-get"
+        },
+        {
+          "id": "api/management/user-auth/user-login-2fa-post",
+          "title": "两步验证登录",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-login-2fa-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-auth/user-login-2fa-post"
+        },
+        {
+          "id": "api/management/user-auth/user-login-post",
+          "title": "用户登录",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-login-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-auth/user-login-post"
+        },
+        {
+          "id": "api/management/user-auth/user-logout-get",
+          "title": "用户登出",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-logout-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-auth/user-logout-get"
+        },
+        {
+          "id": "api/management/user-auth/user-passkey-login-begin-post",
+          "title": "开始Passkey登录",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-passkey-login-begin-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-auth/user-passkey-login-begin-post"
+        },
+        {
+          "id": "api/management/user-auth/user-passkey-login-finish-post",
+          "title": "完成Passkey登录",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-passkey-login-finish-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-auth/user-passkey-login-finish-post"
+        },
+        {
+          "id": "api/management/user-auth/user-register-post",
+          "title": "用户注册",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-register-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-auth/user-register-post"
+        },
+        {
+          "id": "api/management/user-auth/user-reset-post",
+          "title": "重置密码",
+          "description": "",
+          "file": "articles/api/management/user-auth/user-reset-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-auth/user-reset-post"
+        },
+        {
+          "id": "api/management/user-auth/verification-get",
+          "title": "发送邮箱验证码",
+          "description": "",
+          "file": "articles/api/management/user-auth/verification-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-auth/verification-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/user-management",
+      "title": "API 参考 / 用户管理",
+      "pages": [
+        {
+          "id": "api/management/user-management/user-aff-get",
+          "title": "获取邀请码",
+          "description": "",
+          "file": "articles/api/management/user-management/user-aff-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-aff-get"
+        },
+        {
+          "id": "api/management/user-management/user-aff_transfer-post",
+          "title": "转换邀请额度",
+          "description": "",
+          "file": "articles/api/management/user-management/user-aff_transfer-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-aff_transfer-post"
+        },
+        {
+          "id": "api/management/user-management/user-get",
+          "title": "获取所有用户",
+          "description": "",
+          "file": "articles/api/management/user-management/user-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-get"
+        },
+        {
+          "id": "api/management/user-management/user-id-2fa-delete",
+          "title": "管理员禁用用户2FA",
+          "description": "",
+          "file": "articles/api/management/user-management/user-id-2fa-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-id-2fa-delete"
+        },
+        {
+          "id": "api/management/user-management/user-id-delete",
+          "title": "删除用户",
+          "description": "",
+          "file": "articles/api/management/user-management/user-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-id-delete"
+        },
+        {
+          "id": "api/management/user-management/user-id-get",
+          "title": "获取指定用户",
+          "description": "",
+          "file": "articles/api/management/user-management/user-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-id-get"
+        },
+        {
+          "id": "api/management/user-management/user-id-reset_passkey-delete",
+          "title": "管理员重置用户Passkey",
+          "description": "",
+          "file": "articles/api/management/user-management/user-id-reset_passkey-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-id-reset_passkey-delete"
+        },
+        {
+          "id": "api/management/user-management/user-manage-post",
+          "title": "管理用户状态",
+          "description": "",
+          "file": "articles/api/management/user-management/user-manage-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-manage-post"
+        },
+        {
+          "id": "api/management/user-management/user-models-get",
+          "title": "获取用户可用模型",
+          "description": "",
+          "file": "articles/api/management/user-management/user-models-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-models-get"
+        },
+        {
+          "id": "api/management/user-management/user-passkey-delete",
+          "title": "删除Passkey",
+          "description": "",
+          "file": "articles/api/management/user-management/user-passkey-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-passkey-delete"
+        },
+        {
+          "id": "api/management/user-management/user-passkey-get",
+          "title": "获取Passkey状态",
+          "description": "",
+          "file": "articles/api/management/user-management/user-passkey-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-passkey-get"
+        },
+        {
+          "id": "api/management/user-management/user-passkey-register-begin-post",
+          "title": "开始注册Passkey",
+          "description": "",
+          "file": "articles/api/management/user-management/user-passkey-register-begin-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-passkey-register-begin-post"
+        },
+        {
+          "id": "api/management/user-management/user-passkey-register-finish-post",
+          "title": "完成注册Passkey",
+          "description": "",
+          "file": "articles/api/management/user-management/user-passkey-register-finish-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-passkey-register-finish-post"
+        },
+        {
+          "id": "api/management/user-management/user-passkey-verify-begin-post",
+          "title": "开始验证Passkey",
+          "description": "",
+          "file": "articles/api/management/user-management/user-passkey-verify-begin-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-passkey-verify-begin-post"
+        },
+        {
+          "id": "api/management/user-management/user-passkey-verify-finish-post",
+          "title": "完成验证Passkey",
+          "description": "",
+          "file": "articles/api/management/user-management/user-passkey-verify-finish-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-passkey-verify-finish-post"
+        },
+        {
+          "id": "api/management/user-management/user-post",
+          "title": "创建用户",
+          "description": "",
+          "file": "articles/api/management/user-management/user-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-post"
+        },
+        {
+          "id": "api/management/user-management/user-put",
+          "title": "更新用户",
+          "description": "",
+          "file": "articles/api/management/user-management/user-put.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-put"
+        },
+        {
+          "id": "api/management/user-management/user-search-get",
+          "title": "搜索用户",
+          "description": "",
+          "file": "articles/api/management/user-management/user-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-search-get"
+        },
+        {
+          "id": "api/management/user-management/user-self-delete",
+          "title": "注销当前用户",
+          "description": "",
+          "file": "articles/api/management/user-management/user-self-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-self-delete"
+        },
+        {
+          "id": "api/management/user-management/user-self-get",
+          "title": "获取当前用户信息",
+          "description": "",
+          "file": "articles/api/management/user-management/user-self-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-self-get"
+        },
+        {
+          "id": "api/management/user-management/user-self-groups-get",
+          "title": "获取当前用户分组",
+          "description": "",
+          "file": "articles/api/management/user-management/user-self-groups-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-self-groups-get"
+        },
+        {
+          "id": "api/management/user-management/user-self-put",
+          "title": "更新当前用户信息",
+          "description": "",
+          "file": "articles/api/management/user-management/user-self-put.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-self-put"
+        },
+        {
+          "id": "api/management/user-management/user-setting-put",
+          "title": "更新用户设置",
+          "description": "",
+          "file": "articles/api/management/user-management/user-setting-put.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-setting-put"
+        },
+        {
+          "id": "api/management/user-management/user-token-get",
+          "title": "生成访问令牌",
+          "description": "",
+          "file": "articles/api/management/user-management/user-token-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-token-get"
+        },
+        {
+          "id": "api/management/user-management/user-topup-complete-post",
+          "title": "管理员完成充值",
+          "description": "",
+          "file": "articles/api/management/user-management/user-topup-complete-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-topup-complete-post"
+        },
+        {
+          "id": "api/management/user-management/user-topup-get",
+          "title": "获取所有充值记录",
+          "description": "",
+          "file": "articles/api/management/user-management/user-topup-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/user-management/user-topup-get"
+        }
+      ]
+    },
+    {
+      "id": "api/management/vendors",
+      "title": "API 参考 / 供应商",
+      "pages": [
+        {
+          "id": "api/management/vendors/vendors-get",
+          "title": "获取所有供应商",
+          "description": "",
+          "file": "articles/api/management/vendors/vendors-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/vendors/vendors-get"
+        },
+        {
+          "id": "api/management/vendors/vendors-id-delete",
+          "title": "删除供应商",
+          "description": "",
+          "file": "articles/api/management/vendors/vendors-id-delete.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/vendors/vendors-id-delete"
+        },
+        {
+          "id": "api/management/vendors/vendors-id-get",
+          "title": "获取指定供应商",
+          "description": "",
+          "file": "articles/api/management/vendors/vendors-id-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/vendors/vendors-id-get"
+        },
+        {
+          "id": "api/management/vendors/vendors-post",
+          "title": "创建供应商",
+          "description": "",
+          "file": "articles/api/management/vendors/vendors-post.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/vendors/vendors-post"
+        },
+        {
+          "id": "api/management/vendors/vendors-put",
+          "title": "更新供应商",
+          "description": "",
+          "file": "articles/api/management/vendors/vendors-put.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/vendors/vendors-put"
+        },
+        {
+          "id": "api/management/vendors/vendors-search-get",
+          "title": "搜索供应商",
+          "description": "",
+          "file": "articles/api/management/vendors/vendors-search-get.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/api/management/vendors/vendors-search-get"
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "AI 应用",
+      "pages": [
+        {
+          "id": "apps",
+          "title": "AI 应用",
+          "description": "支持的 AI 应用和集成方案",
+          "file": "articles/apps.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps"
+        },
+        {
+          "id": "apps/aionui",
+          "title": "AionUi - 免费开源的桌面办公Agent",
+          "description": "AionUi 教程 — 免费开源桌面办公 Agent，支持 Gemini CLI、Claude Code、Codex 等多种 AI 代理。对接 New API 实现多模型工作流。",
+          "file": "articles/apps/aionui.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/aionui"
+        },
+        {
+          "id": "apps/aqbot",
+          "title": "AQBot - 本地优先的桌面 AI 工作台",
+          "description": "AQBot 教程 — 将本地优先桌面 AI 工作台对接 New API。支持 aqbot:// 一键导入，以及 OpenAI / Claude / Gemini 协议手动配置。",
+          "file": "articles/apps/aqbot.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/aqbot"
+        },
+        {
+          "id": "apps/cc-switch",
+          "title": "CC Switch - AI CLI 统一管理工具",
+          "description": "CC Switch 教程 — 跨平台 AI CLI 管理工具，统一管理 Claude Code、Codex、Gemini CLI 的 Provider 配置、MCP 服务器与系统提示词。对接 New API 一键填入。",
+          "file": "articles/apps/cc-switch.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/cc-switch"
+        },
+        {
+          "id": "apps/cherry-studio",
+          "title": "Cherry Studio - 桌面 AI 客户端",
+          "description": "Cherry Studio 教程 — 将桌面 AI 客户端对接 New API，一键填入 API Key。内置 30+ 专业 AI 助手，覆盖多种工作场景。",
+          "file": "articles/apps/cherry-studio.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/cherry-studio"
+        },
+        {
+          "id": "apps/deepchat",
+          "title": "DeepChat - 全功能AI Agent客户端",
+          "description": "DeepChat 教程 — 将全功能AI Agent客户端对接 New API，并通过 DeepLink 一键导入 DeepChat 配置。",
+          "file": "articles/apps/deepchat.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/deepchat"
+        },
+        {
+          "id": "apps/memoh",
+          "title": "Memoh - 容器化 AI 智能体平台",
+          "description": "Memoh 对接教程 — 将自托管容器化 AI 智能体平台对接 New API，为 Telegram、Discord、飞书、QQ、微信等渠道创建具有长期记忆的 AI 机器人。",
+          "file": "articles/apps/memoh.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/memoh"
+        },
+        {
+          "id": "apps/fluent-read",
+          "title": "流畅阅读 (FluentRead) - 开源翻译插件",
+          "description": "FluentRead 教程 — 开源浏览器翻译插件，支持 20+ 翻译引擎与 AI 大模型翻译。对接 New API 实现沉浸式双语阅读体验。",
+          "file": "articles/apps/fluent-read.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/fluent-read"
+        },
+        {
+          "id": "apps/openclaw",
+          "title": "OpenClaw - 自托管 AI 智能助手平台",
+          "description": "OpenClaw 教程 — 安装 OpenClaw、对接 New API，快速搭建自托管 AI 助手。开源项目，支持 Telegram、Discord、WhatsApp 等多渠道集成。",
+          "file": "articles/apps/openclaw.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/openclaw"
+        },
+        {
+          "id": "apps/langbot",
+          "title": "LangBot - 即时通信机器人开发平台",
+          "description": "LangBot 对接教程 — 面向飞书、钉钉、Telegram、Discord 等平台的 AI 聊天机器人开发框架。支持知识库、Agent、MCP，兼容 New API。",
+          "file": "articles/apps/langbot.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/langbot"
+        },
+        {
+          "id": "apps/astrbot",
+          "title": "AstrBot - Agent 聊天机器人",
+          "description": "AstrBot 配置教程 — 将开源 Agent 聊天机器人平台对接 New API，为 QQ、飞书、钉钉、企业微信等即时通讯注入 AI 能力。",
+          "file": "articles/apps/astrbot.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/astrbot"
+        },
+        {
+          "id": "apps/luna-translator",
+          "title": "LunaTranslator - 开源 GalGame 翻译器",
+          "description": "LunaTranslator 教程 — 开源 GalGame / 视觉小说翻译器，支持 HOOK、OCR 与 AI 翻译引擎。对接 New API 提升翻译质量。",
+          "file": "articles/apps/luna-translator.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/luna-translator"
+        },
+        {
+          "id": "apps/claude-code",
+          "title": "Claude Code",
+          "description": "Claude Code 教程 — 将 Anthropic 的终端编程助手对接 New API。支持代码理解、多文件编辑，集成 VS Code 与 JetBrains IDE。",
+          "file": "articles/apps/claude-code.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/claude-code"
+        },
+        {
+          "id": "apps/codex-cli",
+          "title": "OpenAI Codex CLI",
+          "description": "OpenAI Codex CLI 安装教程 — 在 Windows、macOS、Linux 上安装终端 AI 编程助手，对接 New API。支持沙箱策略与原子补丁编辑。",
+          "file": "articles/apps/codex-cli.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/codex-cli"
+        },
+        {
+          "id": "apps/factory-droid-cli",
+          "title": "Factory Droid CLI",
+          "description": "Factory Droid CLI 教程 — 安装并配置 AI 软件工程助手，对接 New API。从规划到测试的全流程自动化开发。",
+          "file": "articles/apps/factory-droid-cli.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/apps/factory-droid-cli"
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "pages": [
+        {
+          "id": "skills",
+          "title": "Skills",
+          "description": "New API 官方 AI 编辑器 Skill 插件一览，支持 Claude Code、Codex 与 OpenClaw（龙虾）。可直接在 AI 编码助手中管理模型、令牌、分组与余额，并提问 New API 的使用问题。",
+          "file": "articles/skills.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/skills"
+        },
+        {
+          "id": "skills/newapi",
+          "title": "newapi",
+          "description": "newapi 是 New API 官方用户级 Skill 插件，支持 Claude Code、Codex 和 OpenClaw（龙虾）。通过自然语言指令在 AI 编码助手内查询模型、管理令牌、查看分组和余额，并直接提问 New API 的使用问题。",
+          "file": "articles/skills/newapi.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/skills/newapi"
+        },
+        {
+          "id": "skills/newapi-admin",
+          "title": "newapi-admin（敬请期待）",
+          "description": "newapi-admin 是 New API 官方管理员级 Skill 插件，支持在 Claude Code、Cursor、Windsurf 等 AI 编辑器中直接执行渠道管理、用户管理、系统配置、日志查询等管理员运维操作。正在开发中，敬请期待。",
+          "file": "articles/skills/newapi-admin.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/skills/newapi-admin"
+        }
+      ]
+    },
+    {
+      "id": "plugins",
+      "title": "插件",
+      "pages": [
+        {
+          "id": "plugins",
+          "title": "插件",
+          "description": "通过任务插件扩展 New API 的图片、视频、音乐及其他任务能力，了解安装、配置与开发流程。",
+          "file": "articles/plugins.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/plugins"
+        },
+        {
+          "id": "plugins/installation",
+          "title": "安装与管理",
+          "description": "使用插件市场或官网安装地址导入任务插件，管理启用状态、版本和市场源。",
+          "file": "articles/plugins/installation.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/plugins/installation"
+        },
+        {
+          "id": "plugins/configuration",
+          "title": "渠道配置",
+          "description": "为任务插件配置渠道、上游地址、密钥、模型和分组，并了解模型映射与旧渠道兼容。",
+          "file": "articles/plugins/configuration.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/plugins/configuration"
+        },
+        {
+          "id": "plugins/billing",
+          "title": "用量与计费",
+          "description": "了解插件用量字段、模型用量分组、计费表达式和插件级价格覆盖。",
+          "file": "articles/plugins/billing.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/plugins/billing"
+        },
+        {
+          "id": "plugins/usage",
+          "title": "调用指南",
+          "description": "使用实例 API 密钥提交任务、查询状态和读取产物，了解插件原生路由与 Image、Video、Responses 协议。",
+          "file": "articles/plugins/usage.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/plugins/usage"
+        },
+        {
+          "id": "plugins/development",
+          "title": "开发指南",
+          "description": "编写一个完整的最小任务插件，验证请求构造、提交响应和轮询状态，并使用 fixture 与沙盒调试。",
+          "file": "articles/plugins/development.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/plugins/development"
+        },
+        {
+          "id": "plugins/api-reference",
+          "title": "Task Plugin API v1 参考",
+          "description": "任务插件的 Manifest、上下文、生命周期、原生路由、宿主协议、用量、产物与流式能力。",
+          "file": "articles/plugins/api-reference.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/plugins/api-reference"
+        },
+        {
+          "id": "plugins/publishing",
+          "title": "发布规范",
+          "description": "按官方仓库约定组织插件版本、编写发布说明，并生成和校验市场索引。",
+          "file": "articles/plugins/publishing.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/plugins/publishing"
+        },
+        {
+          "id": "plugins/faq",
+          "title": "常见问题",
+          "description": "排查任务插件的权限、导入、兼容、路由、渠道、计费与产物问题。",
+          "file": "articles/plugins/faq.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/plugins/faq"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "帮助支持",
+      "pages": [
+        {
+          "id": "support",
+          "title": "帮助支持",
+          "description": "获取帮助和参与社区交流",
+          "file": "articles/support.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/support"
+        },
+        {
+          "id": "support/faq",
+          "title": "常见问题",
+          "description": "",
+          "file": "articles/support/faq.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/support/faq"
+        },
+        {
+          "id": "support/community-interaction",
+          "title": "Discord 社区",
+          "description": "阅读社区规则并完成问卷，获取 New API Discord 社区邀请。",
+          "file": "articles/support/community-interaction.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/support/community-interaction"
+        },
+        {
+          "id": "support/feedback-issues",
+          "title": "问题反馈",
+          "description": "",
+          "file": "articles/support/feedback-issues.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/support/feedback-issues"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "title": "商务合作",
+      "pages": [
+        {
+          "id": "business",
+          "title": "商务合作",
+          "description": "",
+          "file": "articles/business.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/business"
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "title": "合规与使用政策",
+      "pages": [
+        {
+          "id": "legal/acceptable-use",
+          "title": "合规与可接受使用政策",
+          "description": "New API 项目的合规声明与可接受使用政策",
+          "file": "articles/legal/acceptable-use.json",
+          "sourceUrl": "https://docs.newapi.pro/zh/docs/legal/acceptable-use"
+        }
+      ]
+    }
+  ]
+}

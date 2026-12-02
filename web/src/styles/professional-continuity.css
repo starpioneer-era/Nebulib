@@ -1,0 +1,708 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+
+/* Shared materials; each showcase section owns its layout and spacing. */
+html:root[data-site-style='professional'] .home-ui-trial {
+  --home-ink: #172b49;
+  --home-muted: #536981;
+  --home-accent: #245eea;
+  --home-edge: #cfdeef;
+  --home-radius: 12px;
+  --home-control-radius: 10px;
+  --home-glass: linear-gradient(140deg, #fffffff5, #f2f8ffeb);
+  --home-selected: linear-gradient(135deg, #edf8ff, #dfedff);
+  --home-shadow: inset 0 1px 0 #fff, 0 12px 30px -26px #527cb8;
+  color: var(--home-ink);
+}
+
+/* Keep the reading area clear while silver-blue light connects the sections. */
+html:root[data-site-style='professional'] .home-ui-trial .home-journey {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 80% 24% at 50% 26%, #e6f2ff85, transparent 80%),
+    radial-gradient(ellipse 90% 18% at 50% 72%, #e5f1ff70, transparent 85%),
+    linear-gradient(180deg, #fff, #f8fbff 45%, #f4f9ff);
+}
+html:root[data-site-style='professional'] .home-ui-trial .home-journey::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: url('../../public/images/home-continuity-v1.png') center / cover
+    no-repeat;
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+  mask-image:
+    linear-gradient(180deg, transparent, #000 10% 84%, transparent),
+    linear-gradient(90deg, #000, transparent 24% 76%, #000);
+  mask-composite: intersect;
+}
+html:root[data-site-style='professional'] .home-ui-trial .showcase-apps-band {
+  position: relative;
+  border: 0;
+  background: transparent;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .showcase-apps-band
+  .supported-apps {
+  padding-block: 28px 18px;
+}
+
+/* Three open columns explain cost without repeating a card dashboard. */
+html:root[data-site-style='professional']
+  .home-ui-trial
+  :is(.billing-guide-section, .faq-section) {
+  position: relative;
+  padding-block: 76px;
+  border: 0;
+  background: transparent;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .billing-guide-section
+  .section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 760px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .billing-guide-section
+  .section-intro {
+  max-width: 680px;
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .billing-guide-section
+  .section-kicker {
+  justify-content: center;
+  margin-bottom: 14px;
+}
+html:root[data-site-style='professional'] .home-ui-trial .billing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: none;
+  gap: 0;
+  padding-block: 32px 28px;
+  border-block: 1px solid var(--home-edge);
+}
+html:root[data-site-style='professional'] .home-ui-trial .billing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 12px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .billing-card
+  + .billing-card {
+  border-left: 1px solid var(--home-edge);
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .billing-card
+  > .control-icon {
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border: 1px solid var(--home-edge);
+  border-radius: 10px;
+  background: var(--home-glass);
+  color: var(--home-accent);
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .billing-card
+  > :is(h3, p, a) {
+  margin: 0;
+}
+html:root[data-site-style='professional'] .home-ui-trial .billing-card h3 {
+  color: var(--home-ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+html:root[data-site-style='professional'] .home-ui-trial .billing-card p {
+  color: var(--home-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .billing-card
+  .guide-link {
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+html:root[data-site-style='professional'] .home-ui-trial .billing-caption {
+  max-width: 900px;
+  margin: 20px auto 0;
+  color: var(--home-muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+  text-align: center;
+}
+html:root[data-site-style='professional'] .home-ui-trial .service-info {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: none;
+  gap: 48px;
+  margin-top: 36px;
+  padding: 0 32px;
+  border: 0;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .service-info
+  article
+  > div {
+  min-width: 0;
+}
+html:root[data-site-style='professional'] .home-ui-trial .service-info h3 {
+  color: var(--home-ink);
+  font-size: 1rem;
+}
+html:root[data-site-style='professional'] .home-ui-trial .service-info p {
+  margin-top: 8px;
+  color: var(--home-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .service-info
+  :is(.guide-link, .service-policy-link) {
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+
+/* A small heading balances the full-width question list. */
+html:root[data-site-style='professional'] .home-ui-trial .faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 64px;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .faq-grid
+  > div:first-child {
+  min-width: 0;
+  padding-top: 14px;
+}
+html:root[data-site-style='professional'] .home-ui-trial .landing-faq {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--home-edge);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .landing-faq
+  [data-slot='accordion-item'] {
+  border-color: var(--home-edge);
+  background: transparent;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .landing-faq
+  [data-slot='accordion-trigger'] {
+  min-height: 64px;
+  padding-block: 20px;
+  color: var(--home-ink);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .landing-faq
+  [data-slot='accordion-trigger'][aria-expanded='true'] {
+  color: var(--home-accent);
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .landing-faq
+  [data-slot='accordion-content'] {
+  color: var(--home-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* One compact invitation finishes the page in the same bright space. */
+html:root[data-site-style='professional'] .home-ui-trial .landing-cta {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--home-ink);
+}
+html:root[data-site-style='professional'] .home-ui-trial .landing-cta::before,
+html:root[data-site-style='professional'] .home-ui-trial .landing-cta::after {
+  content: none;
+}
+html:root[data-site-style='professional'] .home-ui-trial .cta-inner {
+  display: flex;
+  justify-content: center;
+  width: min(1200px, calc(100% - 80px));
+  margin-inline: auto;
+  padding: 48px 0 64px;
+  text-align: center;
+}
+html:root[data-site-style='professional'] .home-ui-trial .cta-inner > div {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .cta-inner
+  > div
+  > .mono-label {
+  margin-bottom: 12px;
+  color: var(--home-accent);
+}
+html:root[data-site-style='professional'] .home-ui-trial .cta-inner h2 {
+  margin: 0;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .cta-inner
+  p:not(.mono-label) {
+  max-width: 640px;
+  margin: 18px auto 0;
+  color: var(--home-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .cta-inner
+  .landing-actions {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .landing-cta
+  .landing-button {
+  min-height: 48px;
+  height: auto;
+  max-width: 100%;
+  padding: 12px 22px;
+  white-space: normal;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  :is(
+    .billing-guide-section .section-heading h2,
+    .faq-section h2,
+    .cta-inner h2
+  ) {
+  color: var(--home-ink);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  :is(.showcase-headline, .capability-copy h3) {
+  color: var(--home-ink);
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  :is(.showcase-eyebrow, .section-kicker, .cta-inner > div > .mono-label) {
+  font-family: inherit;
+  color: var(--home-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+
+/* Shared controls supply materials, without overriding the showcase layouts. */
+html:root[data-site-style='professional']
+  .home-ui-trial
+  :is(
+    .showcase-actions > [data-slot='button'],
+    .landing-cta .landing-button,
+    .capability-copy .landing-button,
+    .client-connection-next [data-slot='button']
+  ) {
+  border: 1px solid var(--home-edge);
+  border-radius: var(--home-control-radius);
+  background: var(--home-glass);
+  color: var(--home-ink);
+  box-shadow: var(--home-shadow);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .showcase-actions
+  > :first-child,
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .landing-cta
+  .landing-button:first-child {
+  border-color: #205bdc;
+  background: linear-gradient(160deg, #3476f4, var(--home-accent));
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 #ffffff38,
+    0 8px 22px -12px #245eea99;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  :is(
+    .showcase-actions > [data-slot='button'],
+    .landing-cta .landing-button,
+    .capability-copy .landing-button,
+    .client-connection-next [data-slot='button']
+  ):hover {
+  border-color: #9abcea;
+  background: linear-gradient(140deg, #fff, #e9f3ff);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 10px 24px -18px #527cb8;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .showcase-actions
+  > :first-child:hover,
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .landing-cta
+  .landing-button:first-child:hover {
+  border-color: #194dce;
+  background: linear-gradient(160deg, #2869eb, #194dce);
+  color: #fff;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  :is(.showcase-caption [data-slot='button'], .capability-motion-toggle) {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #dce8f5;
+  border-radius: var(--home-control-radius);
+  background: #ffffffb8;
+  color: var(--home-muted);
+  font-size: 0.875rem;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  :is(
+    .capability-tab-list,
+    .integration-journey-tabs,
+    .integration-section .request-tabs
+  )
+  [data-slot='tabs-trigger'] {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--home-muted);
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.5;
+  box-shadow: none;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  :is(
+    .capability-tab-list,
+    .integration-journey-tabs,
+    .integration-section .request-tabs
+  )
+  [data-slot='tabs-trigger'][data-active] {
+  border-color: #b9d4f3;
+  background: var(--home-selected);
+  color: #1e55bc;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 5px #466b9a0a;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  :is(
+    .capability-tab-list,
+    .integration-journey-tabs,
+    .integration-section .request-tabs
+  )
+  [data-slot='tabs-trigger']:not([data-active]):hover {
+  border-color: #d8e7f5;
+  background: #f2f8ff;
+  color: var(--home-ink);
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .capability-copy
+  [data-slot='badge'] {
+  border: 1px solid var(--home-edge);
+  border-radius: 8px;
+  background: var(--home-glass);
+  color: #315b8e;
+  font-size: 0.875rem;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .integration-section
+  :is(.request-examples, .client-address-guide) {
+  border: 1px solid var(--home-edge);
+  border-radius: var(--home-radius);
+  background: var(--home-glass);
+  box-shadow: var(--home-shadow);
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .integration-section
+  .request-tabs {
+  background: #f1f7fe;
+  border-color: var(--home-edge);
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .integration-section
+  .request-examples
+  pre {
+  background: transparent;
+  color: var(--home-ink);
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .integration-section
+  :is(.step-number, .request-window-top > svg) {
+  border: 1px solid var(--home-edge);
+  background: var(--home-glass);
+  color: var(--home-accent);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 5px 12px -9px #527cb8;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  :is(
+    [data-slot='button'],
+    [data-slot='tabs-trigger'],
+    .guide-link
+  ):focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 3px;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .showcase-apps-band
+  .supported-app-list
+  a {
+  border: 1px solid var(--home-edge);
+  border-radius: var(--home-control-radius);
+  background: var(--home-glass);
+  box-shadow: var(--home-shadow);
+}
+
+/* Footer starts with the exact closing tone of the page above. */
+html:root[data-site-style='professional'] .home-ui-trial .home-footer {
+  border-top: 0;
+  background: linear-gradient(180deg, #f4f9ff, #f8fbff);
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .home-footer
+  .site-footer-shell {
+  border-top: 1px solid var(--home-edge);
+  padding-top: 40px;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .home-footer
+  .site-footer-columns
+  h3 {
+  color: #315b8e;
+  font-size: 0.875rem;
+}
+html:root[data-site-style='professional']
+  .home-ui-trial
+  .home-footer
+  :is(.site-footer-brand > p, .site-footer-columns a, .site-footer-bottom) {
+  color: var(--home-muted);
+  font-size: 0.875rem;
+}
+html:root[data-site-style='professional'] .home-ui-trial .home-footer a:hover {
+  color: var(--home-accent);
+}
+
+@media (max-width: 1023px) {
+  html:root[data-site-style='professional']
+    .home-ui-trial
+    .home-journey::before {
+    opacity: 0.1;
+  }
+  html:root[data-site-style='professional'] .home-ui-trial .billing-card {
+    padding-inline: 20px;
+  }
+  html:root[data-site-style='professional'] .home-ui-trial .service-info {
+    gap: 28px;
+    padding-inline: 20px;
+  }
+  html:root[data-site-style='professional'] .home-ui-trial .faq-grid {
+    gap: 36px;
+  }
+}
+@media (max-width: 767px) {
+  html:root[data-site-style='professional']
+    .home-ui-trial
+    .home-journey::before {
+    content: none;
+  }
+  html:root[data-site-style='professional']
+    .home-ui-trial
+    :is(.billing-guide-section, .faq-section) {
+    padding-block: 44px;
+  }
+  html:root[data-site-style='professional']
+    .home-ui-trial
+    .billing-guide-section
+    .section-heading {
+    margin-bottom: 28px;
+  }
+  html:root[data-site-style='professional'] .home-ui-trial .billing-grid {
+    grid-template-columns: 1fr;
+    padding-block: 0;
+  }
+  html:root[data-site-style='professional'] .home-ui-trial .billing-card {
+    padding: 24px 0;
+  }
+  html:root[data-site-style='professional']
+    .home-ui-trial
+    .billing-card
+    + .billing-card {
+    border-left: 0;
+    border-top: 1px solid var(--home-edge);
+  }
+  html:root[data-site-style='professional'] .home-ui-trial .billing-caption {
+    text-align: left;
+  }
+  html:root[data-site-style='professional'] .home-ui-trial .service-info {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 0;
+  }
+  html:root[data-site-style='professional'] .home-ui-trial .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  html:root[data-site-style='professional']
+    .home-ui-trial
+    .faq-grid
+    > div:first-child {
+    padding-top: 0;
+  }
+  html:root[data-site-style='professional'] .home-ui-trial .cta-inner {
+    width: calc(100% - 40px);
+    padding: 32px 0 48px;
+  }
+  html:root[data-site-style='professional']
+    .home-ui-trial
+    .home-footer
+    .site-footer-shell {
+    width: calc(100% - 40px);
+    padding-top: 32px;
+  }
+}
+
+/* One canvas follows the entire public homepage, including the footer. */
+html:root[data-site-style='professional']
+  .home-ui-trial.home-premium
+  .home-continuous-scene {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    180deg,
+    #f9fbff,
+    #f0f6fe 30%,
+    #f6f9fd 66%,
+    #eaf3fc
+  );
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('../../public/images/marketplace-backdrop.jpg') center /
+      100% 100% no-repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.67;
+    --art-gutter: max(min(4vw, 44px), calc((100% - 1280px) / 2));
+    mask-image: linear-gradient(
+      to right,
+      black,
+      transparent var(--art-gutter),
+      transparent calc(100% - var(--art-gutter)),
+      black
+    );
+  }
+  main,
+  .gateway-scene-hero,
+  .marketplace-scene,
+  #get-connected,
+  #home-footer:has(.site-footer-shell) {
+    background: transparent;
+  }
+  .marketplace-scene::before,
+  #home-footer:has(.site-footer-shell)::before {
+    content: none;
+  }
+  @media (max-width: 720px) {
+    &::before {
+      opacity: 0.34;
+      background-size: 150% 100%;
+      background-position: 60% center;
+    }
+  }
+}

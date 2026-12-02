@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useState } from 'react'
+import type { Ref } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -26,118 +26,95 @@ import {
   type PromptInputMessage,
 } from '@/components/ai-elements/prompt-input'
 
-import { getSubmittableInputText } from '../../lib'
-import type {
-  ModelOption,
-  GroupOption,
-  ParameterEnabled,
-  PlaygroundConfig,
-} from '../../types'
+import { getInputControlState, getSubmittableInputText } from '../../lib'
+import type { ModelOption, GroupOption } from '../../types'
 import { PlaygroundInputControls } from './playground-input-controls'
 import { PlaygroundInputTools } from './playground-input-tools'
 
 interface PlaygroundInputProps {
-  config: PlaygroundConfig
+  draft: string
+  onDraftChange: (text: string) => void
+  textareaRef?: Ref<HTMLTextAreaElement>
   onSubmit: (text: string) => void
   onStop?: () => void
   disabled?: boolean
   isGenerating?: boolean
   models: ModelOption[]
   modelValue: string
-  onModelChange: (value: string) => void
   isModelLoading?: boolean
   groups: GroupOption[]
   groupValue: string
-  onGroupChange: (value: string) => void
   hasMessages?: boolean
-  onConfigChange: <K extends keyof PlaygroundConfig>(
-    key: K,
-    value: PlaygroundConfig[K]
-  ) => void
   onClearMessages?: () => void
-  onParameterEnabledChange: (
-    key: keyof ParameterEnabled,
-    value: boolean
-  ) => void
-  parameterEnabled: ParameterEnabled
 }
 
-export function PlaygroundInput({
-  config,
-  onSubmit,
-  onStop,
-  disabled,
-  isGenerating,
-  models,
-  modelValue,
-  onModelChange,
-  isModelLoading = false,
-  groups,
-  groupValue,
-  onGroupChange,
-  hasMessages = false,
-  onConfigChange,
-  onClearMessages,
-  onParameterEnabledChange,
-  parameterEnabled,
-}: PlaygroundInputProps) {
+export function PlaygroundInput(props: PlaygroundInputProps) {
   const { t } = useTranslation()
-  const [text, setText] = useState('')
+  const selectionReady =
+    props.models.some((model) => model.value === props.modelValue) &&
+    props.groups.some((group) => group.value === props.groupValue)
+  const { canSubmit, shouldShowStop } = getInputControlState({
+    disabled:
+      props.disabled ||
+      props.isGenerating ||
+      props.isModelLoading ||
+      !selectionReady,
+    groups: props.groups,
+    hasStopHandler: Boolean(props.onStop),
+    isGenerating: props.isGenerating,
+    isModelLoading: props.isModelLoading,
+    models: props.models,
+    text: props.draft,
+  })
 
   const handleSubmit = (message: PromptInputMessage) => {
-    const submittableText = getSubmittableInputText(message, disabled)
-
-    if (!submittableText) return
-    onSubmit(submittableText)
-    setText('')
+    const text = getSubmittableInputText(message, !canSubmit)
+    if (!text) return
+    props.onSubmit(text)
+    props.onDraftChange('')
   }
 
   return (
-    <div className='grid shrink-0 gap-4 px-1 md:pb-4'>
-      <PromptInput
-        className='relative'
-        groupClassName='bg-background/95 dark:bg-background/80 border-border/70 shadow-[0_18px_60px_-32px_rgba(0,0,0,0.65)] ring-1 ring-foreground/5 rounded-xl overflow-hidden transition-all duration-200 focus-within:border-primary/45 focus-within:ring-primary/15 focus-within:shadow-[0_22px_70px_-34px_rgba(0,0,0,0.75)]'
-        onSubmit={handleSubmit}
-      >
-        <PromptInputTextarea
-          autoComplete='off'
-          autoCorrect='off'
-          autoCapitalize='off'
-          spellCheck={false}
-          className='min-h-20 px-5 pt-4 pb-3 leading-7 md:min-h-24 md:text-base'
-          disabled={disabled}
-          onChange={(event) => setText(event.target.value)}
-          placeholder={t('Ask anything')}
-          value={text}
+    <PromptInput
+      className='playground-composer'
+      groupClassName='playground-composer-surface'
+      maxFiles={0}
+      onSubmit={handleSubmit}
+      onSubmitCapture={(event) => {
+        // Enter must respect the same readiness check before the shared form resets.
+        if (!canSubmit) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+      }}
+    >
+      <PromptInputTextarea
+        ref={props.textareaRef}
+        aria-label={t('Prompt')}
+        autoComplete='off'
+        autoCorrect='off'
+        autoCapitalize='off'
+        spellCheck={false}
+        className='playground-textarea'
+        disabled={props.disabled}
+        onChange={(event) => props.onDraftChange(event.target.value)}
+        placeholder={t('Ask anything')}
+        value={props.draft}
+      />
+      <PromptInputFooter className='playground-composer-footer'>
+        <PlaygroundInputControls
+          canSubmit={canSubmit}
+          shouldShowStop={shouldShowStop}
+          onStop={props.onStop}
+          tools={
+            <PlaygroundInputTools
+              disabled={props.disabled}
+              hasMessages={props.hasMessages}
+              onClearMessages={props.onClearMessages}
+            />
+          }
         />
-
-        <PromptInputFooter className='border-border/60 bg-muted/20 dark:bg-muted/10 border-t px-3 py-2.5 backdrop-blur'>
-          <PlaygroundInputControls
-            disabled={disabled}
-            groups={groups}
-            groupValue={groupValue}
-            isGenerating={isGenerating}
-            isModelLoading={isModelLoading}
-            models={models}
-            modelValue={modelValue}
-            onGroupChange={onGroupChange}
-            onModelChange={onModelChange}
-            onStop={onStop}
-            text={text}
-            tools={
-              <PlaygroundInputTools
-                config={config}
-                disabled={disabled}
-                hasMessages={hasMessages}
-                onConfigChange={onConfigChange}
-                onClearMessages={onClearMessages}
-                onParameterEnabledChange={onParameterEnabledChange}
-                parameterEnabled={parameterEnabled}
-              />
-            }
-          />
-        </PromptInputFooter>
-      </PromptInput>
-    </div>
+      </PromptInputFooter>
+    </PromptInput>
   )
 }

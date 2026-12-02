@@ -134,6 +134,19 @@ export function ThemeProvider({
   )
 }
 
+// A page can fix its rendering appearance without changing the user's saved preference.
+export function ThemeScope(props: {
+  children: React.ReactNode
+  resolvedTheme: ResolvedTheme
+}) {
+  const inheritedTheme = useContext(ThemeContext)
+  const contextValue = useMemo(
+    () => ({ ...inheritedTheme, resolvedTheme: props.resolvedTheme }),
+    [inheritedTheme, props.resolvedTheme]
+  )
+  return <ThemeContext value={contextValue}>{props.children}</ThemeContext>
+}
+
 // eslint-disable-next-line react-refresh/only-export-components
 export const useTheme = () => {
   const context = useContext(ThemeContext)

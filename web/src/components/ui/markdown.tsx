@@ -28,6 +28,8 @@ import { cn } from '@/lib/utils'
 interface MarkdownProps {
   /** Resolve relative document links against their source, never the dashboard URL. */
   baseUrl?: string
+  /** Enable in-site documentation links and stable section anchors. */
+  documentUrl?: string
   breaks?: boolean
   children: string
   className?: string
@@ -720,7 +722,11 @@ const markdownParser = new Marked({
 
 markdownParser.use(...markdownExtensions)
 
-function addExternalLinkAttributes(html: string, baseUrl?: string): string {
+function addExternalLinkAttributes(
+  html: string,
+  baseUrl?: string,
+  documentUrl?: string
+): string {
   if (typeof window === 'undefined') {
     return html
   }
@@ -728,14 +734,64 @@ function addExternalLinkAttributes(html: string, baseUrl?: string): string {
   const template = document.createElement('template')
   template.innerHTML = html
 
+  if (documentUrl) {
+    // Long tutorials can contain dozens of remote screenshots. Let the browser
+    // fetch them near the viewport and decode without blocking document input.
+    template.content.querySelectorAll('img').forEach((image) => {
+      image.setAttribute('loading', 'lazy')
+      image.setAttribute('decoding', 'async')
+    })
+    const usedIds = new Set<string>()
+    template.content
+      .querySelectorAll('h1, h2, h3, h4, h5, h6')
+      .forEach((heading) => {
+        const base =
+          heading.id ||
+          (heading.textContent ?? '')
+            .toLowerCase()
+            .trim()
+            .replaceAll(/[^\p{L}\p{N}_\-\s]/gu, '')
+            .replaceAll(/\s/g, '-') ||
+          'section'
+        let id = base
+        let suffix = 0
+        while (usedIds.has(id)) id = `${base}-${++suffix}`
+        usedIds.add(id)
+        heading.id = id
+      })
+  }
   template.content.querySelectorAll('a[href]').forEach((link) => {
-    if (baseUrl) {
+    const href = link.getAttribute('href') ?? ''
+    if (documentUrl && (href.startsWith('#') || href.startsWith('/docs?'))) {
+      link.setAttribute(
+        'href',
+        new URL(href, new URL(documentUrl, window.location.origin)).href
+      )
+    } else if (baseUrl) {
       try {
         const url = new URL(link.getAttribute('href') ?? '', baseUrl)
         if (['http:', 'https:', 'mailto:'].includes(url.protocol)) {
           link.setAttribute('href', url.href)
         } else {
           link.removeAttribute('href')
+        }
+      } catch {
+        link.removeAttribute('href')
+      }
+    }
+    if (documentUrl) {
+      try {
+        const url = new URL(
+          link.getAttribute('href') ?? '',
+          window.location.origin
+        )
+        const current = new URL(documentUrl, window.location.origin)
+        if (
+          url.origin === current.origin &&
+          url.pathname === current.pathname
+        ) {
+          link.removeAttribute('target')
+          return
         }
       } catch {
         link.removeAttribute('href')
@@ -748,24 +804,74 @@ function addExternalLinkAttributes(html: string, baseUrl?: string): string {
   return template.innerHTML
 }
 
+// Keep only recently read public documents. The source is checked on every hit,
+// so a new snapshot cannot reuse stale HTML. Ordinary user Markdown is not cached.
+const documentHtmlCache = new Map<string, { source: string; html: string }>()
+const maxCachedDocumentCharacters = 1_000_000
+let cachedDocumentCharacters = 0
+
 function renderMarkdown(
   markdown: string,
   breaks = false,
-  baseUrl?: string
+  baseUrl?: string,
+  documentUrl?: string
 ): string {
+  let cacheKey: string | undefined
+  if (documentUrl && typeof window !== 'undefined') {
+    cacheKey = JSON.stringify([
+      documentUrl,
+      baseUrl,
+      breaks,
+      window.location.origin,
+    ])
+    const cached = documentHtmlCache.get(cacheKey)
+    if (cached?.source === markdown) {
+      // Refresh the insertion order so eviction keeps the most recent documents.
+      documentHtmlCache.delete(cacheKey)
+      documentHtmlCache.set(cacheKey, cached)
+      return cached.html
+    }
+    if (cached) {
+      cachedDocumentCharacters -= cached.source.length + cached.html.length
+      documentHtmlCache.delete(cacheKey)
+    }
+  }
+
   const parsedHtml = markdownParser.parse(markdown, {
     ...markdownOptions,
     breaks,
   })
   const html = DOMPurify.sanitize(parsedHtml, sanitizeOptions)
 
-  return addExternalLinkAttributes(html, baseUrl)
+  const result = addExternalLinkAttributes(html, baseUrl, documentUrl)
+  const characters = markdown.length + result.length
+  if (cacheKey && characters <= maxCachedDocumentCharacters) {
+    documentHtmlCache.set(cacheKey, { source: markdown, html: result })
+    cachedDocumentCharacters += characters
+    while (
+      documentHtmlCache.size > 8 ||
+      cachedDocumentCharacters > maxCachedDocumentCharacters
+    ) {
+      const oldest = documentHtmlCache.entries().next().value
+      if (!oldest) break
+      cachedDocumentCharacters -=
+        oldest[1].source.length + oldest[1].html.length
+      documentHtmlCache.delete(oldest[0])
+    }
+  }
+  return result
 }
 
 export function Markdown(props: MarkdownProps) {
   const html = useMemo(
-    () => renderMarkdown(props.children, props.breaks, props.baseUrl),
-    [props.breaks, props.children, props.baseUrl]
+    () =>
+      renderMarkdown(
+        props.children,
+        props.breaks,
+        props.baseUrl,
+        props.documentUrl
+      ),
+    [props.breaks, props.children, props.baseUrl, props.documentUrl]
   )
 
   return (

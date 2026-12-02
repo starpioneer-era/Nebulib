@@ -1,0 +1,233 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+.pricing-ui-trial {
+  min-height: 100svh;
+  color: var(--foreground);
+  background:
+    radial-gradient(ellipse at 88% 12%, #c5f27708, transparent 40%),
+    var(--background);
+}
+.pricing-ui-trial .pricing-page-shell {
+  width: min(1240px, calc(100% - 96px));
+  margin-inline: auto;
+  padding-block: 104px 72px;
+}
+.pricing-ui-trial .pricing-page-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 56px;
+  align-items: center;
+  padding-block: 48px 38px;
+}
+.pricing-ui-trial .pricing-eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+.pricing-ui-trial .pricing-page-title h1 {
+  font-size: clamp(32px, 4.3vw, 56px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.pricing-ui-trial .pricing-page-description {
+  color: var(--muted-foreground);
+  max-width: 510px;
+  margin-top: 20px;
+  line-height: 1.85;
+  font-size: 14px;
+}
+.pricing-ui-trial .pricing-model-count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 27px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.pricing-ui-trial .pricing-model-count > span {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--primary);
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.pricing-ui-trial .pricing-reading-guide {
+  border-left: 1px solid var(--border);
+  padding-left: 28px;
+}
+.pricing-ui-trial .pricing-reading-guide h2 {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  margin-bottom: 18px;
+}
+.pricing-ui-trial .pricing-reading-guide ul {
+  display: grid;
+  gap: 18px;
+}
+.pricing-ui-trial .pricing-reading-guide li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.pricing-ui-trial .pricing-reading-guide svg {
+  width: 17px;
+  height: 17px;
+  color: var(--primary);
+  margin-top: 3px;
+  flex: 0 0 auto;
+}
+.pricing-ui-trial .pricing-reading-guide h3 {
+  font-size: 13px;
+  font-weight: 550;
+}
+.pricing-ui-trial .pricing-reading-guide p {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  line-height: 1.7;
+  margin-top: 3px;
+}
+.pricing-ui-trial .pricing-search-panel {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 20px 0;
+  border-block: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+.pricing-ui-trial .pricing-search-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.pricing-ui-trial .pricing-model-search {
+  flex: 1;
+  min-width: 0;
+  max-width: 700px;
+}
+.pricing-ui-trial .pricing-model-search input {
+  height: 46px;
+  background: var(--card);
+  border-color: var(--border);
+  border-radius: 8px;
+}
+.pricing-ui-trial .pricing-catalog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.pricing-ui-trial .pricing-sidebar {
+  border-radius: 10px;
+  padding: 18px;
+  background: color-mix(in srgb, var(--card) 66%, transparent);
+}
+.pricing-ui-trial .pricing-sidebar button[aria-pressed='true'] {
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+  background: color-mix(in srgb, var(--primary) 9%, var(--card));
+}
+.pricing-ui-trial .pricing-toolbar {
+  border-radius: 10px;
+  padding: 16px;
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+}
+.pricing-ui-trial .pricing-catalog-empty {
+  min-height: 360px;
+  border-style: solid;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #c5f27703, transparent 65%);
+}
+.pricing-ui-trial .pricing-catalog-empty [data-slot='empty-icon'] {
+  width: 56px;
+  height: 56px;
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--card));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.pricing-ui-trial .pricing-catalog-empty [data-slot='empty-description'] {
+  max-width: 380px;
+  line-height: 1.8;
+}
+.pricing-ui-trial .pricing-results [data-slot='card'] {
+  border-radius: 10px;
+  box-shadow: none;
+}
+.pricing-ui-trial .pricing-results [data-slot='card']:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+@media (min-width: 1280px) {
+  .pricing-ui-trial .pricing-catalog-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .pricing-ui-trial .pricing-page-intro {
+    gap: 30px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pricing-ui-trial .pricing-reading-guide {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+  .pricing-ui-trial .pricing-reading-guide ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pricing-ui-trial .pricing-reading-guide li {
+    display: block;
+  }
+  .pricing-ui-trial .pricing-reading-guide svg {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 640px) {
+  .pricing-ui-trial .pricing-page-shell {
+    width: calc(100% - 32px);
+    padding-block: 80px 40px;
+  }
+  .pricing-ui-trial .pricing-page-intro {
+    padding-block: 30px;
+  }
+  .pricing-ui-trial .pricing-page-description {
+    font-size: 13px;
+  }
+  .pricing-ui-trial .pricing-search-panel {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .pricing-ui-trial .pricing-search-caption {
+    font-size: 11px;
+  }
+  .pricing-ui-trial .pricing-toolbar {
+    padding: 12px;
+  }
+  .pricing-ui-trial .pricing-catalog-empty {
+    min-height: 300px;
+    padding-inline: 18px;
+  }
+}

@@ -21,6 +21,7 @@ import { PieChart } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { Skeleton } from '@/components/ui/skeleton'
 import { useChartTheme } from '@/lib/use-chart-theme'
 import { VCHART_OPTION } from '@/lib/vchart'
 
@@ -73,12 +74,15 @@ const FALLBACK_PALETTE = [
   '#94a3b8',
 ]
 
-function buildVendorColourMap(names: string[]): Record<string, string> {
+function buildVendorColourMap(
+  names: string[],
+  isDark: boolean
+): Record<string, string> {
   const result: Record<string, string> = {}
   let fallbackIdx = 0
   for (const name of names) {
     if (VENDOR_COLOURS[name]) {
-      result[name] = VENDOR_COLOURS[name]
+      result[name] = name === 'xAI' && isDark ? '#d1d5db' : VENDOR_COLOURS[name]
     } else {
       result[name] = FALLBACK_PALETTE[fallbackIdx % FALLBACK_PALETTE.length]
       fallbackIdx += 1
@@ -113,8 +117,12 @@ export function MarketShareSection(props: MarketShareSectionProps) {
       : 'rgba(15, 23, 42, 0.12)'
 
   const colourMap = useMemo(
-    () => buildVendorColourMap(props.history.vendors.map((v) => v.name)),
-    [props.history]
+    () =>
+      buildVendorColourMap(
+        props.history.vendors.map((v) => v.name),
+        resolvedTheme === 'dark'
+      ),
+    [props.history, resolvedTheme]
   )
 
   const orderedPoints = useMemo(() => {
@@ -212,11 +220,11 @@ export function MarketShareSection(props: MarketShareSectionProps) {
   const right = visible.slice(half)
 
   return (
-    <section className='bg-card overflow-hidden rounded-lg border'>
+    <section className='rankings-card rankings-market-card bg-card min-w-0 overflow-hidden rounded-lg border'>
       {/* Chart block ----------------------------------------------------- */}
-      <header className='px-5 py-4'>
+      <header className='rankings-card-header px-5 py-4'>
         <h2 className='text-foreground inline-flex items-center gap-2 text-base font-semibold'>
-          <PieChart className='text-primary size-4' />
+          <PieChart className='text-primary size-4' aria-hidden='true' />
           {t('Market Share')}
         </h2>
         <p className='text-muted-foreground mt-1 text-sm'>
@@ -224,9 +232,9 @@ export function MarketShareSection(props: MarketShareSectionProps) {
         </p>
       </header>
 
-      <div className='px-5 pb-5'>
+      <div className='rankings-chart px-5 pb-5'>
         <div className='h-60 sm:h-72'>
-          {themeReady && spec ? (
+          {themeReady && spec && (
             <VChart
               key={`vendor-share-${resolvedTheme}-${props.period}`}
               spec={{
@@ -236,7 +244,15 @@ export function MarketShareSection(props: MarketShareSectionProps) {
               }}
               option={VCHART_OPTION}
             />
-          ) : (
+          )}
+          {spec && !themeReady && (
+            <Skeleton
+              className='h-full w-full'
+              role='status'
+              aria-label={t('Loading')}
+            />
+          )}
+          {!spec && (
             <div className='text-muted-foreground/80 flex h-full items-center justify-center text-xs'>
               {t('No history data available')}
             </div>
@@ -245,7 +261,7 @@ export function MarketShareSection(props: MarketShareSectionProps) {
       </div>
 
       {/* Vendor list block ----------------------------------------------- */}
-      <div className='border-t'>
+      <div className='rankings-list-block border-t'>
         <header className='px-5 pt-4 pb-2'>
           <h3 className='text-foreground text-sm font-semibold'>
             {t('By model author')}
@@ -255,11 +271,11 @@ export function MarketShareSection(props: MarketShareSectionProps) {
           </p>
         </header>
         {visible.length === 0 ? (
-          <div className='text-muted-foreground/80 px-5 py-8 text-center text-sm'>
+          <div className='rankings-empty text-muted-foreground px-5 py-8 text-center text-sm'>
             {t('No vendor data available')}
           </div>
         ) : (
-          <div className='grid grid-cols-1 gap-x-8 px-5 pt-1 pb-4 md:grid-cols-2'>
+          <div className='rankings-vendor-grid grid min-w-0 grid-cols-1 gap-x-8 px-5 pt-1 pb-4 md:grid-cols-2'>
             <VendorList rows={left} colourMap={colourMap} />
             {right.length > 0 && (
               <VendorList rows={right} colourMap={colourMap} />
@@ -276,10 +292,15 @@ function VendorList(props: {
   colourMap: Record<string, string>
 }) {
   return (
-    <ul>
+    <ul className='min-w-0'>
       {props.rows.map((vendor) => (
-        <li key={vendor.vendor} className='flex items-center gap-3 py-2.5'>
-          <span className='text-muted-foreground/80 w-6 shrink-0 text-right font-mono text-xs tabular-nums'>
+        <li
+          key={vendor.vendor}
+          data-rank={vendor.rank}
+          data-top-rank={vendor.rank >= 1 && vendor.rank <= 3}
+          className='rankings-vendor-row flex min-w-0 items-center gap-3 py-2.5'
+        >
+          <span className='rankings-rank text-muted-foreground w-6 shrink-0 text-right font-mono text-xs tabular-nums'>
             {vendor.rank}.
           </span>
           <span
@@ -291,11 +312,11 @@ function VendorList(props: {
           />
           <VendorLink
             vendor={vendor.vendor}
-            className='text-foreground min-w-0 flex-1 truncate text-sm font-medium'
+            className='rankings-vendor-name text-foreground min-w-0 flex-1 text-sm font-medium break-words'
           >
             {vendor.vendor}
           </VendorLink>
-          <div className='shrink-0 text-right'>
+          <div className='rankings-row-metric min-w-0 shrink-0 text-right'>
             <div className='text-foreground font-mono text-sm font-semibold tabular-nums'>
               {formatTokens(vendor.total_tokens)}
             </div>

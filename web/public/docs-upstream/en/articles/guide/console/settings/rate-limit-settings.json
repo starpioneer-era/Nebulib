@@ -1,0 +1,4 @@
+{
+  "content": "Here you can configure model request rate limit related settings.\n\nGroup Rate Limit Example:\n\n```json\n{\n  \"default\": [200, 100],\n  \"vip\": [0, 1000]\n}\n```\n\n![Rate Limit Settings](https://docs.newapi.pro/assets/guide/rate-limit-setting.png)\n",
+  "notes": []
+}

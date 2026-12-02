@@ -43,7 +43,6 @@ import { useApiKeys } from './api-keys-provider'
 
 export function ApiKeysPrimaryButtons() {
   const { t } = useTranslation()
-  const { setOpen } = useApiKeys()
   const { status, loading } = useStatus()
   const { items } = useApiInfo()
   const serverAddress =
@@ -112,10 +111,19 @@ export function ApiKeysPrimaryButtons() {
           )}
         </PopoverContent>
       </Popover>
-      <Button size='sm' onClick={() => setOpen('create')}>
-        <Plus className='h-4 w-4' />
-        {t('Create API Key')}
-      </Button>
+      <CreateApiKeyButton />
     </div>
+  )
+}
+
+export function CreateApiKeyButton() {
+  const { t } = useTranslation()
+  const { setOpen } = useApiKeys()
+
+  return (
+    <Button size='sm' onClick={() => setOpen('create')}>
+      <Plus className='h-4 w-4' aria-hidden='true' />
+      {t('Create API Key')}
+    </Button>
   )
 }

@@ -1,0 +1,446 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+
+/* The root gate also outranks route styles loaded after this global file. */
+:root[data-site-style='cartoon']
+  .console-ui-trial
+  [data-slot='section-page-header'],
+:root[data-site-style='cartoon'] .playground-ui-trial .playground-header {
+  background: #fff7e8;
+  border-bottom: 2px solid #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .console-ui-trial
+  [data-slot='section-page-header']
+  h2,
+:root[data-site-style='cartoon'] .docs-ui-trial h1,
+:root[data-site-style='cartoon'] .pricing-ui-trial .pricing-page-title h1,
+:root[data-site-style='cartoon'] .wallet-ui-trial .wallet-overview h1,
+:root[data-site-style='cartoon'] .rankings-ui-trial .rankings-hero h1,
+:root[data-site-style='cartoon'] .playground-ui-trial .playground-heading h1,
+:root[data-site-style='cartoon']
+  .playground-ui-trial
+  .playground-empty-state
+  h2 {
+  color: #302b3b;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+/* Overview: preserve all numeric and chart geometry. */
+:root[data-site-style='cartoon']
+  .console-ui-trial
+  :is(
+    .dashboard-summary,
+    .dashboard-panel,
+    .dashboard-setup-panel,
+    .dashboard-quick-actions
+  ),
+:root[data-site-style='cartoon']
+  .pricing-ui-trial
+  .pricing-results
+  [data-slot='card'],
+:root[data-site-style='cartoon']
+  .wallet-ui-trial
+  :is(.wallet-stat, [data-slot='card']),
+:root[data-site-style='cartoon'] .rankings-ui-trial .rankings-card,
+:root[data-site-style='cartoon'] .keys-ui-trial .keys-connection-guide {
+  background: #fffcf5;
+  border: 2px solid #302b3b;
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .console-ui-trial
+  .dashboard-overview-title::before {
+  background: #ffd66b;
+  border: 1px solid #302b3b;
+}
+
+:root[data-site-style='cartoon'] .console-ui-trial .dashboard-balance-panel {
+  background: #bcebdc;
+  border-color: #302b3b;
+}
+
+:root[data-site-style='cartoon'] .console-ui-trial .dashboard-balance-value,
+:root[data-site-style='cartoon']
+  .wallet-ui-trial
+  .wallet-stat[data-emphasis='balance']
+  .wallet-stat-value,
+:root[data-site-style='cartoon']
+  .rankings-ui-trial
+  .rankings-total
+  > div:first-child {
+  color: #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .console-ui-trial
+  .dashboard-balance-details
+  > div,
+:root[data-site-style='cartoon'] .console-ui-trial .dashboard-stat-tile {
+  background: #fffcf5;
+  border: 1px solid #302b3b;
+  border-radius: 10px;
+}
+
+:root[data-site-style='cartoon'] .console-ui-trial .dashboard-panel-header,
+:root[data-site-style='cartoon']
+  .wallet-ui-trial
+  .wallet-recharge-card
+  [data-slot='card-header'] {
+  background: #fff7e8;
+}
+
+:root[data-site-style='cartoon'] .console-ui-trial .dashboard-request-preview {
+  color: #302b3b;
+  background: #fffcf5;
+  border: 2px solid #302b3b;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 #302b3b;
+}
+
+:root[data-site-style='cartoon'] .console-ui-trial .dashboard-quick-action {
+  background: #fff7e8;
+  border: 2px solid #302b3b;
+  border-radius: 12px;
+}
+
+:root[data-site-style='cartoon']
+  .console-ui-trial
+  .dashboard-quick-action:hover {
+  background: #fff0c9;
+  border-color: #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .console-ui-trial
+  .dashboard-quick-action
+  > span:first-child {
+  color: #302b3b;
+  background: #ffd66b;
+}
+
+/* Docs keep their reading width, anchor positions, and code scrolling. */
+:root[data-site-style='cartoon'] .docs-ui-trial .docs-article:target {
+  border-bottom-color: #7255b5;
+}
+
+:root[data-site-style='cartoon'] .docs-ui-trial .docs-page-intro,
+:root[data-site-style='cartoon'] .rankings-ui-trial .rankings-hero {
+  border-bottom: 2px solid #302b3b;
+}
+
+:root[data-site-style='cartoon'] .docs-ui-trial .docs-reference-link {
+  color: #302b3b;
+  background: #d8ccff;
+  border: 2px solid #302b3b;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 #302b3b;
+  font-weight: 700;
+}
+
+:root[data-site-style='cartoon'] .docs-ui-trial .docs-reference-link:hover {
+  background: #e7dfff;
+}
+
+:root[data-site-style='cartoon'] .docs-ui-trial .docs-topic-nav a {
+  border: 2px solid transparent;
+  border-radius: 10px;
+}
+
+:root[data-site-style='cartoon']
+  .docs-ui-trial
+  .docs-topic-nav
+  a[aria-current='page'] {
+  color: #302b3b;
+  background: #ffd66b;
+  border-color: #302b3b;
+  box-shadow: 3px 3px 0 #302b3b;
+  font-weight: 700;
+}
+
+:root[data-site-style='cartoon']
+  .docs-ui-trial
+  .docs-topic-nav
+  a[aria-current='page']
+  .docs-nav-mark {
+  background: #302b3b;
+  border-color: #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .docs-ui-trial
+  :is(.docs-address-box, .docs-code-block) {
+  color: #302b3b;
+  background: #fffcf5;
+  border: 2px solid #302b3b;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 #302b3b;
+}
+
+:root[data-site-style='cartoon'] .docs-ui-trial .docs-code-header {
+  color: #302b3b;
+  background: #bcebdc;
+  border-bottom: 2px solid #302b3b;
+}
+
+:root[data-site-style='cartoon'] .docs-ui-trial .docs-code-block pre,
+:root[data-site-style='cartoon'] .docs-ui-trial .docs-address-box > code {
+  color: #302b3b;
+}
+
+:root[data-site-style='cartoon'] .docs-ui-trial .docs-callout {
+  color: #302b3b;
+  background: #fff0c9;
+  border: 2px solid #302b3b;
+  border-radius: 12px;
+}
+
+:root[data-site-style='cartoon'] .docs-ui-trial .docs-step-number {
+  color: #302b3b;
+  background: #ffc5ce;
+  border: 2px solid #302b3b;
+  font-weight: 700;
+}
+
+:root[data-site-style='cartoon'] .docs-ui-trial .docs-client-fields li {
+  background: #fffcf5;
+  border: 2px solid #302b3b;
+  border-radius: 9px;
+}
+
+/* Pricing and wallet retain their tables, amounts, and selected states. */
+:root[data-site-style='cartoon'] .pricing-ui-trial {
+  background: #fff7e8;
+}
+
+:root[data-site-style='cartoon']
+  .pricing-ui-trial
+  :is(.pricing-sidebar, .pricing-toolbar, .pricing-catalog-empty) {
+  background: #fffcf5;
+  border: 2px solid #302b3b;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .pricing-ui-trial
+  .pricing-sidebar
+  button[aria-pressed='true'] {
+  color: #302b3b;
+  background: #d8ccff;
+  border-color: #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .pricing-ui-trial
+  .pricing-results
+  [data-slot='card']:hover {
+  border-color: #302b3b;
+  box-shadow: 4px 4px 0 #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .pricing-ui-trial
+  .pricing-catalog-empty
+  [data-slot='empty-icon'] {
+  color: #302b3b;
+  background: #ffd66b;
+  border: 2px solid #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .wallet-ui-trial
+  .wallet-stat[data-emphasis='balance'] {
+  background: #bcebdc;
+  border-color: #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .wallet-ui-trial
+  :is(.wallet-amount-option, .wallet-payment-option) {
+  color: #302b3b;
+  background: #fffcf5;
+  border: 2px solid #302b3b;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+:root[data-site-style='cartoon']
+  .wallet-ui-trial
+  .wallet-amount-option[aria-pressed='true'] {
+  color: #302b3b;
+  background: #ffd66b;
+  border-color: #302b3b;
+  box-shadow: inset 0 0 0 1px #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .wallet-ui-trial
+  .wallet-amount-option:not(:disabled):hover,
+:root[data-site-style='cartoon']
+  .wallet-ui-trial
+  .wallet-payment-option:not(:disabled):hover {
+  color: #302b3b;
+  background: #fff0c9;
+  border-color: #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .wallet-ui-trial
+  .wallet-amount-option[aria-pressed='true']:not(:disabled):hover {
+  background: #ffd66b;
+}
+
+/* Connection guide and chat: no changes to scrolling or collapse geometry. */
+:root[data-site-style='cartoon'] .keys-ui-trial .keys-guide-address {
+  color: #302b3b;
+  background: #fff7e8;
+  border: 2px solid #302b3b;
+  border-radius: 9px;
+}
+
+:root[data-site-style='cartoon'] .keys-ui-trial [data-slot='table-row']:hover {
+  background: #fff0c9;
+}
+
+:root[data-site-style='cartoon']
+  .playground-ui-trial
+  .playground-model-selector {
+  background: #fffcf5;
+  border-color: #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .playground-ui-trial
+  .playground-composer-surface {
+  background: #fffcf5;
+  border: 2px solid #302b3b;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .playground-ui-trial
+  .playground-composer-surface:focus-within {
+  border-color: #7255b5;
+  box-shadow: 4px 4px 0 #302b3b;
+  outline: 2px solid #7255b5;
+  outline-offset: 3px;
+}
+
+:root[data-site-style='cartoon']
+  .playground-ui-trial
+  .playground-composer-footer {
+  background: #fff7e8;
+  border-top: 2px solid #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .playground-ui-trial
+  .playground-parameter-sidebar {
+  background: #fffcf5;
+  border-left: 2px solid #302b3b;
+}
+
+:root[data-site-style='cartoon'] .playground-ui-trial .playground-empty-icon {
+  color: #302b3b;
+  background: #ffd66b;
+  border: 2px solid #302b3b;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 #302b3b;
+}
+
+:root[data-site-style='cartoon'] .playground-ui-trial .playground-example {
+  background: #fffcf5;
+  border: 2px solid #302b3b;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #302b3b;
+}
+
+:root[data-site-style='cartoon']
+  .playground-ui-trial
+  .playground-example:hover {
+  background: #d8ccff;
+  border-color: #302b3b;
+}
+
+/* Rankings keep positive/negative semantics and the original ordering. */
+:root[data-site-style='cartoon'] .rankings-ui-trial {
+  --success: #24724e;
+  --destructive: #b0324b;
+}
+
+:root[data-site-style='cartoon']
+  .rankings-ui-trial
+  .rankings-period-tabs
+  [data-slot='tabs-list'] {
+  background: #fffcf5;
+  border: 2px solid #302b3b;
+  border-radius: 12px;
+}
+
+:root[data-site-style='cartoon']
+  .rankings-ui-trial
+  .rankings-period-tabs
+  [data-slot='tabs-trigger'][aria-selected='true'] {
+  color: #302b3b;
+  background: #ffd66b;
+  border-color: #302b3b;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #302b3b;
+}
+
+:root[data-site-style='cartoon'] .rankings-ui-trial .rankings-list-block {
+  background: #fff7e8;
+}
+
+:root[data-site-style='cartoon']
+  .rankings-ui-trial
+  :is(.rankings-model-row, .rankings-vendor-row, .rankings-pulse-row) {
+  border-bottom-color: #dbcfbd;
+}
+
+:root[data-site-style='cartoon']
+  .rankings-ui-trial
+  [data-top-rank='true']
+  > .rankings-rank {
+  color: #302b3b;
+  background: #ffd66b;
+  border: 2px solid #302b3b;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+:root[data-site-style='cartoon']
+  .rankings-ui-trial
+  [data-rank='2'][data-top-rank='true']
+  > .rankings-rank {
+  background: #bcebdc;
+}
+
+:root[data-site-style='cartoon']
+  .rankings-ui-trial
+  [data-rank='3'][data-top-rank='true']
+  > .rankings-rank {
+  background: #d8ccff;
+}

@@ -1,0 +1,233 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRoute,
+  createRouter,
+  Outlet,
+  RouterProvider,
+} from '@tanstack/react-router'
+import { act, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { api } from '@/lib/api'
+import { statusQueryOptions } from '@/lib/status-query'
+import { useAuthStore } from '@/stores/auth-store'
+import { useSystemConfigStore } from '@/stores/system-config-store'
+
+import { Pricing } from '../index'
+import type { PricingData } from '../types'
+
+// The chart canvas is outside this catalog request-state test.
+vi.mock('@visactor/react-vchart', () => ({ VChart: () => null }))
+
+const availableCatalog: PricingData = {
+  success: true,
+  data: [
+    {
+      id: 1,
+      model_name: 'available-chat-model',
+      quota_type: 0,
+      model_ratio: 1,
+      completion_ratio: 1,
+      enable_groups: ['default'],
+      supported_endpoint_types: ['openai'],
+    },
+  ],
+  vendors: [],
+  group_ratio: { default: 1 },
+  usable_group: { default: { desc: 'Default', ratio: 1 } },
+  supported_endpoint: {},
+  auto_groups: [],
+}
+
+let client: QueryClient
+const loadPricing = vi.fn<() => Promise<PricingData>>()
+
+beforeEach(() => {
+  window.localStorage.clear()
+  useAuthStore.setState(useAuthStore.getInitialState(), true)
+  useSystemConfigStore.setState(
+    {
+      ...useSystemConfigStore.getInitialState(),
+      loading: false,
+    },
+    true
+  )
+  client = new QueryClient({
+    defaultOptions: { queries: { enabled: false, retry: false } },
+  })
+  client.setQueryData(statusQueryOptions.queryKey, {})
+  client.setQueryData(['notice'], { success: true, data: '' })
+  loadPricing.mockReset().mockResolvedValue(availableCatalog)
+  vi.spyOn(api, 'get').mockImplementation(async (url) => {
+    if (url === '/api/pricing') return { data: await loadPricing() }
+    throw new Error(`Unexpected test request: ${url}`)
+  })
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+})
+
+afterEach(() => {
+  client.clear()
+  useAuthStore.setState(useAuthStore.getInitialState(), true)
+  useSystemConfigStore.setState(useSystemConfigStore.getInitialState(), true)
+  window.localStorage.clear()
+})
+
+async function renderCatalog() {
+  const rootRoute = createRootRoute({ component: Outlet })
+  const pricingRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/pricing',
+    component: Outlet,
+  })
+  const catalogRoute = createRoute({
+    getParentRoute: () => pricingRoute,
+    path: '/',
+    component: Pricing,
+  })
+  const router = createRouter({
+    routeTree: rootRoute.addChildren([
+      pricingRoute.addChildren([catalogRoute]),
+    ]),
+    history: createMemoryHistory({ initialEntries: ['/pricing'] }),
+  })
+  await router.load()
+  return render(
+    <QueryClientProvider client={client}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>
+  )
+}
+
+describe('model catalog request states', () => {
+  it('shows a retryable error instead of an empty catalog after a network failure', async () => {
+    loadPricing.mockRejectedValue(new Error('Network unavailable'))
+    await renderCatalog()
+
+    expect(
+      await screen.findByText('Model information could not be loaded')
+    ).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeEnabled()
+    expect(
+      screen.queryByText('No models are listed yet.')
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByText('This site currently has 0 models enabled')
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('textbox', { name: 'Search models' })
+    ).not.toBeInTheDocument()
+  })
+
+  it('treats a rejected server result as an error even when HTTP succeeded', async () => {
+    loadPricing.mockResolvedValue({
+      ...availableCatalog,
+      success: false,
+      data: [],
+      message: 'Catalog unavailable',
+    })
+    await renderCatalog()
+
+    expect(
+      await screen.findByText('Model information could not be loaded')
+    ).toBeVisible()
+    expect(
+      screen.queryByText('No models are listed yet.')
+    ).not.toBeInTheDocument()
+  })
+
+  it('disables retry during a pending request and restores the catalog after success', async () => {
+    const user = userEvent.setup()
+    loadPricing.mockRejectedValueOnce(new Error('Network unavailable'))
+    await renderCatalog()
+    const retry = await screen.findByRole('button', { name: 'Retry' })
+    let finishRetry!: (data: PricingData) => void
+    loadPricing.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finishRetry = resolve
+        })
+    )
+
+    retry.focus()
+    await user.keyboard('{Enter}')
+    expect(
+      await screen.findByRole('button', { name: 'Retrying…' })
+    ).toBeDisabled()
+    expect(
+      screen.queryByText('No models are listed yet.')
+    ).not.toBeInTheDocument()
+    await act(async () => {
+      finishRetry(availableCatalog)
+    })
+
+    expect(
+      await screen.findByText('This site currently has 1 models enabled')
+    ).toBeVisible()
+    expect(screen.getByText('available-chat-model')).toBeVisible()
+    expect(
+      screen.queryByText('Model information could not be loaded')
+    ).not.toBeInTheDocument()
+  })
+
+  it('shows the true empty catalog only after a successful empty response', async () => {
+    loadPricing.mockResolvedValue({ ...availableCatalog, data: [] })
+    await renderCatalog()
+
+    expect(await screen.findByText('No models are listed yet.')).toBeVisible()
+    expect(
+      screen.getByText('This site currently has 0 models enabled')
+    ).toBeVisible()
+    expect(
+      screen.queryByRole('button', { name: 'Retry' })
+    ).not.toBeInTheDocument()
+  })
+
+  it('does not present cached model information as current after a failed refresh', async () => {
+    const user = userEvent.setup()
+    client.setQueryData(['pricing'], availableCatalog)
+    await renderCatalog()
+    const search = await screen.findByRole('textbox', { name: 'Search models' })
+    await user.type(search, 'available-chat')
+    loadPricing.mockRejectedValueOnce(new Error('Network unavailable'))
+
+    await act(async () => {
+      await client.invalidateQueries({ queryKey: ['pricing'] })
+    })
+    expect(
+      await screen.findByText('Model information could not be loaded')
+    ).toBeVisible()
+    expect(screen.queryByText('available-chat-model')).not.toBeInTheDocument()
+    expect(
+      screen.queryByText('This site currently has 1 models enabled')
+    ).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Retry' }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole('textbox', { name: 'Search models' })
+      ).toHaveValue('available-chat')
+    )
+    expect(screen.getByText('available-chat-model')).toBeVisible()
+  })
+})

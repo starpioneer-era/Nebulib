@@ -75,6 +75,19 @@ beforeEach(() => {
             },
           },
         }
+      case '/api/pricing':
+        return {
+          data: {
+            success: true,
+            data: [
+              {
+                model_name: 'gpt-4o-mini',
+                supported_endpoint_types: ['openai'],
+              },
+            ],
+            vendors: [],
+          },
+        }
       case '/api/user/models':
         return { data: { success: true, data: ['gpt-4o-mini'] } }
       case '/api/data/self':

@@ -1,0 +1,261 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+/* Professional surfaces also apply to portalled menus and chart color probes. */
+html:root[data-site-style='professional'],
+html:root[data-site-style='professional'] body,
+html:root[data-site-style='professional'] body[data-theme-preset],
+/* Outrank saved preset surface bridges without changing the saved preference. */
+html:root[data-site-style='professional'] body[data-theme-preset]:not([data-theme-preset='default']):not([data-theme-preset='anthropic']):not([data-theme-preset='simple-large']),
+html:root[data-site-style='professional'] .site-design-surface,
+html:root[data-site-style='professional'] .home-ui-trial .landing-cta {
+  --background: #f7f9fc;
+  --foreground: #172033;
+  --card: #ffffff;
+  --card-foreground: #172033;
+  --popover: #ffffff;
+  --popover-foreground: #172033;
+  --primary: #245eea;
+  --primary-foreground: #ffffff;
+  --secondary: #edf2fa;
+  --secondary-foreground: #253956;
+  --muted: #f0f3f8;
+  --muted-foreground: #5c6a80;
+  --accent: #eaf0ff;
+  --accent-foreground: #214fc1;
+  --border: #e2e8f0;
+  --input: #c5cfdd;
+  --ring: #245eea;
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #46566e;
+  --sidebar-primary: #245eea;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eaf0ff;
+  --sidebar-accent-foreground: #214fc1;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #245eea;
+  --success: #147d55;
+  --success-foreground: #ffffff;
+  --warning: #91600e;
+  --warning-foreground: #ffffff;
+  --destructive: #c83d4b;
+  --destructive-foreground: #ffffff;
+  --info: #225eca;
+  --info-foreground: #ffffff;
+  --neutral: #64748b;
+  --neutral-foreground: #ffffff;
+  --chart-1: #245eea;
+  --chart-2: #16807a;
+  --chart-3: #6976ae;
+  --chart-4: #aa6588;
+  --chart-5: #b48132;
+  --overview-accent-1: #245eea;
+  --overview-accent-2: #16807a;
+  --overview-accent-3: #6976ae;
+  --table-header: #f8fafc;
+  --skeleton-base: #e8edf4;
+  --skeleton-highlight: #f4f7fb;
+  --radius: 0.625rem;
+  color-scheme: light;
+}
+
+html:root[data-site-style='professional'] body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+html:root[data-site-style='professional'] .site-public-header nav {
+  border: 1px solid #e2e8f0;
+  border-radius: 0 0 10px 10px;
+  background: #fffffff5;
+  box-shadow: 0 3px 16px #17203306;
+  backdrop-filter: blur(12px);
+}
+html:root[data-site-style='professional'] .site-public-header nav a {
+  color: #46566e;
+}
+html:root[data-site-style='professional']
+  .site-public-header
+  .site-primary-nav-link[aria-current='page'] {
+  background: #edf3ff;
+  color: #245eea;
+  box-shadow: inset 0 0 0 1px #dce7fd;
+}
+html:root[data-site-style='professional'] .site-public-header nav a:hover {
+  color: #245eea;
+}
+html:root[data-site-style='professional'] .site-public-header nav a.bg-primary {
+  color: #ffffff;
+}
+html:root[data-site-style='professional'] .site-section-nav {
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid #e2e8f0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html:root[data-site-style='professional'] .site-section-brand {
+  color: #5c6a80;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+html:root[data-site-style='professional'] .site-section-link {
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #46566e;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+html:root[data-site-style='professional']
+  .site-section-link[aria-current='page'] {
+  color: #214fc1;
+  background: #eaf0ff;
+  border-color: #dbe5fb;
+}
+html:root[data-site-style='professional'] .site-section-link:hover {
+  color: #214fc1;
+  background: #edf2fa;
+}
+html:root[data-site-style='professional'] .console-ui-trial > header {
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+html:root[data-site-style='professional']
+  .console-ui-trial
+  [data-slot='sidebar-inset'] {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f7f9fc;
+  box-shadow: none;
+}
+html:root[data-site-style='professional']
+  .console-ui-trial
+  [data-slot='sidebar-inner'] {
+  background: #f8fafc;
+}
+html:root[data-site-style='professional'] [data-slot='sidebar-menu-button'],
+html:root[data-site-style='professional']
+  [data-slot='sidebar-menu-sub-button'] {
+  border-radius: 7px;
+}
+html:root[data-site-style='professional']
+  [data-slot='sidebar-menu-button'][data-active='true'],
+html:root[data-site-style='professional']
+  [data-slot='sidebar-menu-sub-button'][data-active='true'] {
+  color: #214fc1;
+  background: #eaf0ff;
+  box-shadow: inset 2px 0 0 #245eea;
+}
+html:root[data-site-style='professional'] [data-slot='button'] {
+  border-radius: 8px;
+  transition-duration: 140ms;
+}
+html:root[data-site-style='professional'] .site-style-switcher {
+  border: 1px solid #d7dfeb;
+  background: #ffffff;
+  color: #46566e;
+  box-shadow: none;
+}
+html:root[data-site-style='professional'] .site-style-switcher:hover {
+  background: #f0f4fa;
+  border-color: #bccbde;
+}
+html:root[data-site-style='professional']
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='select-trigger']
+  ) {
+  border-color: #c5cfdd;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #172033;
+}
+html:root[data-site-style='professional']
+  :is(
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content'],
+    [data-slot='popover-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='select-content']
+  ) {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #172033;
+  box-shadow:
+    0 12px 36px #1720331a,
+    0 2px 6px #17203308;
+}
+html:root[data-site-style='professional'] [data-slot='sheet-content'] {
+  border-color: #e2e8f0;
+  background: #ffffff;
+  color: #172033;
+}
+html:root[data-site-style='professional']
+  .site-design-surface
+  [data-slot='card'] {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px #17203304;
+}
+html:root[data-site-style='professional']
+  .console-ui-trial
+  [data-slot='section-page-header']
+  h2 {
+  color: #172033;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+html:root[data-site-style='professional'] [data-slot='table-header'] {
+  background: #f8fafc;
+}
+html:root[data-site-style='professional']
+  [data-slot='table-row'][data-state='selected'] {
+  background: #edf3ff;
+}
+html:root[data-site-style='professional'] .site-design-surface footer {
+  border-top: 1px solid #e2e8f0;
+  color: #5c6a80;
+  background: #ffffff;
+}
+html:root[data-site-style='professional']
+  :is(a, button, input, textarea, [tabindex]):focus-visible {
+  outline-color: #245eea;
+}
+
+@media (max-width: 767px) {
+  html:root[data-site-style='professional'] .site-section-link {
+    padding-inline: 8px;
+    font-size: 0.8125rem;
+  }
+  html:root[data-site-style='professional']
+    .console-ui-trial
+    [data-slot='sidebar-inset'] {
+    border-inline: 0;
+    border-radius: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root[data-site-style='professional'] [data-slot='button'] {
+    transition: none !important;
+    translate: none !important;
+  }
+}

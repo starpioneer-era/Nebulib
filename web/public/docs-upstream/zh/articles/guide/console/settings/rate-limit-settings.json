@@ -1,0 +1,4 @@
+{
+  "content": "这里可以配置模型请求速率限制相关设置\n\n分组速率限制示例：\n\n```json\n{\n  \"default\": [200, 100],\n  \"vip\": [0, 1000]\n}\n```\n\n![速率限制设置](https://docs.newapi.pro/assets/guide/rate-limit-setting.png)\n",
+  "notes": []
+}

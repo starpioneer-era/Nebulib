@@ -20,14 +20,18 @@ import { useCallback, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { PublicLayout } from '@/components/layout'
-import { Footer } from '@/components/layout/components/footer'
 import { RichContent } from '@/components/rich-content'
 import { useTheme } from '@/context/theme-provider'
 import { isLikelyHtml } from '@/lib/content-format'
 import { useAuthStore } from '@/stores/auth-store'
 
-import { CTA, Features, Hero, HowItWorks, Stats } from './components'
+import { Hero, HowItWorks } from './components'
+import { HomeFooter } from './components/sections/home-footer'
+import { MarketplaceScene } from './components/sections/marketplace-scene'
 import { useHomePageContent } from './hooks'
+
+import '@/styles/home-trial.css'
+import '@/styles/site-design.css'
 
 export function Home() {
   const { i18n, t } = useTranslation()
@@ -121,13 +125,17 @@ export function Home() {
   }
 
   return (
-    <PublicLayout showMainContainer={false}>
-      <Hero isAuthenticated={isAuthenticated} />
-      <Stats />
-      <Features />
-      <HowItWorks />
-      <CTA isAuthenticated={isAuthenticated} />
-      <Footer />
-    </PublicLayout>
+    <div className='site-design-surface home-ui-trial home-premium'>
+      <PublicLayout showMainContainer={false}>
+        <div className='home-continuous-scene'>
+          <main>
+            <Hero isAuthenticated={isAuthenticated} />
+            <MarketplaceScene />
+            <HowItWorks />
+          </main>
+          <HomeFooter />
+        </div>
+      </PublicLayout>
+    </div>
   )
 }

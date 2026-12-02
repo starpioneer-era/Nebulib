@@ -30,12 +30,13 @@ import {
   Sparkles,
   Timer,
 } from 'lucide-react'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CopyButton } from '@/components/copy-button'
 import { StaticDataTable } from '@/components/data-table'
 import { sideDrawerContentClassName } from '@/components/drawer-layout'
+import { ErrorState } from '@/components/error-state'
 import { GroupBadge } from '@/components/group-badge'
 import { PublicLayout } from '@/components/layout'
 import { Button } from '@/components/ui/button'
@@ -107,6 +108,7 @@ import type {
 } from '../types'
 import { DynamicPricingBreakdown } from './dynamic-pricing-breakdown'
 import { ModelBillingModeBadge } from './model-billing-mode-badge'
+import { ModelConnectionActions } from './model-connection-actions'
 import { ModelDetailsApi } from './model-details-api'
 import { ModelDetailsPerformance } from './model-details-performance'
 
@@ -1528,19 +1530,22 @@ export function ModelDetailsContent(props: ModelDetailsContentProps) {
   return (
     <div className='@container/details space-y-4'>
       <ModelHeader model={props.model} />
+      <ModelConnectionActions model={props.model} />
 
       <Tabs defaultValue='overview' className='gap-4'>
-        <TabsList className='bg-muted/60 grid w-full grid-cols-3 gap-1 rounded-lg p-1 group-data-horizontal/tabs:h-auto'>
+        <TabsList className='bg-muted/60 grid w-full grid-cols-3 items-stretch gap-1 rounded-lg p-1 group-data-horizontal/tabs:h-auto'>
           {TAB_VALUES.map((value) => {
             const Icon = TAB_META[value].icon
             return (
               <TabsTrigger
                 key={value}
                 value={value}
-                className='h-8 min-w-0 gap-1.5 rounded-md px-3 text-xs sm:text-sm'
+                className='h-auto min-h-8 min-w-0 gap-1.5 rounded-md px-1 text-xs whitespace-normal sm:h-8 sm:px-3 sm:text-sm sm:whitespace-nowrap'
               >
-                <Icon className='size-3.5' />
-                <span className='truncate'>{t(TAB_META[value].labelKey)}</span>
+                <Icon className='hidden size-3.5 sm:block' />
+                <span className='min-w-0 break-words sm:truncate'>
+                  {t(TAB_META[value].labelKey)}
+                </span>
               </TabsTrigger>
             )
           })}
@@ -1640,6 +1645,7 @@ export function ModelDetails() {
   const { modelId } = useParams({ from: '/pricing/$modelId/' })
   const search = useSearch({ from: '/pricing/$modelId/' })
   const navigate = useNavigate()
+  const [retrying, setRetrying] = useState(false)
 
   const {
     models,
@@ -1648,6 +1654,9 @@ export function ModelDetails() {
     endpointMap,
     autoGroups,
     isLoading,
+    isFetching,
+    error,
+    refetch,
     priceRate,
     usdExchangeRate,
   } = usePricingData()
@@ -1662,6 +1671,54 @@ export function ModelDetails() {
 
   const handleBack = () => {
     navigate({ to: '/pricing', search })
+  }
+
+  const handleRetry = async () => {
+    if (retrying || isFetching) return
+    setRetrying(true)
+    try {
+      await refetch()
+    } finally {
+      setRetrying(false)
+    }
+  }
+
+  if (error || retrying) {
+    return (
+      <PublicLayout>
+        <div
+          className='mx-auto max-w-2xl px-4 sm:px-6'
+          aria-busy={retrying || isFetching}
+        >
+          <ErrorState
+            title={t('Model information could not be loaded')}
+            description={t('Retry to load the latest models and pricing.')}
+            action={
+              <div className='flex flex-wrap justify-center gap-2'>
+                <Button
+                  type='button'
+                  variant='outline'
+                  size='sm'
+                  className='h-auto min-h-9 whitespace-normal'
+                  disabled={retrying || isFetching}
+                  onClick={() => void handleRetry()}
+                >
+                  {retrying || isFetching ? t('Retrying…') : t('Retry')}
+                </Button>
+                <Button
+                  variant='outline'
+                  size='sm'
+                  className='h-auto min-h-9 whitespace-normal'
+                  onClick={handleBack}
+                >
+                  {t('Back to Models')}
+                </Button>
+              </div>
+            }
+          />
+        </div>
+      </PublicLayout>
+    )
   }
 
   if (isLoading) {

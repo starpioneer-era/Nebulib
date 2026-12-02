@@ -16,15 +16,18 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { act, renderHook } from '@testing-library/react'
+import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { resolveThemeColor, useThemeColor } from '../theme-color'
 
 // jsdom does not resolve var() in computed styles, so stand in for the CSS
-// cascade: the dark class lives on <html> and the preset attribute on <body>,
-// as in theme.css and theme-presets.css.
+// cascade: the dark class and site style live on <html>, and the preset
+// attribute on <body>, as in the theme stylesheets.
 function cascadedForeground(): string {
+  if (document.documentElement.getAttribute('data-site-style') === 'cartoon') {
+    return 'rgb(48, 43, 59)'
+  }
   if (document.body.getAttribute('data-theme-preset') === 'rose-garden') {
     return 'rgb(80, 20, 40)'
   }
@@ -43,7 +46,9 @@ describe('useThemeColor', () => {
   })
 
   afterEach(() => {
+    cleanup()
     document.documentElement.classList.remove('dark')
+    document.documentElement.removeAttribute('data-site-style')
     document.body.removeAttribute('data-theme-preset')
     vi.restoreAllMocks()
   })
@@ -61,6 +66,28 @@ describe('useThemeColor', () => {
       document.documentElement.classList.add('dark')
     })
 
+    expect(result.current).toBe('rgb(245, 245, 245)')
+  })
+
+  test('re-resolves when the site style changes while the dark mode class stays unchanged', async () => {
+    document.documentElement.classList.add('dark')
+    document.documentElement.setAttribute('data-site-style', 'console')
+    const { result } = renderHook(() => useThemeColor('--foreground'))
+
+    expect(result.current).toBe('rgb(245, 245, 245)')
+
+    await act(async () => {
+      document.documentElement.setAttribute('data-site-style', 'cartoon')
+    })
+
+    expect(document.documentElement).toHaveClass('dark')
+    expect(result.current).toBe('rgb(48, 43, 59)')
+
+    await act(async () => {
+      document.documentElement.setAttribute('data-site-style', 'console')
+    })
+
+    expect(document.documentElement).toHaveClass('dark')
     expect(result.current).toBe('rgb(245, 245, 245)')
   })
 
