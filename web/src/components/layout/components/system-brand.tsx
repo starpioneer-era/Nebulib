@@ -17,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
+import { displaySystemName } from '@/lib/constants'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -51,7 +52,7 @@ export function SystemBrand(props: SystemBrandProps) {
   const { logo } = useSystemConfig()
 
   const variant = props.variant ?? 'sidebar'
-  const name = status?.system_name || props.defaultName || 'New API'
+  const name = displaySystemName(status?.system_name || props.defaultName)
   const version =
     status?.version || props.defaultVersion || t('Unknown version')
 

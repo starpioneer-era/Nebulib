@@ -532,3 +532,97 @@ For commercial licensing, please contact support@quantumnous.com
   border-color: #8eaed1;
   background: linear-gradient(145deg, white, #deecf8);
 }
+
+/* Reserve space for translated copy without clipping text at larger font sizes. */
+.home-premium .gateway-scene-description {
+  min-block-size: 2lh;
+}
+.home-premium .gateway-scene-stage .scene-node {
+  inline-size: clamp(12rem, 18vw, 15rem);
+  min-block-size: 4rem;
+}
+.home-premium .marketplace-plaque {
+  min-block-size: 6.25rem;
+}
+html[data-site-style='professional'] #get-connected {
+  .section-intro { min-block-size: 2lh; }
+  .integration-feature { min-block-size: 5.25rem; }
+  .request-note { min-block-size: 5.5rem; }
+}
+.home-premium .site-footer-brand p { min-block-size: 3lh; }
+@media (min-width: 1001px) and (max-width: 1280px) {
+  html[data-site-style='professional'] #get-connected .integration-feature {
+    min-block-size: 8rem;
+  }
+}
+@media (min-width: 721px) and (max-width: 900px) {
+  .home-premium .marketplace-plaque { min-block-size: 9rem; }
+}
+@media (max-width: 767px) {
+  .home-premium .gateway-scene-stage .scene-node {
+    inline-size: 100%;
+    min-block-size: 3.5rem;
+  }
+  .home-premium .scene-node:is(.scene-node-models, .scene-node-docs) {
+    min-block-size: 5.75rem;
+  }
+  .home-premium .gateway-scene-caption {
+    display: grid;
+    justify-items: start;
+  }
+  .home-premium .marketplace-plaque { min-block-size: 7.25rem; }
+  html[data-site-style='professional'] #get-connected {
+    .section-heading h2 { min-block-size: 2lh; }
+    .section-intro { min-block-size: 3lh; }
+    .integration-feature { min-block-size: 5.75rem; }
+    .request-note { min-block-size: 7rem; }
+  }
+  .home-premium .site-footer-columns h3,
+  .home-premium .site-footer-columns li { min-block-size: 2lh; }
+}
+@media (max-width: 360px) {
+  .home-premium .gateway-scene-description { min-block-size: 3lh; }
+  .home-premium .scene-node:is(.scene-node-models, .scene-node-docs) {
+    min-block-size: 7rem;
+  }
+  .home-premium .marketplace-plaque { min-block-size: 8.75rem; }
+  html[data-site-style='professional'] #get-connected {
+    .integration-feature { min-block-size: 7.25rem; }
+    .request-note { min-block-size: 8.5rem; }
+  }
+}
+@media (max-width: 767px) {
+  .home-premium .gateway-first-visit > span { width: 100%; }
+  html[data-site-style='professional'] #get-connected .integration-journey-tabs {
+    min-block-size: 5.25rem;
+  }
+  .home-premium .site-footer-bottom { min-block-size: 6.25rem; }
+}
+@media (min-width: 768px) and (max-width: 1280px) {
+  .home-premium .gateway-scene-stage .scene-node { min-block-size: 6rem; }
+}
+@media (min-width: 781px) and (max-width: 1000px) {
+  html[data-site-style='professional'] #get-connected .integration-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-site-style='professional'] #get-connected .integration-feature {
+    min-block-size: 5.25rem;
+  }
+}
+@media (min-width: 768px) and (max-width: 1000px) {
+  .home-premium .site-footer-bottom { min-block-size: 4rem; }
+  .home-premium .site-footer-brand p { min-block-size: 4lh; }
+  .home-premium .site-footer-columns h3 { min-block-size: 2lh; }
+}
+@media (max-width: 360px) {
+  .home-premium .site-footer-columns li { min-block-size: 3.75rem; }
+}
+
+/* Keep the page anchored when switching between code and client setup.
+   Longer instructions remain scrollable inside the selected panel. */
+html[data-site-style='professional'] #get-connected .integration-journey-panel:not([hidden]) {
+  block-size: 33rem;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  align-items: flex-start;
+}

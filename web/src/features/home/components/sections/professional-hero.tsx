@@ -28,6 +28,7 @@ import {
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { DEFAULT_SYSTEM_NAME } from '@/lib/constants'
 import { Button } from '@/components/ui/button'
 import { useMediaQuery } from '@/hooks/use-media-query'
 
@@ -52,7 +53,7 @@ export function ProfessionalHero(props: { isAuthenticated?: boolean }) {
       <div className='landing-shell gateway-scene-shell'>
         <header className='gateway-scene-copy'>
           <p className='gateway-scene-eyebrow'>
-            NEW API <span>{t('AI API gateway')}</span>
+            {DEFAULT_SYSTEM_NAME} <span>{t('AI API gateway')}</span>
           </p>
           <h1 id='home-title' className='gateway-scene-title'>
             <span>{t('One API.')}</span>

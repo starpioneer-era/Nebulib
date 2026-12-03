@@ -21,8 +21,12 @@ For commercial licensing, please contact support@quantumnous.com
  */
 
 // System Configuration Defaults
-export const DEFAULT_SYSTEM_NAME = 'New API'
+export const DEFAULT_SYSTEM_NAME = 'nebulib'
 export const DEFAULT_LOGO = '/logo.png'
+
+export function displaySystemName(name?: string) {
+  return name && name !== 'New API' ? name : DEFAULT_SYSTEM_NAME
+}
 
 // LocalStorage Keys
 export const STORAGE_KEYS = {
