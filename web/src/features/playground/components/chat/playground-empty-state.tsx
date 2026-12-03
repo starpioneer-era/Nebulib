@@ -19,7 +19,6 @@ For commercial licensing, please contact support@quantumnous.com
 import {
   CodeSquareIcon,
   Languages,
-  Mail,
   MessageSquarePlusIcon,
   NotepadTextIcon,
 } from 'lucide-react'
@@ -36,32 +35,22 @@ export function PlaygroundEmptyState(props: PlaygroundEmptyStateProps) {
   const examples = [
     {
       icon: NotepadTextIcon,
-      label: t('Summarize text'),
-      prompt: t(`Summarize the following text in three key points:
-
-[Paste your text here]`),
-    },
-    {
-      icon: CodeSquareIcon,
-      label: t('Code'),
-      prompt: t(`Explain what this code does and suggest improvements:
-
-[Paste your code here]`),
+      label: t('Polish a sentence'),
+      prompt:
+        t(`Rewrite this product description to sound clearer and more natural:
+Our lamp has a small size and is good for a desk.`),
     },
     {
       icon: Languages,
-      label: t('Translate text'),
-      prompt:
-        t(`Translate the following text into English while preserving its meaning:
-
-[Paste your text here]`),
+      label: t('Translate an introduction'),
+      prompt: t(`Translate this introduction into Spanish for our website:
+We design lightweight lamps for small workspaces.`),
     },
     {
-      icon: Mail,
-      label: t('Write an email'),
-      prompt: t(`Write a short, polite reply to this email:
-
-[Paste the email here]`),
+      icon: CodeSquareIcon,
+      label: t('Explain a function'),
+      prompt: t(`Explain the result of this JavaScript expression:
+[2, 4, 6].map(n => n / 2)`),
     },
   ]
 
@@ -70,7 +59,7 @@ export function PlaygroundEmptyState(props: PlaygroundEmptyStateProps) {
       <div className='playground-empty-icon' aria-hidden='true'>
         <MessageSquarePlusIcon size={24} />
       </div>
-      <h2>{t('Start a playground chat')}</h2>
+      <h2>{t('What would you like to try?')}</h2>
       <p>
         {t('Select an example to fill the input, then edit it before sending.')}
       </p>

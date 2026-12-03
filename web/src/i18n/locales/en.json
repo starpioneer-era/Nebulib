@@ -1,5 +1,13 @@
 {
   "translation": {
+    "Sending uses the selected model and may use account credit.": "Sending uses the selected model and may use account credit.",
+    "What would you like to try?": "What would you like to try?",
+    "Polish a sentence": "Polish a sentence",
+    "Translate an introduction": "Translate an introduction",
+    "Explain a function": "Explain a function",
+    "Rewrite this product description to sound clearer and more natural:\nOur lamp has a small size and is good for a desk.": "Rewrite this product description to sound clearer and more natural:\nOur lamp has a small size and is good for a desk.",
+    "Translate this introduction into Spanish for our website:\nWe design lightweight lamps for small workspaces.": "Translate this introduction into Spanish for our website:\nWe design lightweight lamps for small workspaces.",
+    "Explain the result of this JavaScript expression:\n[2, 4, 6].map(n => n / 2)": "Explain the result of this JavaScript expression:\n[2, 4, 6].map(n => n / 2)",
     "Register to get an API key": "Register to get an API key",
     "Manage keys and usage": "Manage keys and usage",
     "Multi-channel routing": "Multi-channel routing",
@@ -473,6 +481,9 @@
     "aggregates 50+ AI providers behind one unified API. Manage access, track costs, and scale effortlessly.": "aggregates 50+ AI providers behind one unified API. Manage access, track costs, and scale effortlessly.",
     "Aggregation bucket": "Aggregation bucket",
     "AGPL v3.0 License": "AGPL v3.0 License",
+    "Where would you like to start?": "Where would you like to start?",
+    "Chat with AI": "Chat with AI",
+    "See how to use the API": "See how to use the API",
     "AI API gateway": "AI API gateway",
     "AI Application Infrastructure Foundation": "AI Application Infrastructure Foundation",
     "AI model testing environment": "AI model testing environment",

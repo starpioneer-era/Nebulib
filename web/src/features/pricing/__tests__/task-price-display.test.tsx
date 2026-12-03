@@ -17,9 +17,16 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRouter,
+  RouterContextProvider,
+} from '@tanstack/react-router'
 import { act, render, screen, cleanup, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import i18next from 'i18next'
+import type { ReactElement } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
 
 import { api } from '@/lib/api'
@@ -100,6 +107,18 @@ const model: PricingModel = {
 }
 const clients: QueryClient[] = []
 
+function renderWithPricingRouter(view: ReactElement) {
+  const router = createRouter({
+    routeTree: createRootRoute(),
+    history: createMemoryHistory({ initialEntries: ['/pricing'] }),
+  })
+  return render(view, {
+    wrapper: ({ children }) => (
+      <RouterContextProvider router={router}>{children}</RouterContextProvider>
+    ),
+  })
+}
+
 it('shows nested task conditions and prices in detail and group tables without ambiguous log matches', () => {
   vi.spyOn(api, 'get').mockResolvedValue({ data: { data: { groups: [] } } })
   const client = new QueryClient({
@@ -115,7 +134,7 @@ it('shows nested task conditions and prices in detail and group tables without a
       resolution: { enum: ['768P', '4K'] },
     },
   }
-  render(
+  renderWithPricingRouter(
     <QueryClientProvider client={client}>
       <ModelCard model={nestedModel} onClick={vi.fn()} />
       <ModelPriceCell model={nestedModel} />
@@ -196,7 +215,7 @@ it.each([false, true])(
       defaultOptions: { queries: { retry: false } },
     })
     clients.push(client)
-    render(
+    renderWithPricingRouter(
       <QueryClientProvider client={client}>
         <ModelDetailsContent
           model={{
@@ -312,7 +331,7 @@ it('shows one standard task price and a localized group price without duplicate 
     defaultOptions: { queries: { retry: false } },
   })
   clients.push(client)
-  render(
+  renderWithPricingRouter(
     <QueryClientProvider client={client}>
       <ModelDetailsContent
         model={model}
@@ -571,7 +590,7 @@ it('switches provider group prices, localized conditions and examples, and shows
       },
     ],
   }
-  render(
+  renderWithPricingRouter(
     <QueryClientProvider client={client}>
       <ModelDetailsContent
         model={shared}
@@ -627,7 +646,7 @@ function renderModelDetails(target: PricingModel) {
     defaultOptions: { queries: { retry: false } },
   })
   clients.push(client)
-  render(
+  renderWithPricingRouter(
     <QueryClientProvider client={client}>
       <ModelDetailsContent
         model={target}

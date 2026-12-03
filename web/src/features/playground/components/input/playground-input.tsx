@@ -101,6 +101,11 @@ export function PlaygroundInput(props: PlaygroundInputProps) {
         placeholder={t('Ask anything')}
         value={props.draft}
       />
+      {props.draft.trim() && !props.hasMessages && selectionReady && (
+        <p className='text-muted-foreground px-4 pb-1 text-xs'>
+          {t('Sending uses the selected model and may use account credit.')}
+        </p>
+      )}
       <PromptInputFooter className='playground-composer-footer'>
         <PlaygroundInputControls
           canSubmit={canSubmit}

@@ -133,6 +133,8 @@ describe('Hero primary navigation', () => {
 
 describe('Professional hero scene navigation', () => {
   it.each([
+    { name: 'Chat with AI', destination: 'Model playground' },
+    { name: 'See how to use the API', destination: 'Documentation' },
     { name: 'Create account', destination: 'Create account' },
     { name: 'Models & pricing', destination: 'Model pricing' },
     { name: 'Read the docs', destination: 'Documentation' },
@@ -142,18 +144,16 @@ describe('Professional hero scene navigation', () => {
     async ({ name, destination }) => {
       const user = userEvent.setup()
       await renderHero('professional')
-      const figure = screen.getByRole('figure', {
-        name: 'Routing illustration',
-      })
-
       for (const action of [
+        'Chat with AI',
+        'See how to use the API',
         'Create account',
         'Models & pricing',
         'Read the docs',
         'Playground',
       ]) {
         await user.tab()
-        expect(within(figure).getByRole('link', { name: action })).toHaveFocus()
+        expect(screen.getByRole('link', { name: action })).toHaveFocus()
         if (action === name) break
       }
       await user.keyboard('{Enter}')
@@ -219,6 +219,10 @@ describe('Professional hero scene navigation', () => {
       )
     }
 
+    for (const name of ['Chat with AI', 'See how to use the API']) {
+      await user.tab()
+      expect(screen.getByRole('link', { name })).toHaveFocus()
+    }
     await user.tab()
     expect(consoleAction).toHaveFocus()
     await user.keyboard('{Enter}')

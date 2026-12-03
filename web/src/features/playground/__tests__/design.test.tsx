@@ -102,7 +102,7 @@ async function renderPlayground(requestedModel?: string) {
       </ThemeProvider>
     </QueryClientProvider>
   )
-  await screen.findByRole('button', { name: 'Summarize text' })
+  await screen.findByRole('button', { name: 'Polish a sentence' })
   await waitFor(() => expect(queryClient.isFetching()).toBe(0))
   return screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Prompt' })
 }
@@ -141,20 +141,22 @@ describe('Playground composition', () => {
     const user = userEvent.setup()
     const prompt = await renderPlayground()
 
-    await user.click(screen.getByRole('button', { name: 'Summarize text' }))
+    await user.click(screen.getByRole('button', { name: 'Polish a sentence' }))
 
-    expect(prompt.value).toMatch(/summar/i)
+    expect(prompt.value).toMatch(/rewrite/i)
     expect(prompt.value).toContain('\n')
     expect(prompt).toBeEnabled()
     expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled()
     expect(chatRequests).toHaveLength(0)
-    expect(screen.getByRole('button', { name: 'Code' })).toBeVisible()
+    expect(
+      screen.getByRole('button', { name: 'Explain a function' })
+    ).toBeVisible()
   })
 
   it('sends only the edited draft once after Send is clicked', async () => {
     const user = userEvent.setup()
     const prompt = await renderPlayground()
-    await user.click(screen.getByRole('button', { name: 'Code' }))
+    await user.click(screen.getByRole('button', { name: 'Explain a function' }))
     await user.clear(prompt)
     await user.type(prompt, 'Explain this small TypeScript function.')
     expect(chatRequests).toHaveLength(0)

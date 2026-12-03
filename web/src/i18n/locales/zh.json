@@ -1,5 +1,13 @@
 {
   "translation": {
+    "Sending uses the selected model and may use account credit.": "发送后将调用所选模型，可能消耗账户额度",
+    "What would you like to try?": "你想先试什么？",
+    "Polish a sentence": "润色一句文案",
+    "Translate an introduction": "翻译产品介绍",
+    "Explain a function": "解释一段代码",
+    "Rewrite this product description to sound clearer and more natural:\nOur lamp has a small size and is good for a desk.": "把下面的产品介绍改得简洁、自然一些：\n这款台灯的体积比较小，所以放在桌子上使用是比较合适的。",
+    "Translate this introduction into Spanish for our website:\nWe design lightweight lamps for small workspaces.": "把这段产品介绍翻译成适合英文官网的文字：\n我们为小型工作空间设计了轻巧的台灯。",
+    "Explain the result of this JavaScript expression:\n[2, 4, 6].map(n => n / 2)": "解释这段 JavaScript 会得到什么结果，以及为什么：\n[2, 4, 6].map(n => n / 2)",
     "Register to get an API key": "注册后可创建 API 密钥",
     "Manage keys and usage": "管理密钥，查看用量",
     "Multi-channel routing": "多渠道路由",
@@ -473,6 +481,9 @@
     "aggregates 50+ AI providers behind one unified API. Manage access, track costs, and scale effortlessly.": "聚合 50+ AI 提供商于统一 API 之后。轻松管理访问、追踪成本、弹性扩展。",
     "Aggregation bucket": "聚合时间桶",
     "AGPL v3.0 License": "AGPL v3.0 协议",
+    "Where would you like to start?": "想从哪里开始？",
+    "Chat with AI": "先和 AI 聊聊",
+    "See how to use the API": "看看怎么接入 API",
     "AI API gateway": "AI API 网关",
     "AI Application Infrastructure Foundation": "人工智能应用基座",
     "AI model testing environment": "AI模型测试环境",

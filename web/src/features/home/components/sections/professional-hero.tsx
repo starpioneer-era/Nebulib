@@ -63,6 +63,11 @@ export function ProfessionalHero(props: { isAuthenticated?: boolean }) {
               'Connect to different models through one API. Manage keys, usage, and costs in one place.'
             )}
           </p>
+          <div className='gateway-first-visit'>
+            <span>{t('Where would you like to start?')}</span>
+            <Link to='/playground'>{t('Chat with AI')}</Link>
+            <Link to='/docs'>{t('See how to use the API')}</Link>
+          </div>
         </header>
 
         <figure

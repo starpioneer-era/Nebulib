@@ -71,14 +71,13 @@ export function Pricing() {
     usdExchangeRate,
   } = usePricingData()
 
+  const category = search.category
   const categoryModels = useMemo(
     () =>
-      search.category
-        ? (models || []).filter((model) =>
-            matchesCategory(model, search.category!)
-          )
+      category
+        ? (models || []).filter((model) => matchesCategory(model, category))
         : models || [],
-    [models, search.category]
+    [models, category]
   )
   const {
     searchInput,
@@ -132,8 +131,9 @@ export function Pricing() {
   )
 
   const handleClearAll = useCallback(() => {
-    if (search.category)
+    if (search.category) {
       void navigate({ search: (prev) => ({ ...prev, category: undefined }) })
+    }
     clearFilters()
     clearSearch()
   }, [clearFilters, clearSearch, navigate, search.category])
@@ -277,7 +277,7 @@ export function Pricing() {
                 key={item.id || 'all'}
                 to='/pricing'
                 search={{ ...search, category: item.id }}
-                aria-current={search.category === item.id ? 'page' : undefined}
+                activeOptions={{ exact: true, explicitUndefined: true }}
                 className='rounded-lg border px-3 py-2 text-sm aria-[current=page]:border-blue-600 aria-[current=page]:text-blue-600'
               >
                 {item.label}

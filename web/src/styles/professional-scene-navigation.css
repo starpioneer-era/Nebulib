@@ -70,6 +70,29 @@ For commercial licensing, please contact support@quantumnous.com
   color: #53647b;
   text-wrap: pretty;
 }
+.gateway-first-visit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 1rem;
+  margin: 0.75rem auto 0;
+  color: #53647b;
+  font-size: 0.9375rem;
+}
+.gateway-first-visit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #2453ac;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 480px) {
+  .gateway-first-visit > span {
+    width: 100%;
+  }
+}
 .gateway-scene-figure {
   margin: 0;
 }
@@ -190,6 +213,38 @@ For commercial licensing, please contact support@quantumnous.com
   gap: 2px;
   text-align: start;
   line-height: 1.3;
+}
+.gateway-scene-stage .scene-node {
+  cursor: pointer;
+}
+.scene-node-label::after {
+  content: '';
+  display: inline-block;
+  width: 0.46em;
+  height: 0.46em;
+  margin-inline-start: 0.55em;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  vertical-align: 0.12em;
+}
+.scene-node:focus-visible .scene-node-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  .scene-node:hover .scene-node-label {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gateway-scene-stage[data-motion='running'] .scene-node-label::after {
+    transition: translate 140ms ease-out;
+  }
+  .gateway-scene-stage[data-motion='running'] .scene-node:hover .scene-node-label::after {
+    translate: 2px 0;
+  }
 }
 .scene-node-hint {
   font-size: 12px;
