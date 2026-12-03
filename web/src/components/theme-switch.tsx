@@ -27,6 +27,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { useSiteStyle } from '@/context/site-style-provider'
 import { useTheme } from '@/context/theme-provider'
 import { cn } from '@/lib/utils'
 
@@ -34,13 +35,21 @@ export function ThemeSwitch() {
   const { t } = useTranslation()
   const { theme, setTheme } = useTheme()
 
+  const { style, palette, setPalette } = useSiteStyle()
+  const carbon = style === 'professional' && palette !== 'original'
+  function selectMode(mode: 'light' | 'dark' | 'system') {
+    setPalette('original')
+    setTheme(mode)
+  }
+
   /* Update theme-color meta tag
    * when theme is updated */
   useEffect(() => {
-    const themeColor = theme === 'dark' ? '#020817' : '#fff'
+    const baseColor = theme === 'dark' ? '#020817' : '#fff'
+    const themeColor = carbon ? '#101210' : baseColor
     const metaThemeColor = document.querySelector("meta[name='theme-color']")
     if (metaThemeColor) metaThemeColor.setAttribute('content', themeColor)
-  }, [theme])
+  }, [theme, carbon])
 
   return (
     <DropdownMenu modal={false}>
@@ -52,27 +61,48 @@ export function ThemeSwitch() {
         <span className='sr-only'>{t('Toggle theme')}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
-        <DropdownMenuItem onClick={() => setTheme('light')}>
+        <DropdownMenuItem onClick={() => selectMode('light')}>
           {t('Light')}{' '}
           <Check
             size={14}
-            className={cn('ms-auto', theme !== 'light' && 'hidden')}
+            className={cn('ms-auto', (carbon || theme !== 'light') && 'hidden')}
           />
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('dark')}>
+        <DropdownMenuItem onClick={() => selectMode('dark')}>
           {t('Dark')}
           <Check
             size={14}
-            className={cn('ms-auto', theme !== 'dark' && 'hidden')}
+            className={cn('ms-auto', (carbon || theme !== 'dark') && 'hidden')}
           />
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('system')}>
+        <DropdownMenuItem onClick={() => selectMode('system')}>
           {t('System')}
           <Check
             size={14}
-            className={cn('ms-auto', theme !== 'system' && 'hidden')}
+            className={cn(
+              'ms-auto',
+              (carbon || theme !== 'system') && 'hidden'
+            )}
           />
         </DropdownMenuItem>
+        {style === 'professional' && (
+          <>
+            <DropdownMenuItem onClick={() => setPalette('lime')}>
+              {t('Carbon · Electric Lime')}
+              <Check
+                size={14}
+                className={cn('ms-auto', palette !== 'lime' && 'hidden')}
+              />
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setPalette('gold')}>
+              {t('Carbon · Bright Gold')}
+              <Check
+                size={14}
+                className={cn('ms-auto', palette !== 'gold' && 'hidden')}
+              />
+            </DropdownMenuItem>
+          </>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   )

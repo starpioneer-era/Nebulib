@@ -306,3 +306,36 @@ it('does not allow a production consumer to activate or persist experimental sty
   )
   expect(localStorage.getItem(styleStorageKey)).toBe('console')
 })
+
+it.each([
+  ['carbon', 'lime'],
+  ['lime', 'lime'],
+  ['gold', 'gold'],
+])(
+  'opens %s, persists %s within the tab, and restores the original palette',
+  (requested, expected) => {
+    const originalUrl = window.location.href
+    try {
+      window.history.replaceState(null, '', `/?palette=${requested}`)
+      const view = render(<StyleFixture />)
+      expect(document.documentElement).toHaveAttribute('data-carbon', expected)
+      expect(screen.getByLabelText('Page theme')).toHaveTextContent(
+        'dark / dark'
+      )
+      view.unmount()
+      window.history.replaceState(null, '', '/docs')
+      const docs = render(<StyleFixture />)
+      expect(document.documentElement).toHaveAttribute('data-carbon', expected)
+      docs.unmount()
+      window.history.replaceState(null, '', '/?palette=original')
+      render(<StyleFixture />)
+      expect(document.documentElement).not.toHaveAttribute('data-carbon')
+      expect(screen.getByLabelText('Page theme')).toHaveTextContent(
+        'dark / light'
+      )
+    } finally {
+      window.history.replaceState(null, '', originalUrl)
+      sessionStorage.removeItem('nebulib:palette')
+    }
+  }
+)

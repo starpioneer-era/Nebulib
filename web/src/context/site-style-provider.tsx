@@ -34,10 +34,37 @@ type SiteStyle = 'professional' | 'cartoon' | 'console'
 const STYLE_STORAGE_KEY = 'newapi:site-style:v1'
 const SITE_STYLES = new Set<SiteStyle>(['professional', 'cartoon', 'console'])
 
+type Palette = 'original' | 'lime' | 'gold'
+const paletteKey = 'nebulib:palette'
+
+function parsePalette(value: string | null): Palette | undefined {
+  if (value === 'carbon') return 'lime'
+  if (value === 'original' || value === 'lime' || value === 'gold') return value
+}
+
+function readPalette(): Palette {
+  const requested = parsePalette(
+    new URLSearchParams(window.location.search).get('palette')
+  )
+  if (requested) return requested
+  try {
+    return parsePalette(sessionStorage.getItem(paletteKey)) ?? 'original'
+  } catch {
+    return 'original'
+  }
+}
+
 const SiteStyleContext = createContext<{
+  palette: Palette
+  setPalette: (palette: Palette) => void
   style: SiteStyle
   setStyle: (style: SiteStyle) => void
-}>({ style: 'professional', setStyle: () => {} })
+}>({
+  style: 'professional',
+  setStyle: () => {},
+  palette: 'original',
+  setPalette: () => {},
+})
 
 export function SiteStyleProvider(props: {
   children: ReactNode
@@ -45,13 +72,39 @@ export function SiteStyleProvider(props: {
 }) {
   const [style, updateStyle] = useState<SiteStyle>(() => {
     // Production ignores preview preferences without overwriting the developer's saved choice.
-    if (!import.meta.env.DEV) return 'professional'
+    if (
+      !import.meta.env.DEV ||
+      parsePalette(new URLSearchParams(window.location.search).get('palette'))
+    ) {
+      return 'professional'
+    }
     return readThemePreference(
       STYLE_STORAGE_KEY,
       SITE_STYLES,
       props.defaultStyle ?? 'professional'
     )
   })
+  const [palette, updatePalette] = useState<Palette>(readPalette)
+  const darkPalette = style === 'professional' && palette !== 'original'
+  const setPalette = useCallback((next: Palette) => {
+    updatePalette(next)
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('palette')) {
+      url.searchParams.set('palette', next)
+      window.history.replaceState(window.history.state, '', url)
+    }
+  }, [])
+  useLayoutEffect(() => {
+    if (darkPalette) {
+      document.documentElement.setAttribute('data-carbon', palette)
+    } else document.documentElement.removeAttribute('data-carbon')
+    try {
+      sessionStorage.setItem(paletteKey, palette)
+    } catch {
+      // A private browser session may disable storage.
+    }
+    return () => document.documentElement.removeAttribute('data-carbon')
+  }, [darkPalette, palette])
   const { resolvedTheme } = useTheme()
 
   useLayoutEffect(() => {
@@ -69,11 +122,17 @@ export function SiteStyleProvider(props: {
     writeThemePreference(STYLE_STORAGE_KEY, nextStyle)
     updateStyle(nextStyle)
   }, [])
-  const value = useMemo(() => ({ style, setStyle }), [style, setStyle])
+  const value = useMemo(
+    () => ({ style, setStyle, palette, setPalette }),
+    [style, setStyle, palette, setPalette]
+  )
 
+  const professionalTheme = darkPalette ? 'dark' : 'light'
   return (
     <SiteStyleContext value={value}>
-      <ThemeScope resolvedTheme={style === 'console' ? resolvedTheme : 'light'}>
+      <ThemeScope
+        resolvedTheme={style === 'console' ? resolvedTheme : professionalTheme}
+      >
         {props.children}
       </ThemeScope>
     </SiteStyleContext>
@@ -81,9 +140,16 @@ export function SiteStyleProvider(props: {
 }
 
 export function SiteThemeScope(props: { children: ReactNode }) {
-  const { style } = useContext(SiteStyleContext)
+  const { style, palette } = useContext(SiteStyleContext)
   return (
-    <ThemeScope resolvedTheme={style === 'console' ? 'dark' : 'light'}>
+    <ThemeScope
+      resolvedTheme={
+        style === 'console' ||
+        (style === 'professional' && palette !== 'original')
+          ? 'dark'
+          : 'light'
+      }
+    >
       {props.children}
     </ThemeScope>
   )

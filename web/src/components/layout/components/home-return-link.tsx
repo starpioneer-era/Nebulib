@@ -28,6 +28,7 @@ export function HomeReturnLink(props: { className?: string }) {
   return (
     <Link
       to='/'
+      data-slot='home-return'
       className={cn(
         'inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-blue-200 bg-blue-50 px-2.5 text-sm font-semibold text-blue-800 hover:border-blue-400 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-100 dark:hover:bg-blue-900',
         props.className

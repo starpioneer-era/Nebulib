@@ -33,8 +33,8 @@ For commercial licensing, please contact support@quantumnous.com
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background: url('../../public/images/marketplace-backdrop.jpg') center / 100% 100%
-    no-repeat;
+  background: url('../../public/images/marketplace-backdrop.jpg') center / 100%
+    100% no-repeat;
   mix-blend-mode: multiply;
   opacity: 0.64;
   mask-image: linear-gradient(
@@ -190,4 +190,135 @@ For commercial licensing, please contact support@quantumnous.com
     right: 7px;
     width: 13px;
   }
+}
+
+.marketplace-sculpture {
+  position: relative;
+}
+.marketplace-sculpture > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.marketplace-category {
+  --exhibit-light: 0;
+}
+.marketplace-category[data-category='text'] {
+  --rim-left: 39%;
+  --rim-top: 84.7%;
+  --rim-width: 50%;
+  --rim-angle: -10deg;
+  --shadow-top: 88%;
+}
+.marketplace-category[data-category='images'] {
+  --rim-left: 38%;
+  --rim-top: 85%;
+  --rim-width: 54%;
+  --rim-angle: -8deg;
+  --shadow-top: 83%;
+}
+.marketplace-category[data-category='audio'] {
+  --rim-left: 13.8%;
+  --rim-top: 59%;
+  --rim-width: 72.4%;
+  --rim-height: 16.8%;
+  --rim-radius: 50%;
+}
+.marketplace-category[data-category='video'] {
+  --rim-left: 11%;
+  --rim-top: 70%;
+  --rim-width: 59%;
+  --rim-angle: 9deg;
+  --shadow-top: 85%;
+}
+.marketplace-category .marketplace-sculpture::after {
+  content: '';
+  position: absolute;
+  left: var(--rim-left);
+  top: var(--rim-top);
+  width: var(--rim-width);
+  height: var(--rim-height, 0);
+  border-radius: var(--rim-radius, 0);
+  border-bottom: 2px solid #cdfbff;
+  transform: rotate(var(--rim-angle, 0deg));
+  transform-origin: left center;
+  filter: drop-shadow(0 1px 2px #238bcc);
+  mask-image: linear-gradient(
+    90deg,
+    transparent 12%,
+    black 43%,
+    black 62%,
+    transparent 88%
+  );
+  opacity: var(--exhibit-light);
+  pointer-events: none;
+}
+.marketplace-category .marketplace-plaque::before {
+  content: '';
+  position: absolute;
+  inset: -1px 12% auto;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #54addd 35%,
+    #e9ffff 54%,
+    #60b9e6 70%,
+    transparent
+  );
+  opacity: var(--exhibit-light);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .marketplace-category:hover {
+    --exhibit-light: 1;
+  }
+}
+.marketplace-category:focus-visible {
+  --exhibit-light: 1;
+}
+@media (hover: none) {
+  .marketplace-category .marketplace-sculpture::before {
+    content: '';
+    position: absolute;
+    inset: var(--shadow-top, 80%) 17% auto;
+    height: 12%;
+    background: radial-gradient(ellipse, #39567c38, transparent 70%);
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marketplace-category .marketplace-sculpture::after,
+  .marketplace-category .marketplace-plaque::before {
+    transition: opacity 180ms ease-out;
+  }
+}
+
+.marketplace-contour {
+  display: none;
+}
+
+html:root[data-site-style='professional']:is(
+    [data-carbon='lime'],
+    [data-carbon='gold']
+  )
+  .marketplace-contour {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--neon-rim-glow);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px var(--neon-rim-halo));
+  pointer-events: none;
+}
+
+.marketplace-contour-bevel {
+  stroke: var(--neon-rim);
+  stroke-width: 1.8;
+  opacity: 0.7;
 }

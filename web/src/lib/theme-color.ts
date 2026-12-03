@@ -58,7 +58,7 @@ export function useThemeColor(cssVariable: string): string | undefined {
     const observer = new MutationObserver(update)
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['class', 'data-site-style'],
+      attributeFilter: ['class', 'data-site-style', 'data-carbon'],
     })
     observer.observe(document.body, {
       attributes: true,

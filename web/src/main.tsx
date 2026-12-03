@@ -57,6 +57,7 @@ import './styles/professional-capability-studio.css'
 import './styles/professional-integration-studio.css'
 import './styles/professional-controls.css'
 import './styles/professional-scene-navigation.css'
+import './styles/carbon-palette.css'
 
 // Ensure VChart theme is initialized before any chart mounts (prevents white default theme flash)
 // VChart theme is driven by our ThemeProvider (html.light/html.dark) via per-chart `theme` prop.

@@ -34,13 +34,6 @@ export function CreativeExamplesLink() {
     >
       <span className='home-examples-art' aria-hidden='true'>
         <img
-          className='examples-jazz-print'
-          src='/images/examples/after-hours.svg'
-          width='32'
-          height='40'
-          alt=''
-        />
-        <img
           className='examples-train-print'
           src='/images/examples/night-train.svg'
           width='40'

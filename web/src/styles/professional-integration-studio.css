@@ -289,10 +289,10 @@ html:root[data-site-style='professional']
   .integration-workbench
   .request-tabs
   [data-slot='tabs-trigger'][data-active] {
-  border-color: #355981;
-  color: #e0eeff;
-  background: #182e4d;
-  box-shadow: none;
+  border-color: #476688;
+  color: #edf6ff;
+  background: linear-gradient(180deg, #17283e, #213a57);
+  box-shadow: inset 0 -2px #88ceff;
 }
 html:root[data-site-style='professional']
   .home-ui-trial.home-premium
@@ -824,8 +824,16 @@ html[data-site-style='professional'] #get-connected {
     min-width: 0;
   }
   .integration-workbench {
-    border-radius: 14px;
-    box-shadow: 0 4px 12px -6px #344c69;
+    border: clamp(3px, 0.32vw, 5px) solid transparent;
+    border-radius: 15px;
+    background:
+      linear-gradient(#0b1426, #0b1426) padding-box,
+      linear-gradient(167deg, #8d9eaf 0%, #fff 13%, #c4d3df 30%, #91a5b8 52%, #e0eaf0 72%, #8193a6 94%, #b6c5d1) border-box;
+    box-shadow:
+      0 0 0 1px #a8b9c9,
+      0 2px 1px #4a607775,
+      0 8px 11px -8px #283e59aa,
+      0 17px 26px -20px #445c7d;
   }
 }
 @media (max-width: 780px) {
