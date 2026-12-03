@@ -16,7 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { ArrowUpRight, Check } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { ArrowUpRight, Check, PenLine } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -26,10 +27,12 @@ import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 import { type Piece, useCreativeCollections } from './collections'
+import { PosterStudio } from './poster-studio'
 
 import '@/styles/creative-examples.css'
 
 function posterUrl(piece: Piece) {
+  if (piece.cover === 'cold-brew') return '/images/examples/cold-brew.webp'
   return `/images/examples/${piece.cover}.svg`
 }
 
@@ -115,14 +118,28 @@ function CollectionViewer(props: { pieces: Piece[] }) {
       <aside className='creative-brief'>
         <h2>{t('The prompt')}</h2>
         <p>{piece.prompt}</p>
-        <CopyButton
-          value={piece.prompt}
-          size='default'
-          variant='outline'
-          aria-label={t('Copy prompt')}
-        >
-          {t('Copy prompt')}
-        </CopyButton>
+        <div className='flex flex-wrap items-center gap-2'>
+          {piece.cover === 'cold-brew' && <PosterStudio />}
+          {piece.kind === 'fiction' && (
+            <Button
+              role='link'
+              render={
+                <Link to='/playground' search={{ story: piece.storyId }} />
+              }
+            >
+              <PenLine aria-hidden='true' />
+              {t('Write my version')}
+            </Button>
+          )}
+          <CopyButton
+            value={piece.prompt}
+            size='default'
+            variant='outline'
+            aria-label={t('Copy prompt')}
+          >
+            {t('Copy prompt')}
+          </CopyButton>
+        </div>
       </aside>
     </div>
   )

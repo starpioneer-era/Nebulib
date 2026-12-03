@@ -18,14 +18,16 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { useTranslation } from 'react-i18next'
 
+import type { StoryExampleId } from './story-drafts'
+
 export type Piece = {
-  cover: 'night-train' | 'tide-table' | 'after-hours'
+  cover: 'night-train' | 'tide-table' | 'after-hours' | 'cold-brew'
   title: string
   prompt: string
 } & (
   | { kind: 'poster' }
   | { kind: 'music'; audio: string }
-  | { kind: 'fiction'; paragraphs: string[] }
+  | { kind: 'fiction'; storyId: StoryExampleId; paragraphs: string[] }
 )
 
 export function useCreativeCollections() {
@@ -55,6 +57,14 @@ export function useCreativeCollections() {
         'Design an experimental jazz poster called After Hours. Give the lettering a syncopated rhythm and use overlapping forms like instruments trading phrases.'
       ),
     },
+    {
+      kind: 'poster',
+      cover: 'cold-brew',
+      title: t('Osmanthus cold brew'),
+      prompt: t(
+        'Frame a glass of cold brew in amber light. Leave room below for the product name and a short line about the offer.'
+      ),
+    },
   ]
   const music: Piece[] = [
     {
@@ -79,6 +89,7 @@ export function useCreativeCollections() {
   const fiction: Piece[] = [
     {
       kind: 'fiction',
+      storyId: 'return-ticket',
       cover: 'night-train',
       title: t('The return ticket'),
       prompt: t(
@@ -101,6 +112,7 @@ export function useCreativeCollections() {
     },
     {
       kind: 'fiction',
+      storyId: 'low-water',
       cover: 'tide-table',
       title: t('Low water'),
       prompt: t(

@@ -16,6 +16,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRoute,
+  createRouter,
+  RouterProvider,
+} from '@tanstack/react-router'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ReactNode } from 'react'
@@ -39,7 +46,23 @@ it('previews each work and copies its visible prompt without sending a generatio
   const xhrSend = vi
     .spyOn(XMLHttpRequest.prototype, 'send')
     .mockImplementation(() => {})
-  render(<CreativeExamples />)
+  const root = createRootRoute()
+  const examples = createRoute({
+    getParentRoute: () => root,
+    path: '/examples',
+    component: CreativeExamples,
+  })
+  const playground = createRoute({
+    getParentRoute: () => root,
+    path: '/playground',
+  })
+  const router = createRouter({
+    routeTree: root.addChildren([examples, playground]),
+    history: createMemoryHistory({ initialEntries: ['/examples'] }),
+    defaultPreload: false,
+  })
+  await router.load()
+  render(<RouterProvider router={router} />)
 
   const tabs = await screen.findAllByRole('tab')
   expect(tabs.map((tab) => tab.textContent?.trim())).toEqual([
@@ -57,6 +80,24 @@ it('previews each work and copies its visible prompt without sending a generatio
     for (const choice of choices) {
       await user.click(choice)
       expect(choice).toHaveAttribute('aria-pressed', 'true')
+      const write = within(panel).queryByRole('link', {
+        name: 'Write my version',
+      })
+      if (tab.textContent === 'Short fiction') {
+        const id =
+          choice.textContent?.trim() === 'The return ticket'
+            ? 'return-ticket'
+            : 'low-water'
+        expect(write).toHaveAttribute('href', `/playground?story=${id}`)
+      } else {
+        expect(write).not.toBeInTheDocument()
+      }
+      const studio = within(panel).queryByRole('button', {
+        name: 'Use this layout',
+      })
+      expect(Boolean(studio)).toBe(
+        choice.textContent?.trim() === 'Osmanthus cold brew'
+      )
       if (tab.textContent === 'Music') {
         expect(
           within(panel).getByLabelText(choice.textContent?.trim() ?? '', {
@@ -91,7 +132,7 @@ it('previews each work and copies its visible prompt without sending a generatio
       prompts.add(prompt)
     }
   }
-  expect(prompts.size).toBe(7)
+  expect(prompts.size).toBe(8)
   expect(fetchSpy).not.toHaveBeenCalled()
   expect(xhrSend).not.toHaveBeenCalled()
 })

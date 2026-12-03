@@ -33,6 +33,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ThemeProvider } from '@/context/theme-provider'
+import type { StoryExampleId } from '@/features/examples/story-drafts'
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/stores/auth-store'
 
@@ -228,6 +229,48 @@ describe('Playground composition', () => {
     expect(
       screen.queryByRole('button', { name: /web search|search the web/i })
     ).not.toBeInTheDocument()
+  })
+})
+
+describe('Playground story entry', () => {
+  it('previews either story without sending, keeps the conversation and preserves edits and clears', async () => {
+    saveMessages([
+      {
+        key: 'previous-message',
+        from: 'user',
+        versions: [
+          { id: 'previous-version', content: 'Previous conversation' },
+        ],
+        status: 'complete',
+      },
+    ])
+    const user = userEvent.setup()
+    const withStory = (requestedStory: StoryExampleId) => (
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider defaultTheme='dark'>
+          <Playground requestedStory={requestedStory} />
+        </ThemeProvider>
+      </QueryClientProvider>
+    )
+
+    const { rerender } = render(withStory('return-ticket'))
+    const prompt = screen.getByRole<HTMLTextAreaElement>('textbox', {
+      name: 'Prompt',
+    })
+    expect(prompt.value).toMatch(/bookshop/i)
+    expect(await screen.findByText('Previous conversation')).toBeVisible()
+    rerender(withStory('low-water'))
+    expect(prompt.value).toMatch(/lost camera/i)
+
+    await user.clear(prompt)
+    await user.type(prompt, 'My own ending')
+    rerender(withStory('return-ticket'))
+    expect(prompt).toHaveValue('My own ending')
+    await user.clear(prompt)
+    rerender(withStory('return-ticket'))
+    expect(prompt).toHaveValue('')
+    expect(screen.getByText('Previous conversation')).toBeVisible()
+    expect(chatRequests).toHaveLength(0)
   })
 })
 

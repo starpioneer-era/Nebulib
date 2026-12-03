@@ -22,6 +22,10 @@ import { useTranslation } from 'react-i18next'
 
 import { ModelGroupSelector } from '@/components/model-group-selector'
 import { Button } from '@/components/ui/button'
+import {
+  useStoryDrafts,
+  type StoryExampleId,
+} from '@/features/examples/story-drafts'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { formatNumber } from '@/lib/format'
 
@@ -41,9 +45,15 @@ import {
   usePlaygroundState,
 } from './hooks'
 
-export function Playground(props: { requestedModel?: string } = {}) {
+export function Playground(
+  props: { requestedModel?: string; requestedStory?: StoryExampleId } = {}
+) {
   const { t } = useTranslation()
-  const [draft, setDraft] = useState('')
+  const storyDrafts = useStoryDrafts()
+  const [editedDraft, setDraft] = useState<string>()
+  const draft =
+    editedDraft ??
+    (props.requestedStory ? storyDrafts[props.requestedStory] : '')
   const [parametersOpen, setParametersOpen] = useState(true)
   const isWideScreen = useMediaQuery('(min-width: 1200px)')
   const textareaRef = useRef<HTMLTextAreaElement>(null)
