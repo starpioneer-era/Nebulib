@@ -37,9 +37,14 @@ export function MarketplaceScene() {
       <header>
         <h2 id='marketplace-heading'>{t('Model marketplace')}</h2>
         <p>{t('Compare models and prices')}</p>
-        <Button render={<Link to='/pricing' />} className='marketplace-action'>
-          {t('Models & pricing')} <ArrowRight aria-hidden='true' />
-        </Button>
+        <div className='marketplace-actions'>
+          <Button render={<Link to='/pricing' />} className='marketplace-action'>
+            {t('Models & pricing')} <ArrowRight aria-hidden='true' />
+          </Button>
+          <Button variant='outline' render={<Link to='/examples' />}>
+            {t('Creative examples')}
+          </Button>
+        </div>
       </header>
       <div className='marketplace-orbit'>
         {categories.map((item) => (

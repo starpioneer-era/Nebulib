@@ -128,6 +128,23 @@ it('keeps primary destinations visible and puts secondary destinations in an acc
   expect(more).toHaveFocus()
 })
 
+it('returns from an inner page to the homepage using the labeled header shortcut', async () => {
+  const user = userEvent.setup()
+  const router = await renderHeader({}, '/examples')
+  const shortcut = screen.getByRole('link', { name: 'Back to Home' })
+  expect(shortcut).toHaveAttribute('href', '/')
+  expect(screen.queryByRole('link', { name: 'Home' })).not.toBeInTheDocument()
+  shortcut.focus()
+  await user.keyboard('{Enter}')
+  expect(
+    await screen.findByRole('link', { name: 'Home', current: 'page' })
+  ).toBeVisible()
+  expect(router.state.location.pathname).toBe('/')
+  expect(
+    screen.queryByRole('link', { name: 'Back to Home' })
+  ).not.toBeInTheDocument()
+})
+
 it('keeps configured hidden destinations absent in both desktop and mobile navigation', async () => {
   queryClient.setQueryData<StatusData>(statusQueryOptions.queryKey, {
     HeaderNavModules: JSON.stringify({
@@ -260,9 +277,9 @@ it.each([
     expect(
       screen.getByRole('link', { name: title, current: 'page' })
     ).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Home' })).not.toHaveAttribute(
-      'aria-current'
-    )
+    expect(
+      screen.getByRole('link', { name: 'Back to Home' })
+    ).not.toHaveAttribute('aria-current')
     await user.click(
       screen.getByRole('button', { name: 'Toggle navigation menu' })
     )

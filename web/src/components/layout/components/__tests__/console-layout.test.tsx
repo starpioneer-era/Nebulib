@@ -30,6 +30,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { DirectionProvider } from '@/context/direction-provider'
+import { SiteStyleProvider } from '@/context/site-style-provider'
 import { ThemeCustomizationProvider } from '@/context/theme-customization-provider'
 import { ThemeProvider, useTheme } from '@/context/theme-provider'
 import { statusQueryOptions, type StatusData } from '@/lib/status-query'
@@ -118,20 +119,27 @@ async function renderConsole() {
     path: '/keys',
     component: ConsoleTestPage,
   })
+  const homeRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/',
+    component: () => <h1>Public landing page</h1>,
+  })
   const router = createRouter({
-    routeTree: rootRoute.addChildren([consoleRoute]),
+    routeTree: rootRoute.addChildren([homeRoute, consoleRoute]),
     history: createMemoryHistory({ initialEntries: ['/keys'] }),
   })
   await router.load()
   const view = render(
     <ThemeProvider defaultTheme='light'>
-      <ThemeCustomizationProvider>
-        <DirectionProvider>
-          <QueryClientProvider client={queryClient}>
-            <RouterProvider router={router} />
-          </QueryClientProvider>
-        </DirectionProvider>
-      </ThemeCustomizationProvider>
+      <SiteStyleProvider defaultStyle='console'>
+        <ThemeCustomizationProvider>
+          <DirectionProvider>
+            <QueryClientProvider client={queryClient}>
+              <RouterProvider router={router} />
+            </QueryClientProvider>
+          </DirectionProvider>
+        </ThemeCustomizationProvider>
+      </SiteStyleProvider>
     </ThemeProvider>
   )
   await screen.findByRole('heading', { name: 'Console test page' })
@@ -139,6 +147,25 @@ async function renderConsole() {
 }
 
 describe('Console layout', () => {
+  it.each([320, 1280])(
+    'returns directly to the public homepage from the console header at %ipx',
+    async (width) => {
+      vi.stubGlobal('innerWidth', width)
+      const user = userEvent.setup()
+      await renderConsole()
+      const home = within(screen.getByRole('banner')).getByRole('link', {
+        name: 'Back to Home',
+      })
+      expect(home).toHaveAttribute('href', '/')
+      expect(home).toHaveTextContent('Back to Home')
+      home.focus()
+      await user.keyboard('{Enter}')
+      expect(
+        await screen.findByRole('heading', { name: 'Public landing page' })
+      ).toBeVisible()
+    }
+  )
+
   it('collapses and expands the desktop sidebar without removing the child page', async () => {
     const user = userEvent.setup()
     const view = await renderConsole()

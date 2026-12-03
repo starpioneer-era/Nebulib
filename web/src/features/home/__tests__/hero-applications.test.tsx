@@ -66,6 +66,7 @@ async function renderHero(
     { path: '/dashboard', heading: 'Dashboard' },
     { path: '/pricing', heading: 'Model pricing' },
     { path: '/docs', heading: 'Documentation' },
+    { path: '/examples', heading: 'Creative examples' },
     { path: '/playground', heading: 'Model playground' },
   ] as const
   const destinationRoutes = destinations.map((destination) =>
@@ -107,6 +108,14 @@ describe('Hero primary navigation', () => {
         screen.queryByRole('link', { name: 'CC Switch' })
       ).not.toBeInTheDocument()
 
+      const gallery = screen.getByRole('link', {
+        name: 'Explore creative examples',
+      })
+      expect(gallery).toHaveAccessibleDescription(
+        'Posters, music and short fiction'
+      )
+      expect(within(gallery).queryByRole('img')).not.toBeInTheDocument()
+
       const actionRole = style === 'professional' ? 'link' : 'button'
       const start = screen.getByRole(actionRole, { name: 'Create account' })
       const models = screen.getByRole(actionRole, {
@@ -133,6 +142,7 @@ describe('Hero primary navigation', () => {
 
 describe('Professional hero scene navigation', () => {
   it.each([
+    { name: 'Explore creative examples', destination: 'Creative examples' },
     { name: 'Chat with AI', destination: 'Model playground' },
     { name: 'See how to use the API', destination: 'Documentation' },
     { name: 'Create account', destination: 'Create account' },
@@ -145,6 +155,7 @@ describe('Professional hero scene navigation', () => {
       const user = userEvent.setup()
       await renderHero('professional')
       for (const action of [
+        'Explore creative examples',
         'Chat with AI',
         'See how to use the API',
         'Create account',
@@ -219,7 +230,11 @@ describe('Professional hero scene navigation', () => {
       )
     }
 
-    for (const name of ['Chat with AI', 'See how to use the API']) {
+    for (const name of [
+      'Explore creative examples',
+      'Chat with AI',
+      'See how to use the API',
+    ]) {
       await user.tab()
       expect(screen.getByRole('link', { name })).toHaveFocus()
     }

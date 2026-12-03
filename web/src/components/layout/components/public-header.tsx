@@ -37,6 +37,7 @@ import { useAuthStore } from '@/stores/auth-store'
 import { defaultTopNavLinks } from '../config/top-nav.config'
 import type { TopNavLink } from '../types'
 import { HeaderLogo } from './header-logo'
+import { HomeReturnLink } from './home-return-link'
 import {
   PublicHeaderMenu,
   PublicHeaderPrimaryLinks,
@@ -97,6 +98,7 @@ export function PublicHeader(props: PublicHeaderProps) {
   const routerState = useRouterState()
   const pathname = routerState.location.pathname
 
+  const showHomeReturn = pathname !== '/'
   const user = auth.user
   const isAuthenticated = !!user
   const displaySiteName = customSiteName || systemName
@@ -204,7 +206,10 @@ export function PublicHeader(props: PublicHeaderProps) {
             <div className='@container/system-brand flex min-w-0 flex-1 items-center gap-1 lg:min-w-36'>
               <Link
                 to={homeUrl}
-                className='group flex min-w-0 items-center gap-2.5'
+                className={cn(
+                  'group flex min-w-0 items-center gap-2.5',
+                  showHomeReturn && homeUrl === '/' && 'max-sm:hidden'
+                )}
               >
                 <div className='flex size-7 shrink-0 items-center justify-center transition-all duration-300 group-hover:scale-105'>
                   {logoContent}
@@ -221,12 +226,17 @@ export function PublicHeader(props: PublicHeaderProps) {
                 </span>
               </Link>
               <SystemUpdateAction presentation='version' />
+              {showHomeReturn && <HomeReturnLink className='sm:ms-2' />}
             </div>
 
             {/* Desktop nav */}
             <div className='hidden min-w-0 items-center gap-0.5 lg:flex'>
               <PublicHeaderPrimaryLinks
-                links={links}
+                links={
+                  showHomeReturn
+                    ? links.filter((link) => link.external || link.href !== '/')
+                    : links
+                }
                 pathname={pathname}
                 onLinkClick={handleNavLinkClick}
               />

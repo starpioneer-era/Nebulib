@@ -221,6 +221,13 @@ export function Pricing() {
                   })}
                 </p>
               )}
+              <Button
+                className='mt-3 min-h-11'
+                variant='outline'
+                render={<Link to='/examples' />}
+              >
+                {t('Creative examples')}
+              </Button>
             </div>
             {selected ? (
               <aside className='flex items-center justify-center gap-4 rounded-xl border bg-white/70 px-4 py-2 text-slate-800'>

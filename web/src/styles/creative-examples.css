@@ -1,0 +1,230 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+.creative-gallery {
+  width: min(calc(100% - 2rem), 70rem);
+  margin-inline: auto;
+  padding-block: clamp(6rem, 8vw, 7.5rem) 4rem;
+}
+.creative-heading {
+  margin-block-end: 1.5rem;
+}
+.creative-heading h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+}
+.creative-heading p,
+.creative-brief p {
+  color: var(--muted-foreground);
+  line-height: 1.7;
+}
+.creative-heading p {
+  margin-top: 0.6rem;
+}
+.creative-tabs {
+  min-height: 44px;
+  max-width: 100%;
+}
+.creative-tabs button {
+  min-height: 38px;
+  padding-inline: clamp(0.7rem, 2vw, 1.6rem);
+}
+.creative-case {
+  display: grid;
+  grid-template-areas: 'select' 'art' 'brief';
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.creative-selection {
+  grid-area: select;
+}
+.creative-brief {
+  grid-area: brief;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.creative-selection h2,
+.creative-brief h2 {
+  font-size: 0.95rem;
+  font-weight: 650;
+  margin-bottom: 0.65rem;
+}
+.creative-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  gap: 0.4rem;
+}
+.creative-choice {
+  justify-content: flex-start;
+  height: auto;
+  min-height: 44px;
+  gap: 0.55rem;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  white-space: normal;
+  text-align: start;
+}
+.creative-choice[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-color: var(--ring);
+}
+.creative-choice img {
+  width: 1.6rem;
+  height: 2.15rem;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 1px;
+}
+.creative-choice svg {
+  display: none;
+  margin-inline-start: auto;
+}
+.creative-brief p {
+  margin-bottom: 1rem;
+}
+.creative-mount {
+  grid-area: art;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #e4e8ed;
+  border-radius: 0.75rem;
+}
+.creative-mount[data-cover='tide-table'] {
+  background: #deebe6;
+}
+.creative-mount[data-cover='after-hours'] {
+  background: #ece4e6;
+}
+.creative-print-link {
+  display: grid;
+  position: relative;
+  max-width: 100%;
+  border-radius: 2px;
+}
+.creative-print {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 36rem;
+  box-shadow: 0 8px 20px #18232e30;
+}
+.creative-expand {
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.3rem;
+  color: #122431;
+  background: #fffffff2;
+  opacity: 0;
+}
+.creative-print-link:is(:hover, :focus-visible) .creative-expand {
+  opacity: 1;
+}
+.creative-print-link:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 5px;
+}
+.creative-sleeve {
+  width: min(100%, 24rem);
+  overflow: hidden;
+  border-radius: 0.45rem;
+  background: #16283a;
+  color: white;
+  box-shadow: 0 8px 20px #18232e30;
+}
+.creative-sleeve img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.creative-sleeve > div {
+  padding: 1rem;
+}
+.creative-sleeve h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+.creative-sleeve audio {
+  width: 100%;
+}
+.creative-story {
+  width: min(100%, 28rem);
+  padding: clamp(1.2rem, 3.2vw, 3rem);
+  background: #fcf8ed;
+  color: #253748;
+  border-top: 4px solid #253748;
+  box-shadow: 0 8px 20px #18232e18;
+}
+.creative-story h3 {
+  font:
+    600 1.85rem/1.25 Georgia,
+    serif;
+}
+.creative-story p {
+  margin-top: 1em;
+  font:
+    1.05rem/1.7 Georgia,
+    serif;
+}
+@media (hover: none) {
+  .creative-expand {
+    position: static;
+    justify-self: end;
+    margin-top: 0.5rem;
+    opacity: 1;
+  }
+}
+@media (min-width: 720px) {
+  .creative-case {
+    grid-template-columns: minmax(0, 1.8fr) minmax(14rem, 1fr);
+    grid-template-rows: max-content 1fr;
+    grid-template-areas: 'art select' 'art brief';
+    gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  .creative-mount {
+    min-height: 36rem;
+    align-self: stretch;
+  }
+  .creative-choices {
+    grid-template-columns: 1fr;
+  }
+  .creative-choice {
+    padding: 0.45rem 0.8rem;
+  }
+  .creative-choice img {
+    width: 2rem;
+    height: 2.5rem;
+  }
+  .creative-choice svg {
+    display: block;
+  }
+}

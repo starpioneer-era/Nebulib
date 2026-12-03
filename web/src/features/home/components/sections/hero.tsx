@@ -16,6 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { CreativeExamplesLink } from './creative-examples-link'
 import { Link } from '@tanstack/react-router'
 import {
   ArrowRight,
@@ -75,6 +76,7 @@ function IllustratedHero(props: HeroProps) {
                 'Connect to different models through one API. Manage keys, usage, and costs in one place.'
               )}
             </p>
+            <CreativeExamplesLink />
             <div className='landing-actions'>
               <div className='grid justify-items-start gap-1'>
                 <Button

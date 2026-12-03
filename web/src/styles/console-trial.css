@@ -154,3 +154,21 @@ For commercial licensing, please contact support@quantumnous.com
     padding-inline: 14px;
   }
 }
+
+@media (max-width: 30rem) {
+  .console-ui-trial:has(.console-app-header) {
+    --app-header-height: 5.25rem;
+  }
+
+  .console-app-header > div {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    row-gap: 0;
+  }
+
+  .console-app-header .console-header-actions {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}

@@ -16,6 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { CreativeExamplesLink } from './creative-examples-link'
 import { Link } from '@tanstack/react-router'
 import {
   ArrowRight,
@@ -66,6 +67,7 @@ export function ProfessionalHero(props: { isAuthenticated?: boolean }) {
           </p>
           <div className='gateway-first-visit'>
             <span>{t('Where would you like to start?')}</span>
+            <CreativeExamplesLink />
             <Link to='/playground'>{t('Chat with AI')}</Link>
             <Link to='/docs'>{t('See how to use the API')}</Link>
           </div>

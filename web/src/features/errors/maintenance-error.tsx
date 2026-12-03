@@ -18,7 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { useTranslation } from 'react-i18next'
 
-import { Button } from '@/components/ui/button'
+import { HomeReturnLink } from '@/components/layout/components/home-return-link'
 
 export function MaintenanceError() {
   const { t } = useTranslation()
@@ -34,7 +34,7 @@ export function MaintenanceError() {
           {t("We'll be back online shortly.")}
         </p>
         <div className='mt-6 flex gap-4'>
-          <Button variant='outline'>{t('Learn more')}</Button>
+          <HomeReturnLink />
         </div>
       </div>
     </div>

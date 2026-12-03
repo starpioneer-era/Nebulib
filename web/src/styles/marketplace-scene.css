@@ -66,6 +66,22 @@ For commercial licensing, please contact support@quantumnous.com
   color: #4f627b;
   margin: 14px auto 23px;
 }
+.marketplace-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  inline-size: min(100%, 22rem);
+  margin-inline: auto;
+}
+.marketplace-actions > a {
+  min-block-size: 44px;
+}
+@media (max-width: 380px) {
+  .marketplace-actions {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 15rem;
+  }
+}
 .marketplace-scene .marketplace-action {
   background: #245ac4;
   color: white;
