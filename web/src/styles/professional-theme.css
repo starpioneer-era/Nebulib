@@ -166,6 +166,10 @@ html:root[data-site-style='professional'] [data-slot='button'] {
   border-radius: 8px;
   transition-duration: 140ms;
 }
+/* Hero entrance lights should follow the pointer without a crossfade. */
+html:root[data-site-style='professional'] .gateway-scene-stage .scene-node {
+  transition: none;
+}
 html:root[data-site-style='professional'] .site-style-switcher {
   border: 1px solid #d7dfeb;
   background: #ffffff;
