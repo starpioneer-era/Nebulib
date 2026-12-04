@@ -668,24 +668,44 @@ html:root[data-site-style='professional']
     #f6f9fd 66%,
     #eaf3fc
   );
-  &::before {
+  /* The artwork lives in the outer gutters, independently of the language
+     and height of the content. Both sides share a single luminance texture. */
+  --circuit-ink: #5485b4;
+  --circuit-opacity: 0.66;
+  --circuit-gutter: clamp(12px, max(min(3vw, 24px), calc((100% - 1312px) / 2)), 300px);
+  --circuit-period: clamp(320px, 34vw, 540px);
+
+  &::before,
+  &::after {
     content: '';
     position: absolute;
-    inset: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--circuit-gutter);
     z-index: -1;
     pointer-events: none;
-    background: url('../../public/images/marketplace-backdrop.jpg') center /
-      100% 100% no-repeat;
-    mix-blend-mode: multiply;
-    opacity: 0.67;
-    --art-gutter: max(min(4vw, 44px), calc((100% - 1280px) / 2));
-    mask-image: linear-gradient(
-      to right,
-      black,
-      transparent var(--art-gutter),
-      transparent calc(100% - var(--art-gutter)),
-      black
-    );
+    background: var(--circuit-ink);
+    opacity: var(--circuit-opacity);
+    mask-image:
+      url('../../public/images/home-circuit-substrate.webp'),
+      linear-gradient(to right, black 38%, transparent),
+      linear-gradient(to bottom, transparent, black 10% 86%, transparent);
+    mask-mode: luminance, alpha, alpha;
+    mask-size: auto var(--circuit-period), 100% 100%, 100% var(--circuit-period);
+    mask-position: left var(--circuit-offset), left top, left var(--circuit-offset);
+    mask-repeat: repeat-y, no-repeat, repeat-y;
+    mask-composite: intersect;
+  }
+
+  &::before {
+    left: 0;
+    --circuit-offset: -55px;
+  }
+
+  &::after {
+    right: 0;
+    transform: scaleX(-1);
+    --circuit-offset: calc(var(--circuit-period) * -0.49);
   }
   main,
   .gateway-scene-hero,
@@ -699,10 +719,39 @@ html:root[data-site-style='professional']
     content: none;
   }
   @media (max-width: 720px) {
-    &::before {
-      opacity: 0.34;
-      background-size: 150% 100%;
-      background-position: 60% center;
-    }
+    --circuit-gutter: min(3vw, 12px);
+    --circuit-opacity: 0.32;
+    --circuit-period: 240px;
+  }
+}
+
+/* Keep the etched fragments entirely outside the hero copy's layout box. */
+@media (min-width: 1200px) {
+  .gateway-scene-copy::before,
+  .gateway-scene-copy::after {
+    content: '';
+    position: absolute;
+    bottom: 8%;
+    width: clamp(88px, 12vw, 200px);
+    height: 88px;
+    pointer-events: none;
+    background-color: var(--circuit-ink, #5485b4);
+    opacity: 0.38;
+    mask-image: url('../../public/images/home-circuit-substrate.webp'),
+      radial-gradient(ellipse at 46% 68%, black 6%, transparent 72%);
+    mask-mode: luminance, alpha;
+    mask-size: 300px auto, 100% 100%;
+    mask-position: center 63%, center;
+    mask-composite: intersect;
+  }
+
+  .gateway-scene-copy::before {
+    right: calc(100% + 24px);
+  }
+
+  .gateway-scene-copy::after {
+    left: calc(100% + 24px);
+    bottom: 20%;
+    transform: scaleX(-1);
   }
 }

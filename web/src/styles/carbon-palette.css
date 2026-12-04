@@ -177,6 +177,7 @@ html:root[data-site-style='professional'][data-carbon] {
   }
 
   .home-ui-trial.home-premium .home-continuous-scene {
+    --circuit-ink: var(--neon-rim-glow);
     background:
       radial-gradient(
         ellipse at 50% 19%,
@@ -184,11 +185,6 @@ html:root[data-site-style='professional'][data-carbon] {
         transparent 26%
       ),
       linear-gradient(#101110, #151615 52%, #101110);
-  }
-  .home-continuous-scene::before {
-    filter: invert(1) sepia(0.85) hue-rotate(var(--art-hue));
-    mix-blend-mode: screen !important;
-    opacity: 0.13 !important;
   }
   .gateway-scene-hero,
   .marketplace-scene,
