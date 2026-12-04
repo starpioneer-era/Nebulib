@@ -849,3 +849,36 @@ html[data-site-style='professional'] #get-connected {
     }
   }
 }
+
+/* Keep the request illustration in its own grid cell as translations wrap. */
+html:root[data-site-style='professional'] .home-ui-trial.home-premium #get-connected .section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 32%);
+  align-items: center;
+  gap: 12px clamp(20px, 4vw, 68px);
+}
+#get-connected .section-heading > .section-intro {
+  grid-column: 1;
+  margin-block: 0;
+}
+.integration-request-art {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: end;
+  display: block;
+  width: min(100%, 400px);
+  color: var(--circuit-ink, #5485b4);
+  opacity: .85;
+  pointer-events: none;
+}
+@media (max-width: 720px) {
+  html:root[data-site-style='professional'] .home-ui-trial.home-premium #get-connected .section-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .integration-request-art {
+    grid-column: 1;
+    grid-row: 3;
+    width: min(62%, 220px);
+  }
+}

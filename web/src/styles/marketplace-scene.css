@@ -298,27 +298,56 @@ For commercial licensing, please contact support@quantumnous.com
   display: none;
 }
 
-html:root[data-site-style='professional']:is(
-    [data-carbon='lime'],
-    [data-carbon='gold']
-  )
-  .marketplace-contour {
+html:root[data-site-style='professional'] .marketplace-contour {
   display: block;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: var(--neon-rim-glow);
-  stroke-width: 2.8;
+  opacity: var(--contour-opacity, var(--contour-rest, 0));
+  stroke: var(--contour-stroke, var(--neon-rim-glow, #71bafb));
+  stroke-width: var(--contour-width, 2.8);
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 0 2px var(--neon-rim-halo));
+  filter: var(--contour-filter, drop-shadow(0 0 2px var(--neon-rim-halo, #368de6)));
   pointer-events: none;
 }
 
 .marketplace-contour-bevel {
-  stroke: var(--neon-rim);
+  stroke: var(--neon-rim, #ccf4ff);
   stroke-width: 1.8;
   opacity: 0.7;
+}
+
+html[data-carbon] .marketplace-category {
+  --contour-rest: 1;
+}
+
+.marketplace-category {
+  --contour-lit-filter: drop-shadow(0 0 2px var(--neon-rim-glow, #54baff))
+    drop-shadow(0 0 6px var(--neon-rim-halo, #2474e5));
+}
+
+@media (hover: hover) {
+  .marketplace-category:hover {
+    --contour-opacity: 1;
+    --contour-width: 4;
+    --contour-stroke: var(--neon-rim, #ecfbff);
+    --contour-filter: var(--contour-lit-filter);
+  }
+}
+
+.marketplace-category:focus-visible {
+  --contour-opacity: 1;
+  --contour-width: 4;
+  --contour-stroke: var(--neon-rim, #ecfbff);
+  --contour-filter: var(--contour-lit-filter);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marketplace-contour {
+    transition: opacity 150ms ease-out, stroke 150ms ease-out,
+      stroke-width 150ms ease-out, filter 150ms ease-out;
+  }
 }

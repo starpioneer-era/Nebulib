@@ -93,6 +93,24 @@ function GatewayGlassFilter({
   )
 }
 
+// Fixed sequences keep the decorative rain stable between renders.
+const matrixStreams = ['ﾈ01:ｱ7ﾘ', '10ﾂ4/ｺ', 'ｶ8:01ﾄ', '0ﾊ1/9ﾐ']
+
+function MatrixRain({ paused }: { paused: boolean }) {
+  return (
+    <div className='gateway-matrix' aria-hidden='true' data-paused={paused}>
+      {matrixStreams.map((stream) => (
+        <span className='gateway-matrix-lane' key={stream}>
+          <span className='gateway-matrix-travel'>
+            <span className='gateway-matrix-tail'>{stream.slice(0, -1)}</span>
+            <span className='gateway-matrix-tip'>{stream.slice(-1)}</span>
+          </span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 export function ProfessionalHero(props: { isAuthenticated?: boolean }) {
   const { t } = useTranslation()
   const sceneId = useId()
@@ -104,6 +122,8 @@ export function ProfessionalHero(props: { isAuthenticated?: boolean }) {
 
   return (
     <section className='gateway-scene-hero' aria-labelledby='home-title'>
+      <div className='home-circuit-edge home-circuit-edge-top' aria-hidden='true' />
+      <MatrixRain paused={paused || reducedMotion} />
       <div className='landing-shell gateway-scene-shell'>
         <header className='gateway-scene-copy'>
           <p className='gateway-scene-eyebrow'>

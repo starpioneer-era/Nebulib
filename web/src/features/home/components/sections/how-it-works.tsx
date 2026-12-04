@@ -211,6 +211,27 @@ console.log(await response.json());`,
                   'Choose a model, check your balance, and create a key. Then use the API example or configure a compatible client.'
                 )}
           </p>
+          {style === 'professional' && (
+            <svg className='integration-request-art' viewBox='0 0 400 116' aria-hidden='true' focusable='false'>
+              <g fill='none' stroke='currentColor' strokeWidth='1.3' strokeLinejoin='round'>
+                <g opacity='.64'>
+                  <path d='M10 43h57l19 16h43l21 10h25 M35 31h48l20 16h34l23 11h18 M5 58h44l22 19h65l22 10h28' />
+                  <path d='M222 63h29l25-20h63l31-26h24 M231 74h30l25-19h58l29-25h12 M220 87h46l25-18h69' />
+                </g>
+                <g fill='var(--circuit-ink, #5485b4)' fillOpacity='.09'>
+                  <path d='m148 65 47-24 48 24v10l-48 24-47-24z' />
+                  <path d='m148 65 47 24 48-24m-48 24v10' />
+                  <path d='m153 54 42-21 42 21v7l-42 21-42-21z' />
+                  <path d='m153 54 42 21 42-21m-42 21v7' />
+                </g>
+                <path d='m186 49-9 5 9 5m18-10 9 5-9 5m-6-11-7 12' strokeWidth='2.4' />
+                <g fill='currentColor' stroke='none'>
+                  <circle cx='10' cy='43' r='2.5' /><circle cx='35' cy='31' r='2' />
+                  <circle cx='394' cy='17' r='2.5' /><circle cx='360' cy='69' r='2' />
+                </g>
+              </g>
+            </svg>
+          )}
         </div>
         {style === 'professional' ? (
           <Tabs defaultValue='application' className='integration-journeys'>

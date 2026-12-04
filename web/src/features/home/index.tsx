@@ -27,6 +27,7 @@ import { useAuthStore } from '@/stores/auth-store'
 
 import { Hero, HowItWorks } from './components'
 import { HomeFooter } from './components/sections/home-footer'
+import { SectionTrace } from './components/sections/section-trace'
 import { MarketplaceScene } from './components/sections/marketplace-scene'
 import { useHomePageContent } from './hooks'
 
@@ -130,10 +131,14 @@ export function Home() {
         <div className='home-continuous-scene'>
           <main>
             <Hero isAuthenticated={isAuthenticated} />
+            <SectionTrace section='marketplace' />
             <MarketplaceScene />
+            <SectionTrace section='integration' />
             <HowItWorks />
           </main>
+          <SectionTrace section='footer' />
           <HomeFooter />
+          <div className='home-circuit-edge home-circuit-edge-bottom' aria-hidden='true' />
         </div>
       </PublicLayout>
     </div>
