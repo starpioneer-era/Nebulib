@@ -41,6 +41,7 @@ import { usePricingData } from '@/features/pricing/hooks/use-pricing-data'
 import { useStatus } from '@/hooks/use-status'
 import { getLobeIcon } from '@/lib/lobe-icon'
 import { getModuleAccessFromStatus } from '@/lib/nav-modules'
+import { useSystemConfigStore } from '@/stores/system-config-store'
 
 import { Spectrum } from './brand-art'
 import {
@@ -50,7 +51,13 @@ import {
 } from './platform-sections'
 import { MediaPreview } from './studio-home'
 
-function ProviderStrip({ isAuthenticated }: { isAuthenticated: boolean }) {
+function PlatformCatalog({
+  isAuthenticated,
+  showDirectory,
+}: {
+  isAuthenticated: boolean
+  showDirectory: boolean
+}) {
   const { t } = useTranslation()
   const { status, loading, error } = useStatus()
   const access = getModuleAccessFromStatus(status, 'pricing')
@@ -62,43 +69,45 @@ function ProviderStrip({ isAuthenticated }: { isAuthenticated: boolean }) {
     (!access.requireAuth || isAuthenticated)
   const catalog = usePricingData(allowed)
   // Never show cached members-only listings after sign-out.
-  const vendorIds = new Set(
-    allowed && !catalog.error
-      ? catalog.models.map((model) => model.vendor_id)
-      : []
-  )
+  const visibleModels = allowed && !catalog.error ? catalog.models : []
+  const vendorIds = new Set(visibleModels.map((model) => model.vendor_id))
   const providers = catalog.vendors
     .filter((vendor) => vendorIds.has(vendor.id) && vendor.name.trim())
     .slice(0, 5)
   return (
-    <div className='platform-providers'>
-      <span>{providers.length ? t('Model providers') : t('API formats')}</span>
-      <div>
-        {providers.length ? (
-          providers.map((provider) => (
-            <strong key={provider.id}>
-              {provider.icon && getLobeIcon(provider.icon, 22)}
-              {provider.name}
-            </strong>
-          ))
-        ) : (
-          <>
-            <strong>
-              <OpenAI aria-hidden='true' />
-              Chat Completions
-            </strong>
-            <strong>
-              <Anthropic aria-hidden='true' />
-              Messages
-            </strong>
-            <strong>
-              <Gemini aria-hidden='true' />
-              Gemini
-            </strong>
-          </>
-        )}
+    <>
+      <div className='platform-providers'>
+        <span>
+          {providers.length ? t('Model providers') : t('API formats')}
+        </span>
+        <div>
+          {providers.length ? (
+            providers.map((provider) => (
+              <strong key={provider.id}>
+                {provider.icon && getLobeIcon(provider.icon, 22)}
+                {provider.name}
+              </strong>
+            ))
+          ) : (
+            <>
+              <strong>
+                <OpenAI aria-hidden='true' />
+                Chat Completions
+              </strong>
+              <strong>
+                <Anthropic aria-hidden='true' />
+                Messages
+              </strong>
+              <strong>
+                <Gemini aria-hidden='true' />
+                Gemini
+              </strong>
+            </>
+          )}
+        </div>
       </div>
-    </div>
+      {showDirectory && <ModelDirectory models={visibleModels} />}
+    </>
   )
 }
 
@@ -169,6 +178,7 @@ export function PlatformHome({
   children: ReactNode
 }) {
   const { t } = useTranslation()
+  const { logo, systemName } = useSystemConfigStore((state) => state.config)
   const categories = useCapabilityCatalog()
   const [active, setActive] = useState<Category>('text')
   const labels = {
@@ -181,18 +191,11 @@ export function PlatformHome({
     <section className='business-hero' aria-labelledby='home-title'>
       <Spectrum />
       <header>
-        <p className='business-kicker'>
-          <svg
-            aria-hidden='true'
-            viewBox='0 0 32 20'
-            stroke='currentColor'
-            strokeWidth='2'
-            fill='none'
-          >
-            <path d='M0 3H8C14 3 14 10 20 10H32M0 10H24M0 17H8C14 17 14 10 20 10' />
-          </svg>
-          {t('AI gateway')}
-        </p>
+        <div className='platform-brand'>
+          <img src={logo} alt='' width='72' height='72' />
+          <strong>{systemName}</strong>
+          <span>{t('AI gateway')}</span>
+        </div>
         <h1 id='home-title'>
           {t('One API.')} <span>{t('Many AI models.')}</span>
         </h1>
@@ -264,12 +267,14 @@ export function PlatformHome({
       ) : (
         hero
       )}
-      <ProviderStrip isAuthenticated={isAuthenticated} />
+      <PlatformCatalog
+        isAuthenticated={isAuthenticated}
+        showDirectory={!switcher}
+      />
       {switcher ? (
         <PlatformFeatures />
       ) : (
         <>
-          <ModelDirectory />
           <CreativeGallery />
           <GatewayTools />
         </>

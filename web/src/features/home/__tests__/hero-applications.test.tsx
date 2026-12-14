@@ -280,6 +280,61 @@ describe('Business homepage', () => {
     ).toHaveAttribute('href', '/rankings')
     expect(document.querySelector('audio')).toHaveAttribute('preload', 'none')
   })
+  it('shows catalog counts and copies the prompt for the featured track', async () => {
+    const user = userEvent.setup()
+    queryClient.setQueryData(['pricing'], {
+      success: true,
+      data: [
+        { model_name: 'voice-a', output_modalities: ['audio'] },
+        { model_name: 'voice-b', supported_endpoint_types: ['audio-speech'] },
+      ],
+      vendors: [],
+    })
+    await renderHero(
+      'professional',
+      false,
+      true,
+      '/?layout=business&view=platform'
+    )
+    expect(
+      document.querySelector('#marketplace a[href="/pricing?category=audio"]')
+    ).toHaveTextContent('2 models')
+    const prompt = screen.getByText(/Write a short late-night jazz cue/)
+    await user.click(screen.getByRole('button', { name: 'Copy prompt' }))
+    expect(await navigator.clipboard.readText()).toBe(prompt.textContent)
+  })
+  it('pairs the site logo and name above the platform headline', async () => {
+    await renderHero(
+      'professional',
+      false,
+      true,
+      '/?layout=business&view=platform'
+    )
+    const headline = screen.getByRole('heading', { level: 1 })
+    const header = headline.closest('header')
+    expect(header?.querySelector('img')).toHaveAttribute('src', '/logo.png')
+    expect(header?.querySelector('img')).toHaveAttribute('alt', '')
+    expect(header?.querySelector('strong')).toHaveTextContent('nebulib')
+    expect(headline).toHaveTextContent('One API.')
+  })
+  it('identifies the destination of each gateway link before navigation', async () => {
+    await renderHero(
+      'professional',
+      false,
+      true,
+      '/?layout=business&view=platform'
+    )
+    for (const [name, href] of [
+      [/Unified API.*Read the docs/, '/docs#api-setup'],
+      [
+        /Multi-channel routing.*Read the docs/,
+        '/docs?doc=guide%2Fconsole%2Fchannel-management',
+      ],
+      [/Request logs.*View logs/, '/usage-logs'],
+    ] as const) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href)
+    }
+  })
   it('keeps the platform headline fixed while changing previews and pricing destinations', async () => {
     const user = userEvent.setup()
     queryClient.setQueryData(['pricing'], {
@@ -335,7 +390,9 @@ describe('Business homepage', () => {
     })
     queryClient.setQueryData(['pricing'], {
       success: true,
-      data: [{ model_name: 'model-1', vendor_id: 5 }],
+      data: [
+        { model_name: 'model-1', vendor_id: 5, output_modalities: ['audio'] },
+      ],
       vendors: [{ id: 5, name: 'Private provider' }],
     })
     await renderHero(
@@ -345,6 +402,9 @@ describe('Business homepage', () => {
       '/?layout=business&view=platform'
     )
     expect(screen.queryByText('Private provider')).toBeNull()
+    expect(
+      document.querySelector('#marketplace a[href="/pricing?category=audio"]')
+    ).not.toHaveTextContent('1 model')
     expect(screen.getByText('API formats')).toBeVisible()
   })
   it('switches local studio previews in place and remembers the text model', async () => {

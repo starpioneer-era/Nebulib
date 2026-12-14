@@ -446,6 +446,11 @@ describe('homepage exploration', () => {
   it('opens and closes the credit subscription FAQ with the keyboard', async () => {
     const user = userEvent.setup()
     render(<HomeFAQ />)
+    expect(
+      screen.getByRole('button', {
+        name: 'Can I try a model without writing code?',
+      })
+    ).toBeVisible()
     const question = screen.getByRole('button', {
       name: 'Do credits include AI app subscriptions?',
     })

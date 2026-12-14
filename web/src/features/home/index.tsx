@@ -1,3 +1,4 @@
+import { Link, useLocation } from '@tanstack/react-router'
 /*
 Copyright (C) 2023-2026 QuantumNous
 
@@ -16,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useLocation } from '@tanstack/react-router'
+import { ArrowRight } from 'lucide-react'
 import { useCallback, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -29,6 +30,7 @@ import { useAuthStore } from '@/stores/auth-store'
 
 import { Hero, HowItWorks } from './components'
 import { BusinessHome } from './components/sections/business-home'
+import { HomeFAQ } from './components/sections/faq'
 import { HomeFooter } from './components/sections/home-footer'
 import { MarketplaceScene } from './components/sections/marketplace-scene'
 import { AccountTools } from './components/sections/platform-sections'
@@ -163,7 +165,21 @@ export function Home() {
                 business && (platform === 'platform' || platform === 'switch')
               }
             />
-            {business && platform === 'platform' && <AccountTools />}
+            {business && platform === 'platform' && (
+              <>
+                <AccountTools />
+                <HomeFAQ>
+                  <Link
+                    className='platform-inline'
+                    to='/docs'
+                    hash='troubleshooting'
+                  >
+                    {t('Troubleshooting')}
+                    <ArrowRight aria-hidden='true' />
+                  </Link>
+                </HomeFAQ>
+              </>
+            )}
           </main>
           {!business && <SectionTrace section='footer' />}
           <HomeFooter />

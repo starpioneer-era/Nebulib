@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 .platform-directory,
 .platform-gallery,
 .platform-gateway,
+.platform-help,
 .platform-account {
   padding-block: clamp(52px, 6vw, 94px);
   color: var(--biz-ink);
@@ -131,8 +132,7 @@ For commercial licensing, please contact support@quantumnous.com
   margin: 0;
   justify-content: space-between;
 }
-.platform-categories h3 svg,
-.platform-tool-list a > svg:last-child {
+.platform-categories h3 svg {
   color: var(--biz-secondary);
 }
 .platform-gallery,
@@ -209,7 +209,7 @@ For commercial licensing, please contact support@quantumnous.com
   color: var(--biz-secondary);
 }
 .gallery-track audio {
-  width: min(100%, 380px);
+  width: 100%;
   height: 42px;
   min-width: 0;
   border-radius: 24px;
@@ -252,6 +252,32 @@ For commercial licensing, please contact support@quantumnous.com
   padding-block: 23px;
   color: inherit;
 }
+.platform-tool-list {
+  container-type: inline-size;
+}
+.platform-tool-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--biz-accent);
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.platform-tool-list a:is(:hover, :focus-visible) .platform-tool-action {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@container (max-width: 455px) {
+  .platform-tool-list a {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    row-gap: 8px;
+  }
+  .platform-tool-action {
+    grid-column: 2;
+  }
+}
 .platform-tool-list a + a {
   border-top: 1px solid var(--biz-line);
 }
@@ -261,13 +287,79 @@ For commercial licensing, please contact support@quantumnous.com
 .platform-tool-list a p:not(.platform-label) {
   margin-top: 4px;
 }
-.platform-gateway .platform-tool-list a > svg:first-child,
+.platform-tool-list .gateway-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  color: var(--mark-ink, var(--biz-accent));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, currentColor 4%, var(--biz-floor)),
+    color-mix(in srgb, currentColor 10%, var(--biz-floor))
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent);
+}
+.platform-tool-list [data-tool='routing'] {
+  --mark-ink: color-mix(in srgb, var(--biz-accent) 65%, #0094a8);
+}
+.platform-tool-list [data-tool='logs'] {
+  --mark-ink: color-mix(in srgb, var(--biz-accent) 70%, #7352d6);
+}
+.platform-gateway .platform-tool-list .gateway-mark svg {
+  width: 27px;
+  height: 27px;
+}
+.platform-tool-list a:is(:hover, :focus-visible) .gateway-mark {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent),
+    0 4px 12px color-mix(in srgb, currentColor 10%, transparent);
+}
+.gateway-diagram g {
+  --branch-glow: 0;
+  --node-fill: var(--biz-floor);
+}
+.platform-gateway:has([data-tool='api']:is(:hover, :focus-visible))
+  [data-branch='api'],
+.platform-gateway:has([data-tool='routing']:is(:hover, :focus-visible))
+  [data-branch='routing'],
+.platform-gateway:has([data-tool='logs']:is(:hover, :focus-visible))
+  [data-branch='logs'] {
+  --branch-glow: 0.12;
+  --node-fill: currentColor;
+  stroke-width: 2.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gateway-diagram g,
+  .gateway-diagram circle {
+    transition:
+      stroke-width 0.16s,
+      fill 0.16s,
+      opacity 0.16s;
+  }
+  .gateway-mark {
+    transition: box-shadow 0.16s;
+  }
+}
+@container (max-width: 455px) {
+  .platform-tool-list .gateway-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+  .platform-gateway .platform-tool-list .gateway-mark svg {
+    width: 23px;
+    height: 23px;
+  }
+}
 .platform-account .platform-categories a > svg {
   width: 24px;
   height: 24px;
   color: var(--biz-accent);
   stroke-width: 1.7;
 }
+.platform-help,
 .platform-account {
   max-width: 1260px;
   margin: auto;
@@ -281,6 +373,7 @@ For commercial licensing, please contact support@quantumnous.com
   margin-top: 18px;
 }
 @media (max-width: 960px) {
+  .platform-help,
   .platform-account {
     padding-inline: 28px;
   }
@@ -332,6 +425,7 @@ For commercial licensing, please contact support@quantumnous.com
   }
 }
 @media (max-width: 560px) {
+  .platform-help,
   .platform-account {
     padding-inline: 18px;
   }
@@ -363,5 +457,225 @@ For commercial licensing, please contact support@quantumnous.com
 @media (max-width: 370px) {
   .platform-directory .platform-categories {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Decorative details follow the content without taking space from the controls. */
+.platform-home:has(.platform-directory) .platform-demo {
+  position: relative;
+}
+.platform-home:has(.platform-directory) .platform-demo::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -52px -84px -42px -58px;
+  background:
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--biz-accent) 23%, transparent) 1px,
+        transparent 1.3px
+      )
+      center/16px 16px,
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--biz-accent) 14%, transparent),
+      transparent 75%
+    );
+  mask-image: radial-gradient(
+    ellipse closest-side at 63% 43%,
+    black 55%,
+    transparent 140%
+  );
+}
+.platform-directory .platform-categories a {
+  position: relative;
+}
+.platform-directory .platform-categories .model-detail {
+  position: absolute;
+  top: clamp(17px, 1.8vw, 28px);
+  right: clamp(17px, 1.8vw, 28px);
+  width: min(34%, 84px);
+  height: 48px;
+  color: var(--biz-accent);
+  opacity: 0.19;
+  pointer-events: none;
+}
+.platform-directory a:is(:hover, :focus-visible) .model-detail {
+  opacity: 0.42;
+}
+.platform-gallery::before {
+  background:
+    radial-gradient(
+      ellipse 36% 60% at 27% 50%,
+      color-mix(in srgb, var(--biz-accent) 8%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      112deg,
+      color-mix(in srgb, var(--biz-accent) 5%, var(--biz-floor)),
+      color-mix(in srgb, var(--biz-accent) 2%, var(--biz-floor))
+    );
+}
+.gallery-track > span {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  max-width: 380px;
+}
+.platform-gallery .gallery-track .gallery-wave {
+  color: var(--biz-accent);
+  opacity: 0.45;
+  height: 20px;
+  width: 126px;
+  min-width: 44px;
+  flex: 0 1 126px;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 18%,
+    black 77%,
+    transparent
+  );
+}
+.gallery-track:has(audio:playing) .gallery-wave {
+  opacity: 0.95;
+}
+.platform-account .platform-heading {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.platform-account .platform-heading .account-trend {
+  width: clamp(160px, 27%, 290px);
+  height: auto;
+  color: var(--biz-accent);
+  opacity: 0.54;
+  mask-image: linear-gradient(90deg, transparent, black 64%);
+}
+@media (max-width: 760px) {
+  .platform-account .platform-heading {
+    position: relative;
+  }
+  .platform-account .platform-heading .account-trend {
+    position: absolute;
+    right: 0;
+    top: -5px;
+    width: min(34%, 112px);
+  }
+  .platform-account .platform-label {
+    max-width: 62%;
+  }
+}
+@media (max-width: 560px) {
+  .platform-directory .platform-categories .model-detail {
+    height: 36px;
+    right: 15px;
+    top: 15px;
+    width: 30%;
+  }
+  .platform-home:has(.platform-directory) .platform-demo::before {
+    inset: -24px -30px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .model-detail,
+  .gallery-wave {
+    transition: opacity 0.18s;
+  }
+}
+
+.platform-directory,
+.platform-gallery {
+  padding-block: clamp(58px, 7.4vw, 112px);
+}
+.platform-directory .platform-categories a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.platform-directory .platform-categories a p {
+  margin-bottom: 24px;
+}
+.model-action {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  border-top: 1px solid var(--biz-line);
+  padding-top: 15px;
+  margin-top: auto;
+  font-weight: 550;
+  color: var(--biz-accent);
+  font-size: 14px;
+}
+
+.track-prompt {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-block: 8px 4px;
+  padding: 4px 0 4px 16px;
+  border-inline-start: 2px solid
+    color-mix(in srgb, var(--biz-accent) 35%, var(--biz-line));
+}
+.platform-gallery .track-prompt p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+.platform-gallery .track-prompt button {
+  color: var(--biz-ink);
+  background: var(--biz-floor);
+  border-color: var(--biz-line);
+}
+.platform-gallery .track-prompt button:hover {
+  color: var(--biz-accent);
+  border-color: currentColor;
+}
+.platform-help-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+.platform-help .platform-inline {
+  margin-top: 16px;
+}
+.platform-help [data-slot='accordion-trigger'] {
+  padding-block: 20px;
+  align-items: center;
+  gap: 14px;
+  color: var(--biz-ink);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+  font-weight: 550;
+  text-decoration: none;
+}
+.platform-help [data-slot='accordion-item'] {
+  border-color: var(--biz-line);
+}
+.platform-help
+  [data-slot='accordion-trigger']:is(:hover, [aria-expanded='true']) {
+  color: var(--biz-accent);
+}
+.platform-help [data-slot='accordion-content'] p {
+  margin: 0 24px 8px 0;
+}
+@media (max-width: 760px) {
+  .platform-help-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .platform-help .platform-inline {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 560px) {
+  .model-action {
+    font-size: 12px;
+    padding-top: 12px;
+  }
+  .platform-directory .platform-categories a p {
+    margin-bottom: 16px;
   }
 }

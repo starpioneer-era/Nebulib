@@ -1,3 +1,4 @@
+import { CircleHelp } from 'lucide-react'
 /*
 Copyright (C) 2023-2026 QuantumNous
 
@@ -16,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -25,7 +27,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion'
 
-export function HomeFAQ() {
+export function HomeFAQ({ children }: { children?: ReactNode }) {
   const { t } = useTranslation()
   const items = [
     {
@@ -36,10 +38,10 @@ export function HomeFAQ() {
       ),
     },
     {
-      id: 'gateway',
-      question: t('What does New API do?'),
+      id: 'playground',
+      question: t('Can I try a model without writing code?'),
       answer: t(
-        'New API brings multiple AI providers behind a unified gateway, with access control and usage management.'
+        'Open the playground, choose a model and enter a prompt. Check the model price before sending a request.'
       ),
     },
     {
@@ -65,19 +67,17 @@ export function HomeFAQ() {
     },
   ]
   return (
-    <section
-      className='landing-section faq-section'
-      aria-labelledby='faq-title'
-    >
-      <div className='landing-shell faq-grid'>
+    <section className='platform-help' aria-labelledby='faq-title'>
+      <div className='platform-help-grid'>
         <div>
-          <p className='section-kicker'>FAQ</p>
+          <p className='platform-label'>
+            <CircleHelp aria-hidden='true' />
+            FAQ
+          </p>
           <h2 id='faq-title'>{t('Frequently Asked Questions')}</h2>
-          <span className='faq-asterisk' aria-hidden='true'>
-            ✳
-          </span>
+          {children}
         </div>
-        <Accordion className='landing-faq'>
+        <Accordion>
           {items.map((item) => (
             <AccordionItem key={item.id} value={item.id}>
               <AccordionTrigger>{item.question}</AccordionTrigger>

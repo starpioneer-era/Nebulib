@@ -1,5 +1,8 @@
 {
   "translation": {
+    "1 model": "1 model",
+    "Can I try a model without writing code?": "Can I try a model without writing code?",
+    "Open the playground, choose a model and enter a prompt. Check the model price before sending a request.": "Open the playground, choose a model and enter a prompt. Check the model price before sending a request.",
     "Top up balance": "Top up balance",
     "Top-up history": "Top-up history",
     "Route requests and trace errors": "Route requests and trace errors",

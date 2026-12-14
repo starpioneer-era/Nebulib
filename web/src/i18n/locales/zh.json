@@ -1,5 +1,8 @@
 {
   "translation": {
+    "1 model": "1 个模型",
+    "Can I try a model without writing code?": "不写代码也能试用模型吗？",
+    "Open the playground, choose a model and enter a prompt. Check the model price before sending a request.": "在游乐场选择模型，输入提示词就能试用。发送请求前，请先确认模型价格。",
     "Top up balance": "账户充值",
     "Top-up history": "充值记录",
     "Route requests and trace errors": "统一接入，追踪每次请求",
