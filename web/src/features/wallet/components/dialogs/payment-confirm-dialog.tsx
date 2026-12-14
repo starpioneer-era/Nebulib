@@ -45,6 +45,7 @@ interface PaymentConfirmDialogProps {
   paymentMethod: PaymentMethod | undefined
   calculating: boolean
   processing: boolean
+  preview?: boolean
   discountRate?: number
   usdExchangeRate?: number
 }
@@ -58,10 +59,23 @@ export function PaymentConfirmDialog({
   paymentMethod,
   calculating,
   processing,
+  preview = false,
   discountRate = DEFAULT_DISCOUNT_RATE,
   usdExchangeRate = 1,
 }: PaymentConfirmDialogProps) {
   const { t } = useTranslation()
+  const validQuote =
+    !!paymentMethod &&
+    Number.isFinite(paymentAmount) &&
+    paymentAmount > 0 &&
+    topupAmount > 0
+  let description = t('Check the final amount and currency at checkout.')
+  if (preview) description = t('Simulation only. No money will be charged.')
+  if (!calculating && !validQuote) {
+    description = t(
+      'Quote unavailable. Close this window and select the payment method again.'
+    )
+  }
   const hasDiscount = discountRate > 0 && discountRate < 1 && paymentAmount > 0
   const originalAmount = hasDiscount ? paymentAmount / discountRate : 0
   const discountAmount = hasDiscount ? originalAmount - paymentAmount : 0
@@ -73,12 +87,10 @@ export function PaymentConfirmDialog({
           <AlertDialogTitle className='text-xl font-semibold'>
             {t('Confirm Payment')}
           </AlertDialogTitle>
-          <AlertDialogDescription>
-            {t('Review your payment details')}
-          </AlertDialogDescription>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
 
-        <div className='space-y-3 py-3 sm:space-y-4 sm:py-4'>
+        <div className='wallet-review space-y-4'>
           <div className='flex items-center justify-between'>
             <span className='text-muted-foreground text-sm'>
               {t('Topup Amount')}
@@ -141,13 +153,16 @@ export function PaymentConfirmDialog({
           </div>
         </div>
 
-        <AlertDialogFooter className='grid grid-cols-2 gap-2 sm:flex'>
+        <AlertDialogFooter className='grid gap-2 sm:flex'>
           <AlertDialogCancel disabled={processing}>
             {t('Cancel')}
           </AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} disabled={processing}>
+          <AlertDialogAction
+            onClick={onConfirm}
+            disabled={processing || calculating || !validQuote}
+          >
             {processing && <Loader2 className='mr-2 h-4 w-4 animate-spin' />}
-            {t('Confirm Payment')}
+            {preview ? t('Simulate payment') : t('Continue to checkout')}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

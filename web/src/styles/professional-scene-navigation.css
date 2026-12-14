@@ -19,7 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 /* The homepage navigation lives on one shared, responsive product stage. */
 .home-ui-trial.home-premium .gateway-scene-hero {
   color: #14243c;
-  padding-top: 112px;
+  padding-top: 124px;
   overflow: hidden;
   background: linear-gradient(180deg, #f9fbff 0%, #f3f8fe 50%, #f7f9fc 100%);
 }
@@ -30,30 +30,13 @@ For commercial licensing, please contact support@quantumnous.com
   max-width: 900px;
   margin: 0 auto;
 }
-.gateway-scene-eyebrow {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  color: #2757bb;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  margin: 0 0 20px;
-}
-.gateway-scene-eyebrow span {
-  color: #53647b;
-  border-left: 1px solid #c3d1e5;
-  padding-left: 16px;
-  letter-spacing: 0.02em;
-}
 .gateway-scene-title {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   column-gap: 0.3em;
   margin: 0;
-  font-size: clamp(2.5rem, 4.1vw, 3.75rem);
+  font-size: clamp(2.5rem, 3.9vw, 3.25rem);
   font-weight: 650;
   letter-spacing: -0.04em;
   line-height: 1.25;
@@ -70,28 +53,18 @@ For commercial licensing, please contact support@quantumnous.com
   color: #53647b;
   text-wrap: pretty;
 }
-.gateway-first-visit {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0 1rem;
-  margin: 0.75rem auto 0;
-  color: #53647b;
-  font-size: 0.9375rem;
-}
-.gateway-first-visit a {
+.gateway-examples {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 44px;
   color: #2453ac;
+  font-size: 14px;
+  font-weight: 550;
+}
+.gateway-examples:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-@media (max-width: 480px) {
-  .gateway-first-visit > span {
-    width: 100%;
-  }
 }
 .gateway-scene-figure {
   margin: 0;
@@ -100,7 +73,8 @@ For commercial licensing, please contact support@quantumnous.com
   position: relative;
   isolation: isolate;
   aspect-ratio: 1672 / 941;
-  margin: -96px auto 0;
+  max-width: 1080px;
+  margin: -92px auto 0;
 }
 .gateway-scene-backdrop {
   position: absolute;
@@ -150,7 +124,7 @@ For commercial licensing, please contact support@quantumnous.com
   height: 55%;
   border-radius: 50%;
   background: radial-gradient(ellipse, #5dcfff1a 0%, transparent 66%);
-  animation: scene-aura 6s ease-in-out infinite;
+  opacity: 0.3;
 }
 .gateway-scene-conduits {
   position: absolute;
@@ -186,7 +160,11 @@ For commercial licensing, please contact support@quantumnous.com
   stroke-linecap: round;
   stroke-dasharray: 4 96;
   filter: drop-shadow(0 0 5px #2ec9ff);
-  animation: scene-flow 6s linear infinite;
+  opacity: 0.25;
+  animation: scene-flow 10s linear infinite;
+}
+.gateway-scene-stage:has(.scene-node:is(:hover, :focus-visible)) .scene-conduit-flow {
+  opacity: 1;
 }
 .gateway-scene-conduits g:nth-child(2) .scene-conduit-flow {
   animation-delay: -1.5s;
@@ -306,25 +284,14 @@ For commercial licensing, please contact support@quantumnous.com
   padding: 0 24px 36px;
   margin-top: -2px;
 }
-.gateway-scene-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 20px;
-  color: #62748e;
-  font-size: 14px;
-}
-.gateway-scene-meta span + span {
-  padding-left: 20px;
-  border-left: 1px solid #c8d6e6;
-}
 .gateway-scene-caption [data-slot='button'] {
   height: auto;
   min-height: 44px;
   padding: 10px 14px;
   color: #425c80;
   font-size: 14px;
-  border: 1px solid #d2deeb;
-  background: #ffffff9c;
+  border: 1px solid transparent;
+  background: transparent;
   border-radius: 10px;
 }
 .gateway-scene-stage .scene-node:focus-visible {
@@ -340,27 +307,20 @@ For commercial licensing, please contact support@quantumnous.com
 /* The socket foot stays on the conduit endpoint while the face sits above it. */
 @media (min-width: 768px) {
   .gateway-scene-stage .scene-node {
-    --face-angle: 11deg;
+    --face-angle: 3deg;
     --metal-edge: #91a6ba;
-    --rim-light: #dbe8f2;
     min-height: 48px;
     padding-inline: clamp(13px, 1.6vw, 24px);
     border-radius: 9px;
-    background: linear-gradient(150deg, #fff 0%, #e3eff7 58%, #cbdce8 100%);
+    background: #fbfdff;
     transform-origin: 50% 100%;
     transform: translate(-50%, calc(-100% - 13px)) perspective(580px)
-      rotateY(var(--face-angle)) rotateX(7deg);
-    box-shadow:
-      inset 0 2px 1px white,
-      inset 0 -1px 0 #ffffffbd,
-      0 2px 0 var(--rim-light),
-      0 4px 0 var(--metal-edge),
-      0 5px 0 #637d93,
-      0 13px 12px -8px #354f6855;
+      rotateY(var(--face-angle)) rotateX(2deg);
+    box-shadow: 0 2px 0 var(--metal-edge), 0 6px 16px #294f7814;
   }
   .gateway-scene-stage .scene-node-docs,
   .gateway-scene-stage .scene-node-playground {
-    --face-angle: -11deg;
+    --face-angle: -3deg;
   }
   .gateway-scene-stage .scene-node::before,
   .gateway-scene-stage .scene-node::after {
@@ -401,8 +361,7 @@ For commercial licensing, please contact support@quantumnous.com
   }
   .gateway-scene-stage .scene-node-start {
     --metal-edge: #31598f;
-    --rim-light: #779bc7;
-    background: linear-gradient(150deg, #4a86cf, #285ca4 56%, #1a4078);
+    background: #255bc4;
   }
   .gateway-scene-stage .scene-node:is(:hover, :focus-visible)::after {
     box-shadow: 0 0 7px #47d8f2;
@@ -413,18 +372,12 @@ For commercial licensing, please contact support@quantumnous.com
     stroke-dashoffset: -100;
   }
 }
-@keyframes scene-aura {
-  50% {
-    opacity: 0.4;
-    scale: 0.96;
-  }
-}
 .gateway-scene-stage[data-motion='paused'] * {
   animation-play-state: paused;
 }
 @media (min-width: 768px) and (max-width: 1000px) {
   .gateway-scene-stage {
-    margin-top: -8px;
+    margin-top: -36px;
   }
 }
 @media (max-width: 767px) {
@@ -435,14 +388,6 @@ For commercial licensing, please contact support@quantumnous.com
     width: calc(100% - 40px);
   }
 
-  .gateway-scene-eyebrow {
-    justify-content: center;
-    font-size: 12px;
-    gap: 12px;
-  }
-  .gateway-scene-eyebrow span {
-    padding-left: 12px;
-  }
   .gateway-scene-title {
     display: block;
     font-size: clamp(2.25rem, 7.5vw, 3.75rem);
@@ -491,6 +436,7 @@ For commercial licensing, please contact support@quantumnous.com
     width: 90%;
     height: 220px;
   }
+  .gateway-scene-caption [data-slot='button'],
   .gateway-scene-conduits {
     display: none;
   }
@@ -507,16 +453,9 @@ For commercial licensing, please contact support@quantumnous.com
     grid-column: 1 / -1;
   }
   .gateway-scene-caption {
-    flex-wrap: wrap;
+    justify-content: center;
     padding: 20px 0 30px;
     margin: 0;
-  }
-  .gateway-scene-meta {
-    font-size: 13px;
-    gap: 10px;
-  }
-  .gateway-scene-meta span + span {
-    padding-left: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -582,10 +521,6 @@ html[data-site-style='professional'] #get-connected {
   .home-premium .scene-node:is(.scene-node-models, .scene-node-docs) {
     min-block-size: 5.75rem;
   }
-  .home-premium .gateway-scene-caption {
-    display: grid;
-    justify-items: start;
-  }
   .home-premium .marketplace-plaque { min-block-size: 7.25rem; }
   html[data-site-style='professional'] #get-connected {
     .section-heading h2 { min-block-size: 2lh; }
@@ -608,7 +543,6 @@ html[data-site-style='professional'] #get-connected {
   }
 }
 @media (max-width: 767px) {
-  .home-premium .gateway-first-visit > span { width: 100%; }
   html[data-site-style='professional'] #get-connected .integration-journey-tabs {
     min-block-size: 5.25rem;
   }
@@ -721,21 +655,6 @@ html[data-site-style='professional'] #get-connected .integration-journey-panel:n
   .home-examples-link:is(:hover, :focus-visible) .home-examples-art::before { transform: translateX(3px); }
 }
 .hero-copy > .home-examples-link { margin-block: .65rem; }
-@media (max-width: 1000px) {
-  .home-premium .gateway-first-visit {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    max-width: 24rem;
-    gap: .25rem .65rem;
-  }
-  .gateway-first-visit > span,
-  .gateway-first-visit > .home-examples-link {
-    grid-column: 1 / -1;
-    justify-self: center;
-  }
-  .gateway-first-visit a:not(.home-examples-link) { justify-content: center; min-height: 48px; }
-}
 @media (max-width: 389px) {
   .home-premium .gateway-scene-description { min-block-size: 3lh; }
-  .gateway-first-visit > .home-examples-link { width: 100%; min-height: 6.375rem; }
 }

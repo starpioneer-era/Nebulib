@@ -16,19 +16,23 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { useLocation } from '@tanstack/react-router'
 import { useCallback, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { PublicLayout } from '@/components/layout'
 import { RichContent } from '@/components/rich-content'
+import { useSiteStyle } from '@/context/site-style-provider'
 import { useTheme } from '@/context/theme-provider'
 import { isLikelyHtml } from '@/lib/content-format'
 import { useAuthStore } from '@/stores/auth-store'
 
 import { Hero, HowItWorks } from './components'
+import { BusinessHome } from './components/sections/business-home'
 import { HomeFooter } from './components/sections/home-footer'
-import { SectionTrace } from './components/sections/section-trace'
 import { MarketplaceScene } from './components/sections/marketplace-scene'
+import { AccountTools } from './components/sections/platform-sections'
+import { SectionTrace } from './components/sections/section-trace'
 import { useHomePageContent } from './hooks'
 
 import '@/styles/home-trial.css'
@@ -37,6 +41,17 @@ import '@/styles/site-design.css'
 export function Home() {
   const { i18n, t } = useTranslation()
   const iframeRef = useRef<HTMLIFrameElement>(null)
+  const { style } = useSiteStyle()
+  const searchStr = useLocation({ select: (location) => location.searchStr })
+  const params = new URLSearchParams(searchStr)
+  const defaultPlatform =
+    !params.has('layout') &&
+    !params.has('view') &&
+    !['gold', 'lime'].includes(params.get('palette') ?? '')
+  const platform = defaultPlatform ? 'platform' : params.get('view')
+  const business =
+    style === 'professional' &&
+    (defaultPlatform || params.get('layout') === 'business')
   const { resolvedTheme } = useTheme()
   const { auth } = useAuthStore()
   const isAuthenticated = !!auth.user
@@ -128,17 +143,30 @@ export function Home() {
   return (
     <div className='site-design-surface home-ui-trial home-premium'>
       <PublicLayout showMainContainer={false}>
-        <div className='home-continuous-scene'>
+        <div className={business ? 'business-home' : 'home-continuous-scene'}>
           <main>
-            <Hero isAuthenticated={isAuthenticated} />
-            <SectionTrace section='marketplace' />
-            <MarketplaceScene />
-            <SectionTrace section='integration' />
-            <HowItWorks />
+            {business ? (
+              <BusinessHome
+                defaultPlatform={defaultPlatform}
+                isAuthenticated={isAuthenticated}
+              />
+            ) : (
+              <>
+                <Hero isAuthenticated={isAuthenticated} />
+                <SectionTrace section='marketplace' />
+                <MarketplaceScene />
+                <SectionTrace section='integration' />
+              </>
+            )}
+            <HowItWorks
+              platform={
+                business && (platform === 'platform' || platform === 'switch')
+              }
+            />
+            {business && platform === 'platform' && <AccountTools />}
           </main>
-          <SectionTrace section='footer' />
+          {!business && <SectionTrace section='footer' />}
           <HomeFooter />
-          <div className='home-circuit-edge home-circuit-edge-bottom' aria-hidden='true' />
         </div>
       </PublicLayout>
     </div>

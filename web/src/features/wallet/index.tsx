@@ -36,6 +36,7 @@ import { WalletStatsCard } from './components/wallet-stats-card'
 
 import '@/styles/site-design.css'
 import '@/styles/wallet-trial.css'
+import '@/styles/wallet-center.css'
 import { DEFAULT_DISCOUNT_RATE, PAYMENT_TYPES } from './constants'
 import {
   useTopupInfo,
@@ -61,9 +62,15 @@ import type {
 
 interface WalletProps {
   initialShowHistory?: boolean
+  onViewOrder?: (order: string) => void
+  onHistoryClosed?: () => void
 }
 
-export function Wallet(props: WalletProps) {
+export function Wallet({
+  initialShowHistory,
+  onHistoryClosed,
+  onViewOrder,
+}: WalletProps) {
   const { t } = useTranslation()
   const [user, setUser] = useState<UserWalletData | null>(null)
   const [userLoading, setUserLoading] = useState(true)
@@ -77,6 +84,7 @@ export function Wallet(props: WalletProps) {
   const [paymentLoading, setPaymentLoading] = useState<string | null>(null)
   const [confirmDialogOpen, setConfirmDialogOpen] = useState(false)
   const [transferDialogOpen, setTransferDialogOpen] = useState(false)
+  const [checkoutStarted, setCheckoutStarted] = useState(false)
   const [billingDialogOpen, setBillingDialogOpen] = useState(false)
   const [redemptionCode, setRedemptionCode] = useState('')
   const [creemDialogOpen, setCreemDialogOpen] = useState(false)
@@ -134,11 +142,10 @@ export function Wallet(props: WalletProps) {
   }, [fetchUser])
 
   useEffect(() => {
-    if (props.initialShowHistory) {
+    if (initialShowHistory) {
       setBillingDialogOpen(true)
-      window.history.replaceState({}, '', window.location.pathname)
     }
-  }, [props.initialShowHistory])
+  }, [initialShowHistory])
 
   // Initialize topup amount when topup info is loaded
   const topupAmountInitializedRef = useRef(false)
@@ -211,6 +218,7 @@ export function Wallet(props: WalletProps) {
 
     if (success) {
       setConfirmDialogOpen(false)
+      setCheckoutStarted(true)
       await fetchUser()
     }
   }
@@ -248,6 +256,7 @@ export function Wallet(props: WalletProps) {
     const success = await processCreemPayment(selectedCreemProduct.productId)
     if (success) {
       setCreemDialogOpen(false)
+      setCheckoutStarted(true)
       setSelectedCreemProduct(null)
       await fetchUser()
     }
@@ -287,12 +296,19 @@ export function Wallet(props: WalletProps) {
   )
 
   return (
-    <div className='site-design-surface wallet-ui-trial flex min-h-0 flex-1 flex-col'>
+    <div className='site-design-surface wallet-ui-trial wallet-center flex min-h-0 flex-1 flex-col'>
       <SectionPageLayout>
         <SectionPageLayout.Title>{t('Wallet')}</SectionPageLayout.Title>
         <SectionPageLayout.Content>
           <div className='wallet-page-content mx-auto flex w-full max-w-7xl flex-col gap-4 sm:gap-5'>
-            <WalletOverview />
+            <WalletOverview onOpenBilling={() => setBillingDialogOpen(true)} />
+            {checkoutStarted && (
+              <p role='status' className='wallet-notice'>
+                {t(
+                  'Checkout started. Check your order history to confirm payment.'
+                )}
+              </p>
+            )}
             <WalletStatsCard user={user} loading={userLoading} />
 
             <div
@@ -322,7 +338,7 @@ export function Wallet(props: WalletProps) {
                   loading={topupLoading}
                   priceRatio={(status?.price as number) || 1}
                   usdExchangeRate={effectiveUsdExchangeRate}
-                  onOpenBilling={() => setBillingDialogOpen(true)}
+
                   creemProducts={topupInfo?.creem_products}
                   enableCreemTopup={topupInfo?.enable_creem_topup}
                   onCreemProductSelect={handleCreemProductSelect}
@@ -378,10 +394,21 @@ export function Wallet(props: WalletProps) {
         transferring={transferring}
       />
 
-      <BillingHistoryDialog
-        open={billingDialogOpen}
-        onOpenChange={setBillingDialogOpen}
-      />
+      {billingDialogOpen && (
+        <BillingHistoryDialog
+          open
+          onOpenChange={(open) => {
+            setBillingDialogOpen(open)
+            if (!open) {
+              if (initialShowHistory) onHistoryClosed?.()
+              setCheckoutStarted(false)
+              void fetchUser()
+            }
+          }}
+          onSelect={(record) => onViewOrder?.(record.trade_no)}
+          userId={user?.id}
+        />
+      )}
 
       <CreemConfirmDialog
         open={creemDialogOpen}

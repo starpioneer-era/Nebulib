@@ -32,8 +32,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { CreativeExamplesLink } from './creative-examples-link'
-
 const sceneConduits = [
   'M 716 533 L 651 533 C 549 533 512 480 422 480 L 342 480',
   'M 951 533 L 1017 533 C 1113 533 1150 480 1245 480 L 1327 480',
@@ -93,24 +91,6 @@ function GatewayGlassFilter({
   )
 }
 
-// Fixed sequences keep the decorative rain stable between renders.
-const matrixStreams = ['ﾈ01:ｱ7ﾘ', '10ﾂ4/ｺ', 'ｶ8:01ﾄ', '0ﾊ1/9ﾐ']
-
-function MatrixRain({ paused }: { paused: boolean }) {
-  return (
-    <div className='gateway-matrix' aria-hidden='true' data-paused={paused}>
-      {matrixStreams.map((stream) => (
-        <span className='gateway-matrix-lane' key={stream}>
-          <span className='gateway-matrix-travel'>
-            <span className='gateway-matrix-tail'>{stream.slice(0, -1)}</span>
-            <span className='gateway-matrix-tip'>{stream.slice(-1)}</span>
-          </span>
-        </span>
-      ))}
-    </div>
-  )
-}
-
 export function ProfessionalHero(props: { isAuthenticated?: boolean }) {
   const { t } = useTranslation()
   const sceneId = useId()
@@ -122,13 +102,8 @@ export function ProfessionalHero(props: { isAuthenticated?: boolean }) {
 
   return (
     <section className='gateway-scene-hero' aria-labelledby='home-title'>
-      <div className='home-circuit-edge home-circuit-edge-top' aria-hidden='true' />
-      <MatrixRain paused={paused || reducedMotion} />
       <div className='landing-shell gateway-scene-shell'>
         <header className='gateway-scene-copy'>
-          <p className='gateway-scene-eyebrow'>
-            {DEFAULT_SYSTEM_NAME} <span>{t('AI API gateway')}</span>
-          </p>
           <h1 id='home-title' className='gateway-scene-title'>
             <span>{t('One API.')}</span>
             <span>{t('Multiple AI models.')}</span>
@@ -138,12 +113,6 @@ export function ProfessionalHero(props: { isAuthenticated?: boolean }) {
               'Connect to different models through one API. Manage keys, usage, and costs in one place.'
             )}
           </p>
-          <div className='gateway-first-visit'>
-            <span>{t('Where would you like to start?')}</span>
-            <CreativeExamplesLink />
-            <Link to='/playground'>{t('Chat with AI')}</Link>
-            <Link to='/docs'>{t('See how to use the API')}</Link>
-          </div>
         </header>
 
         <figure
@@ -160,12 +129,12 @@ export function ProfessionalHero(props: { isAuthenticated?: boolean }) {
                 <source
                   type='image/avif'
                   srcSet='/images/gateway-scene-v2-768.avif 768w, /images/gateway-scene-v2-1280.avif 1280w, /images/gateway-scene-v2-1672.avif 1672w'
-                  sizes='(max-width: 767px) 100vw, (max-width: 1376px) calc(100vw - 96px), 1280px'
+                  sizes='(max-width: 767px) 100vw, (max-width: 1176px) calc(100vw - 96px), 1080px'
                 />
                 <source
                   type='image/webp'
                   srcSet='/images/gateway-scene-v2-768.webp 768w, /images/gateway-scene-v2-1280.webp 1280w, /images/gateway-scene-v2-1672.webp 1672w'
-                  sizes='(max-width: 767px) 100vw, (max-width: 1376px) calc(100vw - 96px), 1280px'
+                  sizes='(max-width: 767px) 100vw, (max-width: 1176px) calc(100vw - 96px), 1080px'
                 />
                 <img
                   src='/images/gateway-scene-v2-1280.webp'
@@ -376,10 +345,18 @@ export function ProfessionalHero(props: { isAuthenticated?: boolean }) {
             </Button>
           </div>
           <figcaption className='gateway-scene-caption'>
-            <div className='gateway-scene-meta'>
-              <span>{t('Open Source')}</span>
-              <span>{t('Multi-protocol Compatible')}</span>
-            </div>
+            <Link
+              to='/examples'
+              className='gateway-examples'
+              aria-label={t('Explore creative examples')}
+              aria-describedby={`${sceneId}-examples`}
+            >
+              {t('Explore creative examples')}
+              <ArrowRight aria-hidden='true' size={16} />
+              <span className='sr-only' id={`${sceneId}-examples`}>
+                {t('Posters, music and short fiction')}
+              </span>
+            </Link>
             {!reducedMotion && (
               <Button
                 type='button'

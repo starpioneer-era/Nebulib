@@ -29,8 +29,9 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { SiteStyleProvider } from '@/context/site-style-provider'
-import { statusQueryOptions } from '@/lib/status-query'
+import { statusQueryOptions, type StatusData } from '@/lib/status-query'
 
+import { BusinessHome } from '../components/sections/business-home'
 import { Hero } from '../components/sections/hero'
 
 let queryClient: QueryClient
@@ -53,17 +54,25 @@ afterEach(() => {
 
 async function renderHero(
   style: 'professional' | 'cartoon' | 'console',
-  isAuthenticated = false
+  isAuthenticated = false,
+  business = false,
+  initialUrl = '/'
 ) {
   const rootRoute = createRootRoute()
   const homeRoute = createRoute({
     getParentRoute: () => rootRoute,
     path: '/',
-    component: () => <Hero isAuthenticated={isAuthenticated} />,
+    component: () =>
+      business ? (
+        <BusinessHome isAuthenticated={isAuthenticated} />
+      ) : (
+        <Hero isAuthenticated={isAuthenticated} />
+      ),
   })
   const destinations = [
     { path: '/sign-up', heading: 'Create account' },
     { path: '/dashboard', heading: 'Dashboard' },
+    { path: '/keys', heading: 'Keys' },
     { path: '/pricing', heading: 'Model pricing' },
     { path: '/docs', heading: 'Documentation' },
     { path: '/examples', heading: 'Creative examples' },
@@ -78,7 +87,7 @@ async function renderHero(
   )
   const router = createRouter({
     routeTree: rootRoute.addChildren([homeRoute, ...destinationRoutes]),
-    history: createMemoryHistory({ initialEntries: ['/'] }),
+    history: createMemoryHistory({ initialEntries: [initialUrl] }),
   })
   await router.load()
   render(
@@ -141,10 +150,15 @@ describe('Hero primary navigation', () => {
 })
 
 describe('Professional hero scene navigation', () => {
+  it('offers each destination once and puts the primary actions first', async () => {
+    await renderHero('professional')
+    expect(
+      screen.getAllByRole('link').map((link) => link.getAttribute('href'))
+    ).toEqual(['/sign-up', '/pricing', '/docs', '/playground', '/examples'])
+  })
+
   it.each([
     { name: 'Explore creative examples', destination: 'Creative examples' },
-    { name: 'Chat with AI', destination: 'Model playground' },
-    { name: 'See how to use the API', destination: 'Documentation' },
     { name: 'Create account', destination: 'Create account' },
     { name: 'Models & pricing', destination: 'Model pricing' },
     { name: 'Read the docs', destination: 'Documentation' },
@@ -155,13 +169,11 @@ describe('Professional hero scene navigation', () => {
       const user = userEvent.setup()
       await renderHero('professional')
       for (const action of [
-        'Explore creative examples',
-        'Chat with AI',
-        'See how to use the API',
         'Create account',
         'Models & pricing',
         'Read the docs',
         'Playground',
+        'Explore creative examples',
       ]) {
         await user.tab()
         expect(screen.getByRole('link', { name: action })).toHaveFocus()
@@ -193,6 +205,10 @@ describe('Professional hero scene navigation', () => {
     await user.keyboard('{Enter}')
     expect(
       within(figure).getByRole('button', { name: 'Resume animation' })
+    ).toHaveFocus()
+    await user.tab({ shift: true })
+    expect(
+      within(figure).getByRole('link', { name: 'Explore creative examples' })
     ).toHaveFocus()
     await user.tab({ shift: true })
     expect(
@@ -230,14 +246,6 @@ describe('Professional hero scene navigation', () => {
       )
     }
 
-    for (const name of [
-      'Explore creative examples',
-      'Chat with AI',
-      'See how to use the API',
-    ]) {
-      await user.tab()
-      expect(screen.getByRole('link', { name })).toHaveFocus()
-    }
     await user.tab()
     expect(consoleAction).toHaveFocus()
     await user.keyboard('{Enter}')
@@ -245,5 +253,231 @@ describe('Professional hero scene navigation', () => {
     expect(
       await screen.findByRole('heading', { name: 'Dashboard' })
     ).toBeVisible()
+  })
+})
+
+describe('Business homepage', () => {
+  it('shows the catalog and creative samples without switching the hero', async () => {
+    await renderHero(
+      'professional',
+      false,
+      true,
+      '/?layout=business&view=platform'
+    )
+    expect(screen.queryByRole('tab', { name: 'Audio processing' })).toBeNull()
+    for (const category of ['text', 'images', 'audio', 'video']) {
+      expect(
+        document.querySelector(
+          `#marketplace a[href="/pricing?category=${category}"]`
+        )
+      ).toBeVisible()
+    }
+    expect(
+      screen.getByRole('link', { name: /Browse examples/ })
+    ).toHaveAttribute('href', '/examples')
+    expect(
+      screen.getByRole('link', { name: /Model rankings/ })
+    ).toHaveAttribute('href', '/rankings')
+    expect(document.querySelector('audio')).toHaveAttribute('preload', 'none')
+  })
+  it('keeps the platform headline fixed while changing previews and pricing destinations', async () => {
+    const user = userEvent.setup()
+    queryClient.setQueryData(['pricing'], {
+      success: true,
+      data: [{ model_name: 'model-1', vendor_id: 7 }],
+      vendors: [
+        { id: 7, name: 'Listed provider' },
+        { id: 8, name: 'Unlisted provider' },
+      ],
+    })
+    await renderHero(
+      'professional',
+      false,
+      true,
+      '/?layout=business&view=switch'
+    )
+    const heading = screen.getByRole('heading', { level: 1 })
+    expect(screen.getByText('Listed provider')).toBeVisible()
+    expect(screen.queryByText('Unlisted provider')).toBeNull()
+    expect(
+      screen.getByRole('link', { name: 'Get an API key' })
+    ).toHaveAttribute('href', '/sign-up')
+    await user.click(screen.getByRole('tab', { name: /Claude/ }))
+    for (const [label, category] of [
+      ['Image generation', 'images'],
+      ['Audio processing', 'audio'],
+      ['Video generation', 'video'],
+      ['Text generation', 'text'],
+    ]) {
+      await user.click(screen.getByRole('tab', { name: label }))
+      expect(screen.getByRole('heading', { level: 1 })).toBe(heading)
+      if (category !== 'text') {
+        expect(
+          screen.getByRole('link', { name: 'Creative examples' })
+        ).toHaveAttribute('href', '/examples')
+      }
+      expect(
+        screen.getByRole('link', {
+          name: /^(Text|Audio|Video|Image) models and pricing$/,
+        })
+      ).toHaveAttribute('href', `/pricing?category=${category}`)
+    }
+    expect(screen.getByRole('tab', { name: /Claude/ })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
+  })
+  it('does not present private cached providers as a public catalog', async () => {
+    queryClient.setQueryData<StatusData>(statusQueryOptions.queryKey, {
+      HeaderNavModules: JSON.stringify({
+        pricing: { enabled: true, requireAuth: true },
+      }),
+    })
+    queryClient.setQueryData(['pricing'], {
+      success: true,
+      data: [{ model_name: 'model-1', vendor_id: 5 }],
+      vendors: [{ id: 5, name: 'Private provider' }],
+    })
+    await renderHero(
+      'professional',
+      false,
+      true,
+      '/?layout=business&view=platform'
+    )
+    expect(screen.queryByText('Private provider')).toBeNull()
+    expect(screen.getByText('API formats')).toBeVisible()
+  })
+  it('switches local studio previews in place and remembers the text model', async () => {
+    const user = userEvent.setup()
+    await renderHero(
+      'professional',
+      false,
+      true,
+      '/?layout=business&view=studio'
+    )
+    await user.click(screen.getByRole('tab', { name: /Claude/ }))
+    const choose = async (name: string) => {
+      const tab = screen.getByRole('tab', { name })
+      await user.click(tab)
+      expect(tab).toHaveAttribute('aria-selected', 'true')
+    }
+    await choose('Images')
+    expect(screen.getByRole('img', { name: 'Night Train' })).toBeVisible()
+    expect(
+      screen.getByRole('link', { name: 'Models & pricing' })
+    ).toHaveAttribute('href', '/pricing?category=images')
+    await user.click(screen.getByRole('button', { name: 'Copy prompt' }))
+    expect(await navigator.clipboard.readText()).toContain('23:48')
+    await choose('Audio')
+    expect(document.querySelector('audio')).toHaveAttribute(
+      'src',
+      '/audio/night-train-demo.mp3'
+    )
+    await choose('Video')
+    expect(document.querySelector('audio')).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Resume animation' }))
+    expect(
+      screen.getByRole('button', { name: 'Pause animation' })
+    ).toBeVisible()
+    await choose('Text & code')
+    expect(screen.getByRole('tab', { name: /Claude/ })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
+  })
+  it.each(['product', 'brand'])(
+    'copies the active %s example as valid JSON without sending a request',
+    async (view) => {
+      const user = userEvent.setup()
+      await renderHero(
+        'professional',
+        false,
+        true,
+        `/?layout=business&view=${view}&art=flow`
+      )
+      expect(
+        screen.getByRole('link', { name: 'Read the docs' })
+      ).toHaveAttribute('href', '/docs')
+      expect(
+        screen.getByRole('link', { name: 'Models & pricing' })
+      ).toHaveAttribute('href', '/pricing')
+      await user.click(screen.getByRole('tab', { name: /Claude/ }))
+      await user.click(
+        screen.getByRole('button', { name: 'Copy request body' })
+      )
+      expect(JSON.parse(await navigator.clipboard.readText())).toEqual({
+        model: 'claude-sonnet-4-5',
+        messages: [
+          { role: 'user', content: 'Write a tagline for a night train.' },
+        ],
+      })
+    }
+  )
+
+  it.each(['product', 'brand'])(
+    'routes account holders directly to API keys in the %s preview',
+    async (view) => {
+      await renderHero(
+        'professional',
+        true,
+        true,
+        `/?layout=business&view=${view}`
+      )
+      expect(
+        screen.getByRole('link', { name: 'Manage API keys' })
+      ).toHaveAttribute('href', '/keys')
+    }
+  )
+
+  it.each(['flow', 'glass'])(
+    'keeps %s artwork separate from the interactive demo',
+    async (art) => {
+      await renderHero(
+        'professional',
+        false,
+        true,
+        `/?layout=business&art=${art}`
+      )
+      expect(document.querySelector(`[data-art="${art}"]`)).toHaveAttribute(
+        'aria-hidden',
+        'true'
+      )
+      await userEvent.setup().click(screen.getByRole('tab', { name: /Gemini/ }))
+      expect(screen.getByText('gemini-2.5-flash')).toBeVisible()
+    }
+  )
+
+  it('keeps the original business layout available without artwork', async () => {
+    await renderHero('professional', false, true)
+    expect(document.querySelector('[data-art]')).toBeNull()
+  })
+
+  it('updates the local sample when switching providers', async () => {
+    const user = userEvent.setup()
+    await renderHero('professional', false, true)
+    expect(screen.getByText('Local demo')).toBeVisible()
+    expect(screen.getByText('gpt-4o')).toBeVisible()
+    await user.click(screen.getByRole('tab', { name: /Claude/ }))
+    expect(screen.getByText('claude-sonnet-4-5')).toBeVisible()
+    expect(
+      screen.getByText('The last train out. The first light in.')
+    ).toBeVisible()
+    await user.click(screen.getByRole('tab', { name: /Gemini/ }))
+    expect(screen.getByText('gemini-2.5-flash')).toBeVisible()
+    expect(
+      screen.getByRole('link', { name: 'Create account' })
+    ).toHaveAttribute('href', '/sign-up')
+    expect(screen.getByRole('link', { name: /Images/ })).toHaveAttribute(
+      'href',
+      '/pricing?category=images'
+    )
+  })
+
+  it('opens the dashboard for signed-in users', async () => {
+    await renderHero('professional', true, true)
+    expect(screen.getByRole('link', { name: 'Open console' })).toHaveAttribute(
+      'href',
+      '/dashboard'
+    )
   })
 })

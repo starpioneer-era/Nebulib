@@ -21,7 +21,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Dialog } from '@/components/dialog'
 import { Button } from '@/components/ui/button'
-import { formatNumber } from '@/lib/format'
+import { formatQuotaWithCurrency } from '@/lib/currency'
 
 import { formatCreemPrice } from '../../lib/format'
 import type { CreemProduct } from '../../types'
@@ -32,6 +32,7 @@ interface CreemConfirmDialogProps {
   onConfirm: () => void
   product: CreemProduct | null
   processing: boolean
+  preview?: boolean
 }
 
 export function CreemConfirmDialog({
@@ -40,6 +41,7 @@ export function CreemConfirmDialog({
   onConfirm,
   product,
   processing,
+  preview = false,
 }: CreemConfirmDialogProps) {
   const { t } = useTranslation()
 
@@ -50,9 +52,13 @@ export function CreemConfirmDialog({
       open={open}
       onOpenChange={onOpenChange}
       title={t('Confirm Creem Purchase')}
-      description={t('Review your purchase details before proceeding.')}
+      description={
+        preview
+          ? t('Simulation only. No money will be charged.')
+          : t('Check the final amount and currency at checkout.')
+      }
       contentClassName='max-sm:w-[calc(100vw-1.5rem)] sm:max-w-[425px]'
-      footerClassName='grid grid-cols-2 gap-2 sm:flex'
+      footerClassName='grid gap-2 sm:flex'
       contentHeight='auto'
       bodyClassName='space-y-4'
       footer={
@@ -66,12 +72,12 @@ export function CreemConfirmDialog({
           </Button>
           <Button onClick={onConfirm} disabled={processing}>
             {processing && <Loader2 className='mr-2 h-4 w-4 animate-spin' />}
-            {t('Confirm Payment')}
+            {preview ? t('Simulate payment') : t('Continue to checkout')}
           </Button>
         </>
       }
     >
-      <div className='space-y-3 py-3 sm:space-y-4 sm:py-4'>
+      <div className='wallet-review space-y-4'>
         <div className='flex items-center justify-between'>
           <span className='text-muted-foreground'>{t('Product')}</span>
           <span className='font-medium'>{product.name}</span>
@@ -84,7 +90,9 @@ export function CreemConfirmDialog({
         </div>
         <div className='flex items-center justify-between'>
           <span className='text-muted-foreground'>{t('Quota')}</span>
-          <span className='font-medium'>{formatNumber(product.quota)}</span>
+          <span className='font-medium'>
+            {formatQuotaWithCurrency(product.quota, { abbreviate: false })}
+          </span>
         </div>
       </div>
     </Dialog>

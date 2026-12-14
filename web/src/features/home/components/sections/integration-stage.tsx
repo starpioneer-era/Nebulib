@@ -28,7 +28,10 @@ import {
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-export function IntegrationStage(props: { children: ReactNode }) {
+export function IntegrationStage(props: {
+  children: ReactNode
+  sidebar?: ReactNode
+}) {
   const { t } = useTranslation()
   const features = [
     {
@@ -73,29 +76,34 @@ export function IntegrationStage(props: { children: ReactNode }) {
 
   return (
     <div className='integration-stage'>
-      <nav className='integration-features' aria-label={t('Model API access')}>
-        {features.map((feature) => (
-          <Link
-            key={feature.id}
-            to={feature.to}
-            hash={'hash' in feature ? feature.hash : undefined}
-            search={'search' in feature ? feature.search : undefined}
-            className={'integration-feature integration-feature-' + feature.id}
-          >
-            <span className='integration-feature-icon'>
-              <feature.icon aria-hidden='true' />
-            </span>
-            <span className='integration-feature-copy'>
-              <strong>{feature.title}</strong>
-              <span>{feature.hint.replace(/[。.]$/, '')}</span>
-            </span>
-            <ArrowUpRight
-              className='integration-feature-arrow'
-              aria-hidden='true'
-            />
-          </Link>
-        ))}
-      </nav>
+      {props.sidebar ?? (
+        <nav
+          className='integration-features'
+          aria-label={t('Model API access')}
+        >
+          {features.map((feature) => (
+            <Link
+              key={feature.id}
+              to={feature.to}
+              hash={'hash' in feature ? feature.hash : undefined}
+              search={'search' in feature ? feature.search : undefined}
+              className={`integration-feature integration-feature-${feature.id}`}
+            >
+              <span className='integration-feature-icon'>
+                <feature.icon aria-hidden='true' />
+              </span>
+              <span className='integration-feature-copy'>
+                <strong>{feature.title}</strong>
+                <span>{feature.hint.replace(/[。.]$/, '')}</span>
+              </span>
+              <ArrowUpRight
+                className='integration-feature-arrow'
+                aria-hidden='true'
+              />
+            </Link>
+          ))}
+        </nav>
+      )}
       <div className='integration-stage-window'>{props.children}</div>
     </div>
   )

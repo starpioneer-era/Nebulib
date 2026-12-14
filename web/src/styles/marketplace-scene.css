@@ -96,20 +96,6 @@ For commercial licensing, please contact support@quantumnous.com
   margin: clamp(30px, 4vw, 60px) auto 0;
   padding: 0 2% 26px;
 }
-.marketplace-orbit::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 50% -5% 0;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, #fff 12%, #e1edfc 63%, #bed7ee 76%);
-  box-shadow:
-    inset 0 -3px 2px #fff,
-    0 2px 0 #9bbdd8,
-    0 4px 0 #8fe2fa,
-    0 8px 0 #c2ced9,
-    0 20px 23px -12px #91afd0;
-}
 .marketplace-category {
   position: relative;
   display: flex;
@@ -122,7 +108,7 @@ For commercial licensing, please contact support@quantumnous.com
 }
 .marketplace-sculpture {
   display: block;
-  width: min(100%, 248px);
+  width: min(78%, 164px);
   height: auto;
   aspect-ratio: 1;
   mix-blend-mode: multiply;
@@ -134,12 +120,8 @@ For commercial licensing, please contact support@quantumnous.com
   padding: 12px 32px 13px 16px;
   border: 1px solid #b9cfe2;
   border-radius: 10px;
-  background: linear-gradient(150deg, #fff, #e8f4fc 66%, #d9e8f3);
-  box-shadow:
-    inset 0 2px 1px white,
-    0 2px 0 #e1eff6,
-    0 4px 0 #91aabc,
-    0 10px 16px -10px #5c7fa1;
+  background: #ffffffdb;
+  box-shadow: 0 4px 12px #213b5910;
 }
 .marketplace-plaque strong,
 .marketplace-plaque span {
@@ -176,11 +158,6 @@ For commercial licensing, please contact support@quantumnous.com
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 12px;
     padding-inline: 0;
-  }
-  .marketplace-orbit::before {
-    inset: 12% -12% 0;
-    background: radial-gradient(ellipse, #d6eafa, transparent 71%);
-    box-shadow: none;
   }
   .marketplace-plaque {
     flex: 1;
@@ -321,7 +298,7 @@ html:root[data-site-style='professional'] .marketplace-contour {
 }
 
 html[data-carbon] .marketplace-category {
-  --contour-rest: 1;
+  --contour-rest: 0.2;
 }
 
 .marketplace-category {

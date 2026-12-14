@@ -17,9 +17,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import type { StatusBadgeProps } from '@/components/status-badge'
+import { formatQuotaWithCurrency, formatCurrencyFromUSD } from '@/lib/currency'
 import { formatTimestampToDate } from '@/lib/format'
 
-import type { TopupStatus } from '../types'
+import type { TopupStatus, TopupRecord } from '../types'
 
 // ============================================================================
 // Billing Utility Functions
@@ -42,6 +43,7 @@ export const STATUS_CONFIG: Record<TopupStatus, StatusConfig> = {
     variant: 'warning',
     label: 'Pending',
   },
+  failed: { variant: 'danger', label: 'Failed' },
   expired: {
     variant: 'danger',
     label: 'Expired',
@@ -52,7 +54,9 @@ export const STATUS_CONFIG: Record<TopupStatus, StatusConfig> = {
  * Get status badge configuration
  */
 export function getStatusConfig(status: TopupStatus): StatusConfig {
-  return STATUS_CONFIG[status] || STATUS_CONFIG.pending
+  return Object.hasOwn(STATUS_CONFIG, status)
+    ? STATUS_CONFIG[status]
+    : { variant: 'neutral', label: 'Unknown' }
 }
 
 /**
@@ -60,6 +64,7 @@ export function getStatusConfig(status: TopupStatus): StatusConfig {
  */
 export const PAYMENT_METHOD_NAMES: Record<string, string> = {
   stripe: 'Stripe',
+  creem: 'Creem',
   alipay: 'Alipay',
   wxpay: 'WeChat Pay',
   waffo: 'Waffo',
@@ -81,4 +86,15 @@ export function getPaymentMethodName(
  */
 export function formatTimestamp(timestamp: number): string {
   return formatTimestampToDate(timestamp)
+}
+
+// Creem stores raw quota, while standard top-ups are in account units.
+export function formatOrderAmount(record: TopupRecord) {
+  return record.payment_method === 'creem'
+    ? formatQuotaWithCurrency(record.amount, { abbreviate: false })
+    : formatCurrencyFromUSD(record.amount, {
+        digitsLarge: 2,
+        digitsSmall: 2,
+        abbreviate: false,
+      })
 }

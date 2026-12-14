@@ -1,0 +1,243 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+.wallet-center.wallet-ui-trial .wallet-page-content {
+  max-width: 1140px;
+  gap: 20px;
+}
+.wallet-center.wallet-ui-trial .wallet-overview {
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 12px 0 4px;
+}
+.wallet-center.wallet-ui-trial .wallet-kicker {
+  display: none;
+}
+.wallet-center.wallet-ui-trial .wallet-overview h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -0.035em;
+}
+.wallet-center .wallet-overview .wallet-overview-description {
+  margin-top: 8px;
+  line-height: 1.6;
+}
+.wallet-center .wallet-history-trigger {
+  height: 40px;
+  padding-inline: 18px;
+}
+.wallet-notice {
+  background: color-mix(in srgb, var(--primary) 6%, var(--card));
+  color: var(--foreground);
+  border: 1px solid color-mix(in srgb, var(--primary) 16%, var(--border));
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+:root .wallet-ui-trial.wallet-center .wallet-stats .wallet-stat {
+  border-radius: 16px;
+  padding: clamp(16px, 2vw, 24px);
+}
+:root
+  .wallet-ui-trial.wallet-center
+  .wallet-stats
+  .wallet-stat[data-emphasis='balance'] {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-color: transparent;
+  background: linear-gradient(117deg, #143eaa, #2364ec 72%, #388cff);
+  color: white;
+}
+.wallet-center .wallet-stat[data-emphasis]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    ellipse 75% 100% at 105% 115%,
+    transparent 0 11px,
+    #cbeaff42 12px,
+    transparent 13px
+  );
+  mask-image: linear-gradient(110deg, transparent 35%, black);
+}
+:root
+  .wallet-ui-trial.wallet-center
+  .wallet-stat[data-emphasis='balance']
+  :is(dt, dd, svg, span) {
+  color: white;
+}
+.wallet-center .wallet-stat[data-emphasis] dt > span:first-child {
+  background: #ffffff24;
+}
+.wallet-center .wallet-stats .wallet-stat-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.wallet-center .wallet-stats .wallet-stat-description {
+  font-size: 12px;
+  opacity: 0.87;
+}
+.wallet-center .wallet-stats .wallet-stat-value {
+  margin-top: 12px;
+}
+:root .wallet-center.wallet-ui-trial .wallet-recharge-card[data-slot='card'] {
+  border-radius: 16px;
+  box-shadow: 0 6px 24px #253f7b07;
+}
+:root
+  .wallet-center.wallet-ui-trial
+  .wallet-recharge-card
+  :is(.wallet-payment-option, .wallet-amount-option) {
+  min-height: 52px;
+  border-radius: 10px;
+}
+:root
+  .wallet-center.wallet-ui-trial
+  .wallet-recharge-card
+  .wallet-amount-option[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--primary);
+  background: color-mix(in srgb, var(--primary) 6%, var(--card));
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.wallet-center .wallet-quote > div {
+  min-height: 42px;
+}
+.wallet-review,
+.wallet-receipt dl {
+  background: color-mix(in srgb, var(--primary) 4%, var(--card));
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.wallet-review > div {
+  gap: 12px;
+}
+.wallet-review > div > span:last-child {
+  text-align: right;
+}
+.wallet-receipt {
+  margin: clamp(28px, 8vh, 96px) auto;
+  width: min(100% - 24px, 500px);
+  padding: clamp(20px, 4vw, 36px);
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 12px 54px #183e7910;
+}
+.wallet-seal {
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: var(--primary);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.wallet-seal[data-state='success'] {
+  color: #129763;
+}
+.wallet-seal:is([data-state='failed'], [data-state='error']) {
+  color: var(--destructive);
+}
+.wallet-receipt h1 {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+.wallet-receipt p,
+.wallet-receipt dt {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.wallet-receipt dl {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0;
+  text-align: left;
+  font-size: 14px;
+}
+.wallet-receipt dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.wallet-receipt dt {
+  flex-shrink: 0;
+}
+.wallet-receipt dd {
+  text-align: right;
+  font-weight: 550;
+}
+@media (max-width: 600px) {
+  .wallet-center.wallet-ui-trial .wallet-overview {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 10px;
+  }
+  .wallet-center.wallet-ui-trial .wallet-quote {
+    grid-template-columns: 1fr;
+  }
+  .wallet-center .wallet-stats .wallet-stat-label {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .wallet-center .wallet-stats .wallet-stat-description {
+    display: none;
+  }
+  .wallet-center .wallet-stats .wallet-stat-value {
+    font-size: 22px;
+  }
+  .wallet-center .wallet-stats [data-emphasis] .wallet-stat-value {
+    font-size: 30px;
+  }
+}
+
+:root
+  .wallet-center.wallet-ui-trial
+  .wallet-stats
+  .wallet-stat[data-emphasis='balance']
+  .wallet-stat-value {
+  color: white !important;
+}
+:root
+  .wallet-center.wallet-ui-trial
+  .wallet-recharge-card
+  .wallet-amount-option {
+  height: auto;
+  min-height: 82px;
+  gap: 4px;
+  overflow-wrap: anywhere;
+  padding: 12px 16px;
+}
+.wallet-center .wallet-amount-option > div:last-child {
+  margin-top: 0;
+}
+.wallet-center .wallet-payment-option {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

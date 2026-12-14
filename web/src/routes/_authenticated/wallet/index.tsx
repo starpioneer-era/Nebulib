@@ -20,8 +20,10 @@ import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
 import { Wallet } from '@/features/wallet'
+import { OrderResult } from '@/features/wallet/order-result'
 
 const walletSearchSchema = z.object({
+  order: z.string().min(1).max(255).optional(),
   show_history: z.boolean().optional(),
 })
 
@@ -31,6 +33,22 @@ export const Route = createFileRoute('/_authenticated/wallet/')({
 })
 
 function RouteComponent() {
-  const { show_history } = Route.useSearch()
-  return <Wallet initialShowHistory={show_history} />
+  const navigate = Route.useNavigate()
+  const { show_history, order } = Route.useSearch()
+  if (order) {
+    return (
+      <OrderResult
+        key={order}
+        order={order}
+        onBack={() => navigate({ search: {} })}
+      />
+    )
+  }
+  return (
+    <Wallet
+      initialShowHistory={show_history}
+      onHistoryClosed={() => navigate({ replace: true, search: {} })}
+      onViewOrder={(id) => navigate({ search: { order: id } })}
+    />
+  )
 }

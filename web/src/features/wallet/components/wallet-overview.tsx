@@ -1,3 +1,6 @@
+import { History, WalletCards } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+
 /*
 Copyright (C) 2023-2026 QuantumNous
 
@@ -16,10 +19,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { WalletCards } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui/button'
 
-export function WalletOverview() {
+export function WalletOverview({
+  onOpenBilling,
+}: {
+  onOpenBilling?: () => void
+}) {
   const { t } = useTranslation()
   const steps = [
     {
@@ -53,22 +59,33 @@ export function WalletOverview() {
           )}
         </p>
       </div>
-      <div className='wallet-guide'>
-        <p className='wallet-guide-title'>{t('Before you add funds')}</p>
-        <ol>
-          {steps.map((step, index) => (
-            <li key={step.title}>
-              <span className='wallet-guide-number' aria-hidden='true'>
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <div>
-                <h2>{step.title}</h2>
-                <p>{step.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
+      {onOpenBilling ? (
+        <Button
+          variant='outline'
+          className='wallet-history-trigger'
+          onClick={onOpenBilling}
+        >
+          <History />
+          {t('Top-up history')}
+        </Button>
+      ) : (
+        <div className='wallet-guide'>
+          <p className='wallet-guide-title'>{t('Before you add funds')}</p>
+          <ol>
+            {steps.map((step, index) => (
+              <li key={step.title}>
+                <span className='wallet-guide-number' aria-hidden='true'>
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h2>{step.title}</h2>
+                  <p>{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
     </section>
   )
 }

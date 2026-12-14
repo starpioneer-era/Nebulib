@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { readFileSync } from 'node:fs'
+
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import {
   createMemoryHistory,
@@ -101,6 +103,14 @@ describe('gateway address for Quickstart', () => {
       'http://localhost:3000/v1'
     )
   })
+})
+
+it('keeps the platform quickstart steps in one column even when tablet styles would split them into three', () => {
+  const css = readFileSync('src/styles/platform-home.css', 'utf8')
+  const steps = css.match(
+    /#get-connected\s*\{[\s\S]*?\.integration-steps\s*\{([^}]*)\}/
+  )?.[1]
+  expect(steps).toMatch(/grid-template-columns:\s*minmax\(0,\s*1fr\)/)
 })
 
 describe('Quickstart examples', () => {

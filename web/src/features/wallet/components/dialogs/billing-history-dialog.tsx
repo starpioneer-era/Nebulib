@@ -16,7 +16,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Search, Copy, Check, ChevronLeft, ChevronRight } from 'lucide-react'
+import {
+  RefreshCw,
+  Search,
+  Copy,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -45,25 +52,37 @@ import {
 } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
-import { formatCurrencyFromUSD } from '@/lib/currency'
 import { formatNumber } from '@/lib/format'
 
 import { useBillingHistory } from '../../hooks/use-billing-history'
 import {
+  formatOrderAmount,
   getStatusConfig,
   getPaymentMethodName,
   formatTimestamp,
 } from '../../lib/billing'
+import type { TopupRecord } from '../../types'
 
 interface BillingHistoryDialogProps {
+  userId?: number
+  onSelect?: (record: TopupRecord) => void
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
-export function BillingHistoryDialog({
+export function BillingHistoryDialog(props: BillingHistoryDialogProps) {
+  const history = useBillingHistory()
+  return <BillingHistoryView {...props} history={history} />
+}
+export function BillingHistoryView({
+  history,
+  onSelect,
+  userId,
   open,
   onOpenChange,
-}: BillingHistoryDialogProps) {
+}: BillingHistoryDialogProps & {
+  history: ReturnType<typeof useBillingHistory>
+}) {
   const { t } = useTranslation()
   const {
     records,
@@ -78,7 +97,8 @@ export function BillingHistoryDialog({
     handlePageSizeChange,
     handleSearch,
     handleCompleteOrder,
-  } = useBillingHistory()
+    refresh,
+  } = history
 
   const [confirmTradeNo, setConfirmTradeNo] = useState<string | null>(null)
   const { copyToClipboard, copiedText } = useCopyToClipboard({ notify: false })
@@ -99,7 +119,7 @@ export function BillingHistoryDialog({
       <Dialog
         open={open}
         onOpenChange={onOpenChange}
-        title={t('Billing History')}
+        title={t('Top-up history')}
         description={t(
           'View your topup transaction records and payment history'
         )}
@@ -110,9 +130,10 @@ export function BillingHistoryDialog({
         <div className='min-h-0 space-y-3'>
           {/* Search and Filter Bar */}
           <div className='flex items-center gap-2'>
-            <div className='relative flex-1'>
+            <div className='relative min-w-0 flex-1'>
               <Search className='text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2' />
               <Input
+                aria-label={t('Order number')}
                 placeholder={t('Search by order number...')}
                 value={keyword}
                 onChange={(e) => handleSearch(e.target.value)}
@@ -131,7 +152,10 @@ export function BillingHistoryDialog({
                 value !== null && handlePageSizeChange(Number.parseInt(value))
               }
             >
-              <SelectTrigger className='h-9 w-[92px] sm:w-32'>
+              <SelectTrigger
+                aria-label={t('Rows per page')}
+                className='h-9 w-[92px] sm:w-32'
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent alignItemWithTrigger={false}>
@@ -143,6 +167,15 @@ export function BillingHistoryDialog({
                 </SelectGroup>
               </SelectContent>
             </Select>
+            <Button
+              size='icon'
+              variant='outline'
+              aria-label={t('Refresh')}
+              disabled={loading}
+              onClick={() => void refresh()}
+            >
+              <RefreshCw />
+            </Button>
           </div>
 
           {/* Records List */}
@@ -195,7 +228,7 @@ export function BillingHistoryDialog({
                     >
                       {/* Header Row */}
                       <div className='flex items-start justify-between gap-2'>
-                        <div className='flex-1 space-y-1'>
+                        <div className='min-w-0 flex-1 space-y-1'>
                           <div className='flex min-w-0 items-center gap-2'>
                             <code className='text-foreground truncate font-mono text-sm'>
                               {record.trade_no}
@@ -203,7 +236,8 @@ export function BillingHistoryDialog({
                             <Button
                               variant='ghost'
                               size='sm'
-                              className='h-5 w-5 p-0'
+                              aria-label={t('Copy order number')}
+                              className='h-7 w-7 shrink-0 p-0'
                               onClick={() => copyToClipboard(record.trade_no)}
                             >
                               {copiedText === record.trade_no ? (
@@ -248,20 +282,25 @@ export function BillingHistoryDialog({
                             {t('Amount')}
                           </Label>
                           <div className='text-sm font-semibold'>
-                            {formatCurrencyFromUSD(record.amount, {
-                              digitsLarge: 2,
-                              digitsSmall: 2,
-                              abbreviate: false,
-                            })}
+                            {formatOrderAmount(record)}
                           </div>
                         </div>
-                        <div className='space-y-1'>
-                          <Label className='text-muted-foreground text-xs'>
-                            {t('Payment')}
-                          </Label>
-                          <div className='text-sm font-semibold text-red-600'>
-                            {formatNumber(record.money)}
-                          </div>
+                        <div className='col-span-2 flex items-end justify-between gap-2 sm:col-span-1 sm:justify-end'>
+                          {record.payment_method !== 'stripe' && (
+                            <span className='text-muted-foreground text-xs'>
+                              {t('Payment')} · {formatNumber(record.money)}
+                            </span>
+                          )}
+                          {onSelect &&
+                            (!isAdmin || record.user_id === userId) && (
+                              <Button
+                                size='sm'
+                                variant='outline'
+                                onClick={() => onSelect(record)}
+                              >
+                                {t('View order')}
+                              </Button>
+                            )}
                         </div>
                       </div>
 
@@ -297,6 +336,7 @@ export function BillingHistoryDialog({
                   variant='outline'
                   size='sm'
                   onClick={() => handlePageChange(page - 1)}
+                  aria-label={t('Previous page')}
                   disabled={page <= 1}
                   className='h-8 w-8 p-0'
                 >
@@ -311,6 +351,7 @@ export function BillingHistoryDialog({
                   variant='outline'
                   size='sm'
                   onClick={() => handlePageChange(page + 1)}
+                  aria-label={t('Next page')}
                   disabled={page >= totalPages}
                   className='h-8 w-8 p-0'
                 >

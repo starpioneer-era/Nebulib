@@ -1,3 +1,4 @@
+import { createFileRoute, useLocation } from '@tanstack/react-router'
 /*
 Copyright (C) 2023-2026 QuantumNous
 
@@ -16,10 +17,28 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { createFileRoute } from '@tanstack/react-router'
+import { lazy, Suspense } from 'react'
 
 import { Home } from '@/features/home'
 
 export const Route = createFileRoute('/')({
-  component: Home,
+  component: Landing,
 })
+
+const WalletPreview = import.meta.env.DEV
+  ? lazy(() => import('@/features/wallet/wallet-preview'))
+  : null
+function Landing() {
+  const preview = useLocation({ select: (location) => location.searchStr })
+  if (
+    WalletPreview &&
+    new URLSearchParams(preview).get('preview') === 'wallet'
+  ) {
+    return (
+      <Suspense fallback={null}>
+        <WalletPreview />
+      </Suspense>
+    )
+  }
+  return <Home />
+}
