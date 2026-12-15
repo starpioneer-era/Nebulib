@@ -23,6 +23,7 @@ import { Wallet } from '@/features/wallet'
 import { OrderResult } from '@/features/wallet/order-result'
 
 const walletSearchSchema = z.object({
+  checkout: z.literal('cancelled').optional().catch(undefined),
   order: z.string().min(1).max(255).optional(),
   show_history: z.boolean().optional(),
 })
@@ -34,12 +35,16 @@ export const Route = createFileRoute('/_authenticated/wallet/')({
 
 function RouteComponent() {
   const navigate = Route.useNavigate()
-  const { show_history, order } = Route.useSearch()
+  const { show_history, order, checkout } = Route.useSearch()
   if (order) {
     return (
       <OrderResult
         key={order}
         order={order}
+        cancelled={checkout === 'cancelled'}
+        onHistory={() =>
+          navigate({ replace: true, search: { show_history: true } })
+        }
         onBack={() => navigate({ search: {} })}
       />
     )

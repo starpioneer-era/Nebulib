@@ -1,5 +1,13 @@
 {
   "translation": {
+    "View order history": "查看充值记录",
+    "Automatic checks have stopped. Refresh or check your order history later.": "自动查询已结束，你可以手动刷新，或稍后查看充值记录",
+    "Checking every 5 seconds for up to 30 seconds.": "每 5 秒自动查询一次，持续约 30 秒",
+    "You left checkout": "你已退出收银台",
+    "Checkout link unavailable. Check your order history before trying again.": "暂时无法打开收银台，请先查看充值记录，避免重复付款",
+    "Simulate confirmation": "模拟到账",
+    "Simulate failure": "模拟支付失败",
+    "Simulate leaving checkout": "模拟退出收银台",
     "1 model": "1 个模型",
     "Can I try a model without writing code?": "不写代码也能试用模型吗？",
     "Open the playground, choose a model and enter a prompt. Check the model price before sending a request.": "在游乐场选择模型，输入提示词就能试用。发送请求前，请先确认模型价格。",

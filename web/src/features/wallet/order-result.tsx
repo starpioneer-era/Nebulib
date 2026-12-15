@@ -20,6 +20,7 @@ import { ArrowLeft, Check, Clock3, CircleAlert, RefreshCw } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { CopyButton } from '@/components/copy-button'
 import { Button } from '@/components/ui/button'
 
 import { getUserBillingHistory, isApiSuccess } from './api'
@@ -35,37 +36,61 @@ import '@/styles/wallet-center.css'
 
 interface Navigation {
   onBack: () => void
+  onHistory?: () => void
+  cancelled?: boolean
 }
-export function OrderResult({ order, onBack }: Navigation & { order: string }) {
+const maxChecks = 6
+export function OrderResult({
+  order,
+  onBack,
+  onHistory,
+  cancelled,
+}: Navigation & { order: string }) {
   const [attempt, setAttempt] = useState(0)
   const [result, setResult] = useState<
     TopupRecord | 'loading' | 'missing' | 'error'
   >('loading')
+  const [paused, setPaused] = useState(false)
   useEffect(() => {
     let active = true
+    let timer: ReturnType<typeof setTimeout> | undefined
     setResult('loading')
-    getUserBillingHistory(1, 10, order)
-      .then((response) => {
+    setPaused(false)
+    async function check(remaining: number) {
+      try {
+        const response = await getUserBillingHistory(1, 10, order)
         if (!active) return
         if (!isApiSuccess(response) || !response.data) {
           setResult('error')
           return
         }
-        setResult(
-          response.data.items.find((item) => item.trade_no === order) ??
-            'missing'
+        // Search may return partial matches. Only the server's exact record is authoritative.
+        const record = response.data.items.find(
+          (item) => item.trade_no === order
         )
-      })
-      .catch(() => {
+        setResult(record ?? 'missing')
+        if (record?.status !== 'pending' || cancelled) return
+        if (remaining === 0) {
+          setPaused(true)
+          return
+        }
+        timer = setTimeout(() => void check(remaining - 1), 5000)
+      } catch {
         if (active) setResult('error')
-      })
+      }
+    }
+    void check(maxChecks)
     return () => {
       active = false
+      clearTimeout(timer)
     }
-  }, [order, attempt])
+  }, [order, attempt, cancelled])
   return (
     <OrderReceipt
       result={result}
+      onHistory={onHistory}
+      cancelled={cancelled}
+      paused={paused}
       onBack={onBack}
       onRefresh={() => setAttempt((n) => n + 1)}
     />
@@ -75,7 +100,11 @@ export function OrderReceipt({
   result,
   onBack,
   onRefresh,
+  onHistory,
+  cancelled,
+  paused,
 }: Navigation & {
+  paused?: boolean
   result: TopupRecord | 'loading' | 'missing' | 'error'
   onRefresh?: () => void
 }) {
@@ -90,6 +119,7 @@ export function OrderReceipt({
     : t('Unable to load order')
   if (state === 'success') title = t('Top-up successful')
   if (state === 'pending') title = t('Awaiting payment confirmation')
+  if (state === 'pending' && cancelled) title = t('You left checkout')
   if (state === 'loading') title = t('Loading...')
   if (state === 'missing') title = t('Order not found')
   return (
@@ -100,6 +130,15 @@ export function OrderReceipt({
       <h1>{title}</h1>
       {state === 'pending' && (
         <p>{t('Already paid? Wait for confirmation before trying again.')}</p>
+      )}
+      {state === 'pending' && !cancelled && onRefresh && (
+        <p>
+          {paused
+            ? t(
+                'Automatic checks have stopped. Refresh or check your order history later.'
+              )
+            : t('Checking every 5 seconds for up to 30 seconds.')}
+        </p>
       )}
       {record && (
         <dl>
@@ -113,7 +152,16 @@ export function OrderReceipt({
           </div>
           <div>
             <dt>{t('Order number')}</dt>
-            <dd>{record.trade_no}</dd>
+            <dd className='flex min-w-0 items-center gap-1'>
+              <span className='min-w-0 font-mono text-xs [overflow-wrap:anywhere]'>
+                {record.trade_no}
+              </span>
+              <CopyButton
+                value={record.trade_no}
+                aria-label={t('Copy order number')}
+                className='size-8'
+              />
+            </dd>
           </div>
           <div>
             <dt>{t('Created at')}</dt>
@@ -132,6 +180,11 @@ export function OrderReceipt({
           <ArrowLeft />
           {t('Back to wallet')}
         </Button>
+        {onHistory && (
+          <Button variant='outline' onClick={onHistory}>
+            {t('View order history')}
+          </Button>
+        )}
         {onRefresh && state !== 'success' && (
           <Button
             variant='outline'

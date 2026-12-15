@@ -65,6 +65,7 @@ export default function WalletPreview() {
     null
   )
   const [order, setOrder] = useState<TopupRecord | null>(null)
+  const [exitedOrder, setExitedOrder] = useState<string>()
   const [records, setRecords] = useState(() => [
     sample(4, 'pending', 10),
     sample(3, 'success', 50),
@@ -85,12 +86,34 @@ export default function WalletPreview() {
     productId: 'demo',
   }
   const close = () => setDialog(null)
-  function finish(pack?: CreemProduct) {
-    const next = sample(records.length + 1, 'success', amount, pack)
+  function openHistory() {
+    setOrder(null)
+    search('')
+    setPage(1)
+    setDialog('history')
+  }
+  function start(pack?: CreemProduct) {
+    const next = sample(records.length + 1, 'pending', amount, pack)
     setRecords([next, ...records])
     setOrder(next)
-    setBalance((value) => value + (pack ? pack.quota / unit : amount))
     close()
+  }
+  function resolveOrder(status: 'success' | 'failed') {
+    if (order?.status !== 'pending') return
+    const next = {
+      ...order,
+      status,
+      complete_time: Math.floor(Date.now() / 1000),
+    }
+    setRecords(records.map((r) => (r.id === next.id ? next : r)))
+    setOrder(next)
+    if (status === 'success') {
+      setBalance(
+        (value) =>
+          value +
+          (next.payment_method === 'creem' ? next.amount / unit : next.amount)
+      )
+    }
   }
   return (
     <div className='site-design-surface wallet-ui-trial wallet-center px-4 pb-12'>
@@ -108,16 +131,40 @@ export default function WalletPreview() {
           </Button>
         </div>
         {order ? (
-          <OrderReceipt result={order} onBack={() => setOrder(null)} />
+          <>
+            <OrderReceipt
+              result={order}
+              cancelled={exitedOrder === order.trade_no}
+              onHistory={openHistory}
+              onBack={() => setOrder(null)}
+            />
+            {order.status === 'pending' && (
+              <div className='wallet-notice mx-auto flex flex-wrap items-center justify-center gap-2'>
+                <Button size='sm' onClick={() => resolveOrder('success')}>
+                  {t('Simulate confirmation')}
+                </Button>
+                <Button
+                  size='sm'
+                  variant='outline'
+                  onClick={() => resolveOrder('failed')}
+                >
+                  {t('Simulate failure')}
+                </Button>
+                {exitedOrder !== order.trade_no && (
+                  <Button
+                    size='sm'
+                    variant='ghost'
+                    onClick={() => setExitedOrder(order.trade_no)}
+                  >
+                    {t('Simulate leaving checkout')}
+                  </Button>
+                )}
+              </div>
+            )}
+          </>
         ) : (
           <>
-            <WalletOverview
-              onOpenBilling={() => {
-                search('')
-                setPage(1)
-                setDialog('history')
-              }}
-            />
+            <WalletOverview onOpenBilling={openHistory} />
             <WalletStatsCard
               loading={false}
               user={{
@@ -173,7 +220,7 @@ export default function WalletPreview() {
               preview
               open={dialog === 'stripe'}
               onOpenChange={close}
-              onConfirm={() => finish()}
+              onConfirm={() => start()}
               topupAmount={amount}
               paymentAmount={amount}
               paymentMethod={stripe}
@@ -184,7 +231,7 @@ export default function WalletPreview() {
               preview
               open={dialog === 'creem'}
               onOpenChange={close}
-              onConfirm={() => finish(product)}
+              onConfirm={() => start(product)}
               product={product}
               processing={false}
             />

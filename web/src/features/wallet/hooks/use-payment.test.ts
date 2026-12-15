@@ -16,10 +16,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { describe, expect, test } from 'vitest'
+import { act, renderHook } from '@testing-library/react'
+import { describe, expect, test, vi } from 'vitest'
 
+import { calculateStripeAmount, requestStripePayment } from '../api'
 import { PAYMENT_TYPES } from '../constants'
-import { requestPaymentAmount } from './use-payment'
+import { requestPaymentAmount, usePayment } from './use-payment'
 
 describe('payment amount routing', () => {
   test('uses the dedicated Waffo amount calculator', async () => {
@@ -46,4 +48,50 @@ describe('payment amount routing', () => {
     expect(amount).toBe(18.75)
     expect(calls).toEqual(['waffo:120'])
   })
+})
+
+vi.mock('../api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../api')>()),
+  calculateStripeAmount: vi.fn(),
+  requestStripePayment: vi.fn(),
+}))
+
+test('keeps the most recent Stripe quote when responses arrive out of order', async () => {
+  let release!: () => void
+  const slow = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  vi.mocked(calculateStripeAmount)
+    .mockReturnValueOnce(
+      slow.then(() => ({ message: 'success', data: '5.00' }))
+    )
+    .mockResolvedValueOnce({ message: 'success', data: '25.00' })
+  const { result } = renderHook(() => usePayment())
+  await act(async () => {
+    const previous = result.current.calculatePaymentAmount(5, 'stripe')
+    await result.current.calculatePaymentAmount(25, 'stripe')
+    release()
+    await previous
+  })
+  expect(result.current.amount).toBe(25)
+  expect(result.current.calculating).toBe(false)
+})
+
+test('requests an order receipt once on double submit and rejects a non-HTTPS checkout link', async () => {
+  const request = vi.mocked(requestStripePayment).mockResolvedValueOnce({
+    message: 'success',
+    data: { pay_link: 'http://checkout.invalid/session' },
+  })
+  const { result } = renderHook(() => usePayment())
+  await act(async () => {
+    const start = result.current.processPayment(10, 'stripe')
+    expect(await result.current.processPayment(10, 'stripe')).toBe(false)
+    expect(await start).toBe(false)
+  })
+  expect(request).toHaveBeenCalledExactlyOnceWith({
+    amount: 10,
+    payment_method: 'stripe',
+    return_to_order: true,
+  })
+  expect(result.current.processing).toBe(false)
 })

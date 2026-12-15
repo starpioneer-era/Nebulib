@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import i18next from 'i18next'
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useRef } from 'react'
 import { toast } from 'sonner'
 
 import { handleServerError } from '@/lib/handle-server-error'
@@ -86,22 +86,26 @@ export function usePayment() {
   const [calculating, setCalculating] = useState(false)
   const [processing, setProcessing] = useState(false)
 
+  const latestQuote = useRef(0)
+  const submitting = useRef(false)
   // Calculate payment amount
   const calculatePaymentAmount = useCallback(
     async (topupAmount: number, paymentType: string) => {
+      const quote = ++latestQuote.current
       try {
         setCalculating(true)
         const calculatedAmount = await requestPaymentAmount(
           topupAmount,
           paymentType
         )
+        if (quote !== latestQuote.current) return 0
         setAmount(calculatedAmount)
         return calculatedAmount
       } catch {
-        setAmount(0)
+        if (quote === latestQuote.current) setAmount(0)
         return 0
       } finally {
-        setCalculating(false)
+        if (quote === latestQuote.current) setCalculating(false)
       }
     },
     []
@@ -110,6 +114,8 @@ export function usePayment() {
   // Process payment
   const processPayment = useCallback(
     async (topupAmount: number, paymentType: string) => {
+      if (submitting.current) return false
+      submitting.current = true
       try {
         setProcessing(true)
 
@@ -120,6 +126,7 @@ export function usePayment() {
           ? await requestStripePayment({
               amount,
               payment_method: 'stripe',
+              return_to_order: true,
             })
           : await requestPayment({
               amount,
@@ -132,8 +139,21 @@ export function usePayment() {
         }
 
         // Handle Stripe payment
-        if (isStripe && response.data?.pay_link) {
-          window.open(response.data.pay_link as string, '_blank')
+        if (isStripe) {
+          const link = response.data?.pay_link
+          if (
+            typeof link !== 'string' ||
+            !URL.canParse(link) ||
+            new URL(link).protocol !== 'https:'
+          ) {
+            toast.error(
+              i18next.t(
+                'Checkout link unavailable. Check your order history before trying again.'
+              )
+            )
+            return false
+          }
+          window.location.assign(link)
           toast.success(i18next.t('Redirecting to payment page...'))
           return true
         }
@@ -153,6 +173,7 @@ export function usePayment() {
         handleServerError(error, i18next.t('Payment request failed'))
         return false
       } finally {
+        submitting.current = false
         setProcessing(false)
       }
     },

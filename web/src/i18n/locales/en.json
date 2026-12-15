@@ -1,5 +1,13 @@
 {
   "translation": {
+    "View order history": "View order history",
+    "Automatic checks have stopped. Refresh or check your order history later.": "Automatic checks have stopped. Refresh or check your order history later.",
+    "Checking every 5 seconds for up to 30 seconds.": "Checking every 5 seconds for up to 30 seconds.",
+    "You left checkout": "You left checkout",
+    "Checkout link unavailable. Check your order history before trying again.": "Checkout link unavailable. Check your order history before trying again.",
+    "Simulate confirmation": "Simulate confirmation",
+    "Simulate failure": "Simulate failure",
+    "Simulate leaving checkout": "Simulate leaving checkout",
     "1 model": "1 model",
     "Can I try a model without writing code?": "Can I try a model without writing code?",
     "Open the playground, choose a model and enter a prompt. Check the model price before sending a request.": "Open the playground, choose a model and enter a prompt. Check the model price before sending a request.",
