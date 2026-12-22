@@ -66,6 +66,7 @@ import type { TopupRecord } from '../../types'
 interface BillingHistoryDialogProps {
   userId?: number
   onSelect?: (record: TopupRecord) => void
+  filters?: React.ReactNode
   open: boolean
   onOpenChange: (open: boolean) => void
 }
@@ -76,6 +77,7 @@ export function BillingHistoryDialog(props: BillingHistoryDialogProps) {
 }
 export function BillingHistoryView({
   history,
+  filters,
   onSelect,
   userId,
   open,
@@ -128,6 +130,7 @@ export function BillingHistoryView({
         bodyClassName='space-y-3'
       >
         <div className='min-h-0 space-y-3'>
+          {filters}
           {/* Search and Filter Bar */}
           <div className='flex items-center gap-2'>
             <div className='relative min-w-0 flex-1'>

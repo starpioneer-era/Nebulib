@@ -446,10 +446,12 @@ describe('homepage exploration', () => {
   it('opens and closes the credit subscription FAQ with the keyboard', async () => {
     const user = userEvent.setup()
     render(<HomeFAQ />)
+    const first = screen.getByRole('button', {
+      name: 'Can I try a model without writing code?',
+    })
+    expect(first).toHaveAttribute('aria-expanded', 'true')
     expect(
-      screen.getByRole('button', {
-        name: 'Can I try a model without writing code?',
-      })
+      screen.getByText(/^Open the playground, choose a model/)
     ).toBeVisible()
     const question = screen.getByRole('button', {
       name: 'Do credits include AI app subscriptions?',
@@ -460,9 +462,12 @@ describe('homepage exploration', () => {
     expect(screen.queryByText(answer)).not.toBeInTheDocument()
 
     await user.tab()
+    expect(first).toHaveFocus()
+    await user.tab()
     expect(question).toHaveFocus()
     await user.keyboard('{Enter}')
 
+    expect(first).toHaveAttribute('aria-expanded', 'false')
     expect(question).toHaveAttribute('aria-expanded', 'true')
     expect(await screen.findByText(answer)).toBeVisible()
 

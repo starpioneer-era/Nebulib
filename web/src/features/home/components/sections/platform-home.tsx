@@ -44,6 +44,7 @@ import { getModuleAccessFromStatus } from '@/lib/nav-modules'
 import { useSystemConfigStore } from '@/stores/system-config-store'
 
 import { Spectrum } from './brand-art'
+import { RatePreview } from './platform-costs'
 import {
   ModelDirectory,
   CreativeGallery,
@@ -53,10 +54,10 @@ import { MediaPreview } from './studio-home'
 
 function PlatformCatalog({
   isAuthenticated,
-  showDirectory,
+  hero,
 }: {
   isAuthenticated: boolean
-  showDirectory: boolean
+  hero?: ReactNode
 }) {
   const { t } = useTranslation()
   const { status, loading, error } = useStatus()
@@ -74,39 +75,51 @@ function PlatformCatalog({
   const providers = catalog.vendors
     .filter((vendor) => vendorIds.has(vendor.id) && vendor.name.trim())
     .slice(0, 5)
+  const providerRow = (
+    <div className='platform-providers'>
+      <span>{providers.length ? t('Model providers') : t('API formats')}</span>
+      <div>
+        {providers.length ? (
+          providers.map((provider) => (
+            <strong key={provider.id}>
+              {provider.icon && getLobeIcon(provider.icon, 22)}
+              {provider.name}
+            </strong>
+          ))
+        ) : (
+          <>
+            <strong>
+              <OpenAI aria-hidden='true' />
+              Chat Completions
+            </strong>
+            <strong>
+              <Anthropic aria-hidden='true' />
+              Messages
+            </strong>
+            <strong>
+              <Gemini aria-hidden='true' />
+              Gemini
+            </strong>
+          </>
+        )}
+      </div>
+    </div>
+  )
+  if (!hero) return providerRow
   return (
     <>
-      <div className='platform-providers'>
-        <span>
-          {providers.length ? t('Model providers') : t('API formats')}
-        </span>
-        <div>
-          {providers.length ? (
-            providers.map((provider) => (
-              <strong key={provider.id}>
-                {provider.icon && getLobeIcon(provider.icon, 22)}
-                {provider.name}
-              </strong>
-            ))
-          ) : (
-            <>
-              <strong>
-                <OpenAI aria-hidden='true' />
-                Chat Completions
-              </strong>
-              <strong>
-                <Anthropic aria-hidden='true' />
-                Messages
-              </strong>
-              <strong>
-                <Gemini aria-hidden='true' />
-                Gemini
-              </strong>
-            </>
-          )}
-        </div>
+      <div className='platform-opening'>
+        {hero}
+        {providerRow}
       </div>
-      {showDirectory && <ModelDirectory models={visibleModels} />}
+      <ModelDirectory models={visibleModels}>
+        <RatePreview
+          models={visibleModels}
+          rankedNames={catalog.modelOrder?.requests}
+          priceRate={catalog.priceRate}
+          usdExchangeRate={catalog.usdExchangeRate}
+        />
+      </ModelDirectory>
     </>
   )
 }
@@ -239,7 +252,7 @@ export function PlatformHome({
   )
   return (
     <div className='business-intro business-product business-brand studio-home platform-home'>
-      {switcher ? (
+      {switcher && (
         <Tabs
           value={active}
           onValueChange={(value) => {
@@ -264,12 +277,10 @@ export function PlatformHome({
             </Link>
           </div>
         </Tabs>
-      ) : (
-        hero
       )}
       <PlatformCatalog
         isAuthenticated={isAuthenticated}
-        showDirectory={!switcher}
+        hero={switcher ? undefined : hero}
       />
       {switcher ? (
         <PlatformFeatures />

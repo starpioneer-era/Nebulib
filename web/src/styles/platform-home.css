@@ -16,6 +16,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+html:has(.platform-home) {
+  --platform-nav: 66px;
+}
+@media (max-width: 560px) {
+  html:has(.platform-home) {
+    --platform-nav: 58px;
+  }
+}
 /* Scoped to the platform preview so other home designs retain their navigation. */
 html:root[data-site-style='professional']
   .home-premium:has(.platform-home)
@@ -39,7 +47,7 @@ html:root[data-site-style='professional']
   box-shadow: none;
   background: transparent;
   padding: 0;
-  height: 66px;
+  height: var(--platform-nav);
   transition: none;
 }
 .business-home:has(.platform-home) {
@@ -580,12 +588,7 @@ html[data-site-style='professional']
     > div {
     padding-inline: 18px;
   }
-  html:root[data-site-style='professional']
-    .home-premium:has(.platform-home)
-    .site-public-header
-    nav {
-    height: 58px;
-  }
+
   .business-intro.business-brand.platform-home {
     padding-top: 82px;
     --stage-height: 398px;
@@ -667,5 +670,142 @@ html[data-site-style='professional']
   }
   .platform-features > div {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Only the continuous platform homepage uses viewport-sized sections. */
+@media screen {
+  html:has(.platform-opening) {
+    --platform-header: calc(var(--platform-nav) + 1px);
+    --platform-screen: calc(100dvh - var(--platform-header));
+    scroll-padding-block-start: var(--platform-header);
+  }
+
+  .business-intro.platform-home:has(.platform-opening) {
+    padding-block-start: var(--platform-header);
+  }
+
+  html[data-site-style='professional'] .business-home:has(.platform-opening) {
+    &
+      :is(
+        .platform-opening,
+        .platform-directory,
+        .platform-account,
+        .platform-help,
+        #get-connected
+      ) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &
+      :is(
+        .platform-opening,
+        .platform-directory,
+        .platform-gallery,
+        .platform-gateway,
+        #get-connected,
+        .platform-account,
+        .platform-help
+      ) {
+      min-block-size: var(--platform-screen);
+      padding-block: clamp(20px, 10dvh - 52px, 56px);
+      align-content: center;
+      scroll-margin-block: 0;
+      scroll-snap-align: start;
+    }
+
+    & .home-footer {
+      scroll-snap-align: end;
+    }
+
+    & .platform-opening .business-hero {
+      padding-block-end: clamp(12px, 8dvh - 30px, 56px);
+    }
+    & .platform-providers {
+      min-height: 0;
+      padding-block: clamp(16px, 3dvh, 32px);
+    }
+    & .platform-account .cost-walkthrough {
+      scroll-margin-block-start: 0;
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:has(.platform-opening) {
+    scroll-snap-type: y mandatory;
+  }
+}
+
+/* Keep the sample and its instructions in view on laptop screens. */
+@media screen and (min-width: 840px) {
+  html[data-site-style='professional']
+    .business-home:has(.platform-opening)
+    #get-connected {
+    & .section-heading {
+      margin-bottom: clamp(18px, 6dvh - 26px, 42px);
+      row-gap: 6px;
+    }
+    & .section-kicker {
+      margin-bottom: 10px;
+    }
+    & .section-heading > .section-intro {
+      margin-block: 0;
+      min-block-size: 0;
+      line-height: 1.6;
+    }
+    & .integration-journey-panel:not([hidden]) {
+      block-size: clamp(22rem, 72dvh - 8rem, 31rem);
+    }
+    & .integration-workbench .request-note {
+      min-block-size: 0;
+      padding-block: 12px;
+    }
+    & .request-window {
+      align-self: stretch;
+      min-height: 0;
+    }
+    & .request-examples,
+    & .request-examples [role='tabpanel'] {
+      flex: 1;
+      min-height: 0;
+    }
+    & .request-examples pre {
+      min-height: 0;
+      height: 100%;
+      max-height: none;
+      padding-block: 14px;
+      line-height: 1.7;
+    }
+  }
+}
+
+@media screen and (min-width: 761px) and (max-width: 960px),
+  screen and (max-height: 760px) {
+  .platform-home:has(.platform-opening) .platform-directory {
+    & .platform-categories,
+    & .rate-preview {
+      margin-top: 20px;
+    }
+    & .platform-categories a {
+      padding: 16px;
+    }
+    & .platform-categories a p {
+      margin-bottom: 12px;
+    }
+    & .model-illustration {
+      height: 64px;
+      margin-bottom: 10px;
+    }
+    & .rate-grid {
+      padding-block: 12px;
+    }
+  }
+}
+@media screen and (min-width: 761px) and (max-width: 960px) {
+  .platform-home:has(.platform-opening) .rate-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
 }

@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, BookOpen } from 'lucide-react'
 import { useCallback, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -169,6 +169,10 @@ export function Home() {
               <>
                 <AccountTools />
                 <HomeFAQ>
+                  <Link className='platform-inline' to='/docs'>
+                    <BookOpen aria-hidden='true' />
+                    {t('Read the docs')}
+                  </Link>
                   <Link
                     className='platform-inline'
                     to='/docs'

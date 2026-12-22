@@ -35,6 +35,7 @@ import { useAuthStore } from '@/stores/auth-store'
 import { useSystemConfigStore } from '@/stores/system-config-store'
 
 import { Pricing } from '../index'
+import { defaultUsage, estimateCost } from '../lib/estimate'
 import type { PricingData } from '../types'
 
 // The chart canvas is outside this catalog request-state test.
@@ -93,7 +94,7 @@ afterEach(() => {
   window.localStorage.clear()
 })
 
-async function renderCatalog() {
+async function renderCatalog(initialEntry = '/pricing') {
   const rootRoute = createRootRoute({ component: Outlet })
   const pricingRoute = createRoute({
     getParentRoute: () => rootRoute,
@@ -109,7 +110,7 @@ async function renderCatalog() {
     routeTree: rootRoute.addChildren([
       pricingRoute.addChildren([catalogRoute]),
     ]),
-    history: createMemoryHistory({ initialEntries: ['/pricing'] }),
+    history: createMemoryHistory({ initialEntries: [initialEntry] }),
   })
   await router.load()
   return render(
@@ -229,5 +230,90 @@ describe('model catalog request states', () => {
       ).toHaveValue('available-chat')
     )
     expect(screen.getByText('available-chat-model')).toBeVisible()
+  })
+})
+
+describe('model comparison', () => {
+  const model = availableCatalog.data[0]
+  it('applies the catalog group rate once and respects zero rates', () => {
+    const grouped = {
+      ...model,
+      completion_ratio: 2,
+      enable_groups: ['standard', 'trial'],
+      group_ratio: { standard: 0.5, trial: 0 },
+    }
+    expect(estimateCost(grouped, defaultUsage)).toEqual({
+      daily: 0,
+      monthly: 0,
+    })
+    expect(estimateCost(grouped, defaultUsage, 'standard').monthly).toBeCloseTo(
+      63
+    )
+  })
+  it('does not price token usage for flat requests', () => {
+    const flat = { ...model, quota_type: 1, model_price: 0.02 }
+    expect(estimateCost(flat, { ...defaultUsage, input: '' })).toEqual({
+      daily: 20,
+      monthly: 600,
+    })
+    expect(
+      estimateCost({ ...flat, model_price: undefined }, defaultUsage).error
+    ).toBe('missing')
+  })
+  it('suppresses misleading or impossible totals', () => {
+    for (const requests of ['', '-1', '1.2', 'Infinity', '1e6', '1000000000']) {
+      expect(estimateCost(model, { ...defaultUsage, requests }).error).toBe(
+        'invalid'
+      )
+    }
+    expect(
+      estimateCost({ ...model, billing_mode: 'tiered_expr' }, defaultUsage)
+        .error
+    ).toBe('variable')
+    expect(
+      estimateCost({ ...model, completion_ratio: Number.NaN }, defaultUsage)
+        .error
+    ).toBe('missing')
+    expect(
+      estimateCost({ ...model, context_length: 1200 }, defaultUsage).error
+    ).toBe('limit')
+    expect(
+      estimateCost({ ...model, max_output_tokens: 799 }, defaultUsage).error
+    ).toBe('limit')
+  })
+  it('shares usage across the selected models and supports adding a third', async () => {
+    const user = userEvent.setup()
+    loadPricing.mockResolvedValue({
+      ...availableCatalog,
+      data: [
+        model,
+        {
+          ...model,
+          id: 2,
+          model_name: 'flat',
+          quota_type: 1,
+          model_price: 0.02,
+        },
+        { ...model, id: 3, model_name: 'third' },
+      ],
+    })
+    await renderCatalog('/pricing#compare')
+    const requests = await screen.findByLabelText('Daily requests')
+    expect(screen.getAllByRole('article')).toHaveLength(2)
+    expect(
+      screen.getByText(/\$78(\.00)?$/, { selector: 'strong' })
+    ).toBeVisible()
+    await user.clear(requests)
+    expect(screen.getByRole('alert')).toBeVisible()
+    await user.type(requests, '100')
+    expect(
+      screen.getByText(/\$60(\.00)?$/, { selector: 'strong' })
+    ).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Add a model' }))
+    expect(screen.getAllByRole('article')).toHaveLength(3)
+    await user.click(screen.getByRole('button', { name: 'Remove third' }))
+    await user.click(screen.getByRole('button', { name: 'Reset usage' }))
+    expect(requests).toHaveValue('1000')
+    expect(screen.getAllByRole('article')).toHaveLength(2)
   })
 })

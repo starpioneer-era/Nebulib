@@ -33,6 +33,7 @@ import { statusQueryOptions, type StatusData } from '@/lib/status-query'
 
 import { BusinessHome } from '../components/sections/business-home'
 import { Hero } from '../components/sections/hero'
+import { AccountTools } from '../components/sections/platform-sections'
 
 let queryClient: QueryClient
 
@@ -56,7 +57,8 @@ async function renderHero(
   style: 'professional' | 'cartoon' | 'console',
   isAuthenticated = false,
   business = false,
-  initialUrl = '/'
+  initialUrl = '/',
+  includeAccount = false
 ) {
   const rootRoute = createRootRoute()
   const homeRoute = createRoute({
@@ -64,7 +66,10 @@ async function renderHero(
     path: '/',
     component: () =>
       business ? (
-        <BusinessHome isAuthenticated={isAuthenticated} />
+        <>
+          <BusinessHome isAuthenticated={isAuthenticated} />
+          {includeAccount && <AccountTools />}
+        </>
       ) : (
         <Hero isAuthenticated={isAuthenticated} />
       ),
@@ -265,6 +270,13 @@ describe('Business homepage', () => {
       '/?layout=business&view=platform'
     )
     expect(screen.queryByRole('tab', { name: 'Audio processing' })).toBeNull()
+    const intro = screen
+      .getByRole('heading', { level: 1 })
+      .closest('.platform-opening')
+    expect(intro).toContainElement(screen.getByText('API formats'))
+    expect(intro?.nextElementSibling).toBe(
+      document.querySelector('#marketplace')
+    )
     for (const category of ['text', 'images', 'audio', 'video']) {
       expect(
         document.querySelector(
@@ -402,6 +414,10 @@ describe('Business homepage', () => {
       '/?layout=business&view=platform'
     )
     expect(screen.queryByText('Private provider')).toBeNull()
+    expect(screen.queryByText('model-1')).toBeNull()
+    expect(
+      screen.queryByRole('heading', { name: 'Featured model prices' })
+    ).toBeNull()
     expect(
       document.querySelector('#marketplace a[href="/pricing?category=audio"]')
     ).not.toHaveTextContent('1 model')
@@ -538,6 +554,86 @@ describe('Business homepage', () => {
     expect(screen.getByRole('link', { name: 'Open console' })).toHaveAttribute(
       'href',
       '/dashboard'
+    )
+  })
+})
+
+describe('Platform home walkthrough', () => {
+  const path = '/?layout=business&view=platform'
+  it('replays the selected sample and copies only the current request JSON', async () => {
+    const media = window.matchMedia.bind(window)
+    vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
+      ...media(query),
+      matches: false,
+    }))
+    const user = userEvent.setup()
+    await renderHero('professional', false, true, path)
+    await user.click(screen.getByRole('tab', { name: /Gemini/ }))
+    const play = screen.getByRole('button', { name: 'Replay example' })
+    await user.click(play)
+    expect(play).toHaveFocus()
+    expect(
+      screen.getByText('Let the night take you somewhere new.', {
+        selector: '.sr-only',
+      })
+    ).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Copy request body' }))
+    expect(JSON.parse(await navigator.clipboard.readText()).model).toBe(
+      'gemini-2.5-flash'
+    )
+  })
+  it('shows only listed models in request order with links to their pricing', async () => {
+    queryClient.setQueryData(['pricing'], {
+      success: true,
+      vendors: [],
+      group_ratio: { default: 1 },
+      model_order: { requests: ['private', 'fast', 'large', 'other', 'last'] },
+      data: ['last', 'large', 'other', 'fast'].map((model_name) => ({
+        model_name,
+        quota_type: 0,
+        model_ratio: 1,
+        completion_ratio: 2,
+        enable_groups: ['default'],
+      })),
+    })
+    await renderHero('professional', false, true, path)
+    const rates = within(
+      await screen.findByRole('region', { name: 'Popular model prices' })
+    )
+    const links = rates.getAllByRole('link')
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/pricing/fast',
+      '/pricing/large',
+      '/pricing/other',
+    ])
+    expect(await within(links[0]).findByText('Input')).toBeVisible()
+    expect(within(links[0]).getByText('Output')).toBeVisible()
+  })
+  it('explains units without quoting a price for an empty catalog and switches the wallet example locally', async () => {
+    queryClient.setQueryData(['pricing'], {
+      success: true,
+      data: [],
+      vendors: [],
+    })
+    const user = userEvent.setup()
+    await renderHero('professional', false, true, path, true)
+    expect(screen.queryByRole('button', { name: 'Replay example' })).toBeNull()
+    expect(
+      screen.getByText('Fall asleep in one city. Wake up in another.')
+    ).toBeVisible()
+    expect(screen.getByText('How model pricing works')).toBeVisible()
+    const preview = within(
+      screen.getByRole('region', { name: 'Wallet example' })
+    )
+    expect(preview.getByRole('tab', { name: 'After top-up' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
+    await user.click(preview.getByRole('tab', { name: 'After API usage' }))
+    expect(preview.getByRole('tabpanel')).toHaveTextContent('28.5')
+    expect(screen.getByRole('link', { name: 'Open wallet' })).toHaveAttribute(
+      'href',
+      '/wallet'
     )
   })
 })

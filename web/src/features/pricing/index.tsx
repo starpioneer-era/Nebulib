@@ -16,8 +16,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Link, useSearch, useNavigate } from '@tanstack/react-router'
-import { Boxes, Cable, ReceiptText } from 'lucide-react'
+import {
+  Link,
+  useLocation,
+  useSearch,
+  useNavigate,
+} from '@tanstack/react-router'
+import { Boxes, Cable, Columns2, ReceiptText } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -37,6 +42,7 @@ import {
   ModelCardGrid,
   ModelDetailsDrawer,
 } from './components'
+import { ModelComparison } from './components/model-comparison'
 import { EXCLUDED_GROUPS, VIEW_MODES } from './constants'
 import { useFilters } from './hooks/use-filters'
 import { usePricingData } from './hooks/use-pricing-data'
@@ -46,6 +52,9 @@ import '@/styles/pricing-trial.css'
 
 export function Pricing() {
   const { t } = useTranslation()
+  const comparing = useLocation({
+    select: (location) => location.hash === 'compare',
+  })
   const search = useSearch({ from: '/pricing/' })
   const navigate = useNavigate({ from: '/pricing/' })
   const catalog = useCapabilityCatalog()
@@ -190,11 +199,30 @@ export function Pricing() {
 
   if (isLoading && !retrying) {
     return (
-      <div className='site-design-surface pricing-ui-trial'>
+      <div
+        id={comparing ? 'compare' : undefined}
+        className='site-design-surface pricing-ui-trial'
+      >
         <PublicLayout showMainContainer={false}>
           <div className='pricing-page-shell'>
             <LoadingSkeleton viewMode={viewMode} />
           </div>
+        </PublicLayout>
+      </div>
+    )
+  }
+
+  if (comparing && !hasRequestError) {
+    return (
+      <div id='compare' className='site-design-surface pricing-ui-trial'>
+        <PublicLayout showMainContainer={false}>
+          <PageTransition className='pricing-page-shell'>
+            <ModelComparison
+              models={filteredModels}
+              demo={import.meta.env.DEV && models.length === 0}
+              group={groupFilter}
+            />
+          </PageTransition>
         </PublicLayout>
       </div>
     )
@@ -221,13 +249,28 @@ export function Pricing() {
                   })}
                 </p>
               )}
-              <Button
-                className='mt-3 min-h-11'
-                variant='outline'
-                render={<Link to='/examples' />}
-              >
-                {t('Creative examples')}
-              </Button>
+              <div className='mt-4 flex flex-wrap gap-2'>
+                {!hasRequestError &&
+                  (filteredModels.length > 0 ||
+                    (import.meta.env.DEV && !models.length)) && (
+                    <Button
+                      className='min-h-11'
+                      render={
+                        <Link to='/pricing' hash='compare' search={search} />
+                      }
+                    >
+                      <Columns2 aria-hidden='true' />
+                      {t('Compare models & costs')}
+                    </Button>
+                  )}
+                <Button
+                  className='min-h-11'
+                  variant='outline'
+                  render={<Link to='/examples' />}
+                >
+                  {t('Creative examples')}
+                </Button>
+              </div>
             </div>
             {selected ? (
               <aside className='flex items-center justify-center gap-4 rounded-xl border bg-white/70 px-4 py-2 text-slate-800'>

@@ -22,12 +22,14 @@ import {
   ArrowUpRight,
   ChartNoAxesColumn,
   KeyRound,
-  WalletCards,
+  ReceiptText,
   ChartSpline,
+  Columns2,
   Headphones,
   GitBranch,
   Gauge,
 } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CopyButton } from '@/components/copy-button'
@@ -38,54 +40,18 @@ import {
 } from '@/features/pricing/capability-catalog'
 import type { PricingModel } from '@/features/pricing/types'
 
-import { CapabilityMark } from './brand-art'
+import { ModelIllustration } from './ModelIllustration'
+import { WalletExample } from './platform-costs'
 
 import '@/styles/platform-sections.css'
 
-const modelDetails = {
-  text: (
-    <path
-      d='M4 9h16m6 0h38M12 17h27m6 0h12M12 25h12m6 0h45M4 33h25m6 0h18'
-      strokeWidth='3.5'
-    />
-  ),
-  images: (
-    <>
-      <path d='M3 35 23 16 39 30 55 10 78 32M11 39 24 27 37 39 M46 34l9-10 19 17' />
-      <circle cx='37' cy='10' r='5' fill='currentColor' stroke='none' />
-    </>
-  ),
-  audio: (
-    <path
-      d='M3 21v2m6-5v8m6-13v18m6-24v30m6-22v14m6-11v8m6-16v24m6-30v36m6-28v20m6-17v14m6-19v24m6-16v8m6-6v4'
-      strokeWidth='3'
-    />
-  ),
-  video: (
-    <>
-      <rect x='3' y='10' width='33' height='24' rx='4' />
-      <rect
-        x='12'
-        y='7'
-        width='38'
-        height='30'
-        rx='5'
-        fill='var(--biz-floor)'
-      />
-      <rect
-        x='24'
-        y='4'
-        width='48'
-        height='36'
-        rx='6'
-        fill='var(--biz-floor)'
-      />
-      <path d='M44 15v14l12-7Z' fill='currentColor' stroke='none' />
-    </>
-  ),
-}
-
-export function ModelDirectory({ models }: { models: PricingModel[] }) {
+export function ModelDirectory({
+  models,
+  children,
+}: {
+  models: PricingModel[]
+  children?: ReactNode
+}) {
   const { t } = useTranslation()
   const categories = useCapabilityCatalog().map((category) => ({
     ...category,
@@ -111,27 +77,21 @@ export function ModelDirectory({ models }: { models: PricingModel[] }) {
           </p>
           <h2 id='directory-title'>{t('Find a model for your task')}</h2>
         </div>
-        <Link className='platform-inline' to='/rankings'>
-          {t('Model rankings')}
-          <ArrowRight />
-        </Link>
+        <div className='flex flex-wrap items-center gap-x-6 gap-y-1'>
+          <Link className='platform-inline' to='/pricing' hash='compare'>
+            <Columns2 aria-hidden='true' />
+            {t('Compare models & costs')}
+          </Link>
+          <Link className='platform-inline' to='/rankings'>
+            {t('Model rankings')}
+            <ArrowRight />
+          </Link>
+        </div>
       </div>
       <div className='platform-categories'>
         {categories.map(({ id, label, count }) => (
           <Link key={id} to='/pricing' search={{ category: id }}>
-            <CapabilityMark category={id} />
-            <svg
-              className='model-detail'
-              aria-hidden='true'
-              viewBox='0 0 80 44'
-              fill='none'
-              stroke='currentColor'
-              strokeLinecap='round'
-              strokeLinejoin='round'
-              strokeWidth='2'
-            >
-              {modelDetails[id]}
-            </svg>
+            <ModelIllustration category={id} />
             <h3>{label}</h3>
             <p>{usage[id]}</p>
             <span className='model-action'>
@@ -143,6 +103,7 @@ export function ModelDirectory({ models }: { models: PricingModel[] }) {
           </Link>
         ))}
       </div>
+      {children}
     </section>
   )
 }
@@ -411,10 +372,10 @@ export function AccountTools() {
       to: '/keys',
     },
     {
-      icon: WalletCards,
-      title: t('Wallet & credits'),
-      body: t('Check your balance, add funds and track each payment.'),
-      to: '/wallet',
+      icon: ReceiptText,
+      title: t('Request logs'),
+      body: t('Check the model, usage and cost of each request.'),
+      to: '/usage-logs',
     },
   ] as const
   return (
@@ -473,6 +434,7 @@ export function AccountTools() {
           />
         </svg>
       </div>
+      <WalletExample />
       <div className='platform-categories'>
         {links.map((item) => (
           <Link key={item.to} to={item.to}>

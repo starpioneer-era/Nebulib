@@ -113,6 +113,16 @@ it('keeps the platform quickstart steps in one column even when tablet styles wo
   expect(steps).toMatch(/grid-template-columns:\s*minmax\(0,\s*1fr\)/)
 })
 
+it('lets the page scroll vertically at either end of the quickstart code', () => {
+  const css = readFileSync(
+    'src/styles/professional-integration-studio.css',
+    'utf8'
+  )
+  const code = css.match(/\.request-examples\s+pre\s*\{([^}]+)\}/)?.[1]
+  expect(code).toMatch(/overflow:\s*auto/)
+  expect(code).not.toMatch(/overscroll-behavior(?:-y)?:\s*(contain|none)/)
+})
+
 describe('Quickstart examples', () => {
   it('shows and copies the current site API base URL when no address is configured', async () => {
     const user = userEvent.setup()

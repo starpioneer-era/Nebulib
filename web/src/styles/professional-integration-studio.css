@@ -342,7 +342,7 @@ html:root[data-site-style='professional']
   max-height: 340px;
   padding: 28px;
   overflow: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior-x: contain;
   scrollbar-color: #425575 #111e33;
   scrollbar-width: thin;
   color: #d5e7ff;
@@ -828,7 +828,17 @@ html[data-site-style='professional'] #get-connected {
     border-radius: 15px;
     background:
       linear-gradient(#0b1426, #0b1426) padding-box,
-      linear-gradient(167deg, #8d9eaf 0%, #fff 13%, #c4d3df 30%, #91a5b8 52%, #e0eaf0 72%, #8193a6 94%, #b6c5d1) border-box;
+      linear-gradient(
+          167deg,
+          #8d9eaf 0%,
+          #fff 13%,
+          #c4d3df 30%,
+          #91a5b8 52%,
+          #e0eaf0 72%,
+          #8193a6 94%,
+          #b6c5d1
+        )
+        border-box;
     box-shadow:
       0 0 0 1px #a8b9c9,
       0 2px 1px #4a607775,
@@ -851,7 +861,10 @@ html[data-site-style='professional'] #get-connected {
 }
 
 /* Keep the request illustration in its own grid cell as translations wrap. */
-html:root[data-site-style='professional'] .home-ui-trial.home-premium #get-connected .section-heading {
+html:root[data-site-style='professional']
+  .home-ui-trial.home-premium
+  #get-connected
+  .section-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(180px, 32%);
   align-items: center;
@@ -869,11 +882,14 @@ html:root[data-site-style='professional'] .home-ui-trial.home-premium #get-conne
   display: block;
   width: min(100%, 400px);
   color: var(--circuit-ink, #5485b4);
-  opacity: .85;
+  opacity: 0.85;
   pointer-events: none;
 }
 @media (max-width: 720px) {
-  html:root[data-site-style='professional'] .home-ui-trial.home-premium #get-connected .section-heading {
+  html:root[data-site-style='professional']
+    .home-ui-trial.home-premium
+    #get-connected
+    .section-heading {
     grid-template-columns: minmax(0, 1fr);
   }
   .integration-request-art {

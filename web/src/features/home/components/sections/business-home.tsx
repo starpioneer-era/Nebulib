@@ -20,13 +20,21 @@ import Claude from '@lobehub/icons/es/Claude/components/Mono'
 import Gemini from '@lobehub/icons/es/Gemini/components/Mono'
 import OpenAI from '@lobehub/icons/es/OpenAI/components/Mono'
 import { Link, useLocation } from '@tanstack/react-router'
-import { ArrowRight, ArrowUpRight, BookOpen, Network } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Network,
+  RotateCcw,
+} from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CopyButton } from '@/components/copy-button'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useCapabilityCatalog } from '@/features/pricing/capability-catalog'
+import { useMediaQuery } from '@/hooks/use-media-query'
 import { cn } from '@/lib/utils'
 
 import { Spectrum, NightTrain, CapabilityMark } from './brand-art'
@@ -39,6 +47,32 @@ import '@/styles/brand-home.css'
 import '@/styles/studio-home.css'
 import '@/styles/platform-home.css'
 
+function SampleReply({ text }: { text: string }) {
+  const [length, setLength] = useState(0)
+  useEffect(() => {
+    const chars = [...text]
+    let shown = 0
+    let timer = window.setTimeout(tick, 310)
+    function tick() {
+      shown += 1
+      setLength(chars.slice(0, shown).join('').length)
+      if (shown < chars.length) {
+        timer = window.setTimeout(tick, Math.min(65, 1350 / chars.length))
+      }
+    }
+    return () => window.clearTimeout(timer)
+  }, [text])
+  return (
+    <p className='sample-typing'>
+      <span className='sr-only'>{text}</span>
+      <span aria-hidden='true'>
+        {text.slice(0, length)}
+        <span className='invisible'>{text.slice(length)}</span>
+      </span>
+    </p>
+  )
+}
+
 function RequestSample({
   provider,
   model,
@@ -49,6 +83,8 @@ function RequestSample({
   response: string
 }) {
   const { t } = useTranslation()
+  const [replay, setReplay] = useState(0)
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
   const prompt = t('Write a tagline for a night train.')
   const body = `{
   "model": ${JSON.stringify(model)},
@@ -64,27 +100,60 @@ function RequestSample({
           <code>
             <strong>POST</strong> /v1/chat/completions
           </code>
-          <CopyButton value={body} aria-label={t('Copy request body')} />
+          <div className='sample-tools'>
+            {!reduced && (
+              <Button
+                size='icon'
+                variant='ghost'
+                aria-label={t('Replay example')}
+                title={t('Replay example')}
+                onClick={() => setReplay((n) => n + 1)}
+              >
+                <RotateCcw aria-hidden />
+              </Button>
+            )}
+            <CopyButton
+              value={body}
+              aria-label={t('Copy request body')}
+              tooltip={t('Copy request body')}
+            />
+          </div>
+          {!reduced && (
+            <span key={replay} className='sample-flow' aria-hidden />
+          )}
         </div>
         <pre>
           <code>
-            {body
-              .split(/("(?:\\.|[^"\\])*")/g)
-              .map((token) =>
+            {body.split(/("(?:\\.|[^"\\])*")/g).map((token) => {
+              if (!token.startsWith('"')) return token
+              if (
                 token === JSON.stringify(model) ||
-                token === JSON.stringify(prompt) ? (
-                  <b key={token}>{token}</b>
-                ) : (
-                  token
-                )
-              )}
+                token === JSON.stringify(prompt)
+              ) {
+                return <b key={token}>{token}</b>
+              }
+              return (
+                <span
+                  key={token}
+                  className={
+                    token === '"user"' ? 'sample-value' : 'sample-field'
+                  }
+                >
+                  {token}
+                </span>
+              )
+            })}
           </code>
         </pre>
       </div>
       <div className='product-response' data-provider={provider}>
         {provider && <NightTrain />}
         <span>{t('Sample response')}</span>
-        <p>{response}</p>
+        {reduced ? (
+          <p>{response}</p>
+        ) : (
+          <SampleReply text={response} key={response + replay} />
+        )}
       </div>
     </>
   )

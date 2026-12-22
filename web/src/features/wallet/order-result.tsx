@@ -103,7 +103,13 @@ export function OrderReceipt({
   onHistory,
   cancelled,
   paused,
+  pendingTitle,
+  pendingDescription,
+  extraDetail,
 }: Navigation & {
+  pendingTitle?: string
+  pendingDescription?: string
+  extraDetail?: React.ReactNode
   paused?: boolean
   result: TopupRecord | 'loading' | 'missing' | 'error'
   onRefresh?: () => void
@@ -118,7 +124,9 @@ export function OrderReceipt({
     ? t(getStatusConfig(record.status).label)
     : t('Unable to load order')
   if (state === 'success') title = t('Top-up successful')
-  if (state === 'pending') title = t('Awaiting payment confirmation')
+  if (state === 'pending') {
+    title = pendingTitle ?? t('Awaiting payment confirmation')
+  }
   if (state === 'pending' && cancelled) title = t('You left checkout')
   if (state === 'loading') title = t('Loading...')
   if (state === 'missing') title = t('Order not found')
@@ -129,7 +137,10 @@ export function OrderReceipt({
       </div>
       <h1>{title}</h1>
       {state === 'pending' && (
-        <p>{t('Already paid? Wait for confirmation before trying again.')}</p>
+        <p>
+          {pendingDescription ??
+            t('Already paid? Wait for confirmation before trying again.')}
+        </p>
       )}
       {state === 'pending' && !cancelled && onRefresh && (
         <p>
@@ -167,6 +178,7 @@ export function OrderReceipt({
             <dt>{t('Created at')}</dt>
             <dd>{formatTimestamp(record.create_time)}</dd>
           </div>
+          {extraDetail}
           {!!record.complete_time && record.status === 'success' && (
             <div>
               <dt>{t('Completed at')}</dt>
