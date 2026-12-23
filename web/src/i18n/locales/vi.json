@@ -1,5 +1,12 @@
 {
   "translation": {
+    "Text.": "Văn bản.",
+    "Images.": "Hình ảnh.",
+    "Video.": "Video.",
+    "Send a prompt to different AI models. Manage keys, usage, and costs in one place.": "Gửi câu lệnh đến các mô hình AI khác nhau. Quản lý khóa, mức sử dụng và chi phí tại một nơi.",
+    "Get API key": "Lấy khóa API",
+    "Explore models": "Xem mô hình",
+    "Next section": "Phần tiếp theo",
     "Business transfer": "Chuyển khoản doanh nghiệp",
     "Online top-up": "Nạp trực tuyến",
     "Account holder": "Chủ tài khoản",

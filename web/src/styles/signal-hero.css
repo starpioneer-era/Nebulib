@@ -1,0 +1,246 @@
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/space-grotesk-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+html:root[data-site-style='professional']
+  .home-premium:has(.signal-hero)
+  .site-public-header[data-scrolled='false'] {
+  background: #090b09;
+  border-color: transparent;
+  color: #f6f7ef;
+  --foreground: #f6f7ef;
+  --muted-foreground: #cbcec8;
+  --primary: #baff3d;
+  --primary-foreground: #11160c;
+  --accent: #252823;
+  --accent-foreground: white;
+  --signal: #baff3d;
+  --accent-wash: #263319;
+  --carbon: #090b09;
+  & nav a {
+    color: #f6f7ef;
+  }
+  & nav a:is(:hover, [aria-current='page']) {
+    color: var(--signal);
+    background: var(--accent-wash);
+    box-shadow: none;
+  }
+  & nav a.bg-primary {
+    color: var(--carbon);
+    background: var(--signal);
+  }
+  & nav img[src='/logo.png'] {
+    filter: brightness(0) invert(1);
+  }
+}
+html[data-site-style='professional']
+  .business-home
+  .platform-home
+  .platform-opening:has(.signal-hero) {
+  /* The shared viewport rule uses :is() with an ID selector. */
+  padding-block: 0 !important;
+  display: block;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  background: #090b09;
+}
+.signal-hero {
+  --lime: #baff3d;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr min(
+      48vw,
+      71dvh,
+      max(340px, var(--platform-screen) - 118px)
+    );
+  align-items: center;
+  gap: 1vw;
+  min-height: var(--platform-screen);
+  padding: 20px 4vw 54px 6.2vw;
+  color: #f6f7ef;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.signal-hero .signal-copy h1 {
+  margin: 0;
+  font:
+    600 min(8.5vw, 14.7dvh)/1.02 'Space Grotesk',
+    sans-serif;
+  letter-spacing: -0.056em;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.signal-copy h1 span {
+  display: block;
+  color: var(--lime);
+  animation: signal-enter 0.75s cubic-bezier(0.19, 0.85, 0.22, 1) both;
+}
+.signal-hero .signal-copy p {
+  margin: 30px 0 36px;
+  font-size: clamp(16px, 1.32vw, 23px);
+  font-weight: 400;
+  max-width: 22em;
+  color: #cbcec8;
+  line-height: 1.6;
+}
+.signal-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.signal-hero .signal-actions a {
+  height: 54px;
+  padding: 0 25px;
+  gap: 20px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  background: none;
+  color: inherit;
+  border: 1px solid #ffffff70;
+  transition: transform 0.25s;
+  white-space: normal;
+  text-align: center;
+}
+.signal-hero .signal-actions a:first-child {
+  color: #11160c;
+  background: var(--lime);
+  border: none;
+}
+.signal-actions a:hover {
+  transform: translateY(-3px);
+}
+.signal-media {
+  min-width: 0;
+  mix-blend-mode: lighten;
+}
+.signal-art {
+  aspect-ratio: 1;
+  mask-image:
+    linear-gradient(to right, transparent, #000 6% 94%, transparent),
+    linear-gradient(transparent, #000 6% 90%, transparent);
+  mask-composite: intersect;
+}
+.signal-art canvas,
+.signal-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.signal-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.signal-hero .signal-controls button[aria-pressed] {
+  background: none;
+  padding: 0;
+  width: 32px;
+  height: 44px;
+  border: 0;
+  transition: width 0.36s cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+.signal-hero .signal-controls button[aria-pressed='true'] {
+  width: 86px;
+}
+.signal-controls button[aria-pressed] span {
+  display: block;
+  width: calc(100% - 24px);
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #81877d;
+}
+.signal-controls button[aria-pressed]:hover span {
+  background: white;
+}
+.signal-controls button[aria-pressed='true'] span {
+  background: #3b492b;
+}
+.signal-controls button[aria-pressed='true'] span:before {
+  display: block;
+  content: '';
+  border-radius: inherit;
+  height: 100%;
+  width: max(8px, calc(100% * var(--fill, 1)));
+  background: var(--lime);
+}
+.signal-hero .signal-pause {
+  position: absolute;
+  left: calc(50% + 80px);
+  height: 40px;
+  width: 40px;
+  color: #cbcec8;
+}
+.signal-hero .signal-next {
+  position: absolute;
+  bottom: 4dvh;
+  right: 6.2vw;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #fff5;
+}
+.signal-hero button:hover {
+  color: var(--lime);
+  background: #242823;
+}
+.signal-hero :is(a, button):focus-visible {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+@keyframes signal-enter {
+  from {
+    transform: translateY(0.25em);
+    opacity: 0;
+  }
+}
+@media (max-width: 840px) {
+  .signal-hero {
+    grid-template-columns: 100%;
+    padding: clamp(24px, 5dvh, 60px) 6vw 16px;
+    align-content: space-between;
+    gap: 18px;
+  }
+  .signal-hero .signal-copy h1 {
+    font-size: min(13vw, 7.5dvh);
+  }
+  .signal-hero .signal-copy p {
+    font-size: clamp(13px, 1.78dvh, 17px);
+    line-height: 1.46;
+    margin: 1.6dvh 0 2.2dvh;
+    max-width: 26em;
+  }
+  .signal-hero .signal-actions a {
+    height: 43px;
+    font-size: 13px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .signal-media {
+    width: min(80vw, 39dvh);
+    justify-self: center;
+  }
+  .signal-hero .signal-next {
+    right: 3vw;
+    bottom: 18px;
+    height: 40px;
+    width: 40px;
+  }
+  .signal-hero .signal-pause {
+    left: auto;
+    right: calc(50% + 76px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal-hero * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .signal-controls button[aria-pressed='true'] span:before {
+    width: 100%;
+  }
+}

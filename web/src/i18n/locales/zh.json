@@ -1,5 +1,12 @@
 {
   "translation": {
+    "Text.": "文本。",
+    "Images.": "图像。",
+    "Video.": "视频。",
+    "Send a prompt to different AI models. Manage keys, usage, and costs in one place.": "向不同 AI 模型发送提示词，集中管理密钥、用量和费用。",
+    "Get API key": "获取 API Key",
+    "Explore models": "探索模型",
+    "Next section": "下一屏",
     "Not provided by the catalog": "暂未提供",
     "Compare models & costs": "对比模型与费用",
     "Back to marketplace": "返回模型广场",

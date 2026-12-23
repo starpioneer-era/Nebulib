@@ -50,12 +50,15 @@ import {
   CreativeGallery,
   GatewayTools,
 } from './platform-sections'
+import { SignalHero } from './signal-hero'
 import { MediaPreview } from './studio-home'
 
 function PlatformCatalog({
   isAuthenticated,
   hero,
+  signal,
 }: {
+  signal: boolean
   isAuthenticated: boolean
   hero?: ReactNode
 }) {
@@ -109,8 +112,14 @@ function PlatformCatalog({
   return (
     <>
       <div className='platform-opening'>
-        {hero}
-        {providerRow}
+        {signal ? (
+          <SignalHero isAuthenticated={isAuthenticated} />
+        ) : (
+          <>
+            {hero}
+            {providerRow}
+          </>
+        )}
       </div>
       <ModelDirectory models={visibleModels}>
         <RatePreview
@@ -185,7 +194,9 @@ export function PlatformHome({
   isAuthenticated,
   children,
   switcher = false,
+  signal = false,
 }: {
+  signal?: boolean
   switcher?: boolean
   isAuthenticated: boolean
   children: ReactNode
@@ -279,6 +290,7 @@ export function PlatformHome({
         </Tabs>
       )}
       <PlatformCatalog
+        signal={signal}
         isAuthenticated={isAuthenticated}
         hero={switcher ? undefined : hero}
       />
