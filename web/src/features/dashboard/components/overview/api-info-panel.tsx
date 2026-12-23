@@ -16,10 +16,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Route } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { Route, Code2, Cable } from 'lucide-react'
 import { useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { ApiBaseAddress } from '@/components/api-base-address'
 import { IconBadge } from '@/components/ui/icon-badge'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { useApiInfo } from '@/features/dashboard/hooks/use-status-data'
@@ -28,12 +30,15 @@ import {
   getDefaultPingStatus,
 } from '@/features/dashboard/lib/api-info'
 import type { PingStatusMap, ApiInfoItem } from '@/features/dashboard/types'
+import { getGatewayBaseUrl } from '@/features/home/lib/gateway-address'
+import { useStatus } from '@/hooks/use-status'
 
 import { PanelWrapper } from '../ui/panel-wrapper'
 import { ApiInfoItemComponent } from './api-info-item'
 
 export function ApiInfoPanel() {
   const { t } = useTranslation()
+  const { status } = useStatus()
   const { items: list, loading } = useApiInfo()
   const [pingStatus, setPingStatus] = useState<PingStatusMap>({})
 
@@ -57,14 +62,36 @@ export function ApiInfoPanel() {
           {t('API Info')}
         </span>
       }
-      description={t('Configured routes and latency checks')}
+      description={
+        list.length
+          ? t('Configured routes and latency checks')
+          : t("Use this address in your app's Base URL field.")
+      }
       loading={loading}
       empty={!list.length}
-      emptyMessage={t('No API routes configured')}
-      height='h-72'
+      emptyContent={
+        <>
+          <ApiBaseAddress
+            baseUrl={getGatewayBaseUrl(
+              status?.server_address,
+              window.location.origin
+            )}
+          />
+          <div className='dashboard-resource-links'>
+            <Link to='/docs' hash='api-setup'>
+              <Code2 aria-hidden='true' />
+              {t('API setup')}
+            </Link>
+            <Link to='/docs' hash='clients'>
+              <Cable aria-hidden='true' />
+              {t('Client setup')}
+            </Link>
+          </div>
+        </>
+      }
       contentClassName='p-0'
     >
-      <ScrollArea className='h-72'>
+      <ScrollArea className='dashboard-panel-scroll'>
         <div>
           {list.map((item: ApiInfoItem, idx: number) => (
             <div

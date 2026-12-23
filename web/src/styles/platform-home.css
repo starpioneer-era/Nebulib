@@ -712,11 +712,6 @@ html[data-site-style='professional']
       padding-block: clamp(20px, 10dvh - 52px, 56px);
       align-content: center;
       scroll-margin-block: 0;
-      scroll-snap-align: start;
-    }
-
-    & .home-footer {
-      scroll-snap-align: end;
     }
 
     & .platform-opening .business-hero {
@@ -734,7 +729,7 @@ html[data-site-style='professional']
 
 @media screen and (prefers-reduced-motion: no-preference) {
   html:has(.platform-opening) {
-    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
   }
 }
 

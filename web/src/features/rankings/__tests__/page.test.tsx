@@ -95,7 +95,7 @@ async function renderRankings() {
 }
 
 describe('rankings page', () => {
-  it('shows the empty ranking sections when the server snapshot contains no usage', async () => {
+  it('summarizes an empty period once and offers model selection by task', async () => {
     client.setQueryData(['rankings', 'week'], {
       success: true,
       data: emptySnapshot,
@@ -104,11 +104,23 @@ describe('rankings page', () => {
     const view = await renderRankings()
 
     const main = within(await screen.findByRole('main'))
-    expect(main.getAllByText('No history data available')).toHaveLength(2)
-    expect(main.getByText('No models match the selected filters')).toBeVisible()
-    expect(main.getByText('No vendor data available')).toBeVisible()
-    expect(main.getByText('No notable climbers right now')).toBeVisible()
-    expect(main.getByText('No notable drops right now')).toBeVisible()
+    const links = within(
+      main.getByRole('navigation', { name: 'Model capabilities' })
+    )
+    expect(links.getByRole('link', { name: 'Images' })).toHaveAttribute(
+      'href',
+      '/pricing?category=images'
+    )
+    expect(
+      links.getByRole('link', { name: 'Compare models & costs' })
+    ).toHaveAttribute('href', '/pricing')
+    expect(links.getAllByRole('link')).toHaveLength(5)
+    expect(main.getByText('No history data available')).toBeVisible()
+    expect(main.queryByText('No vendor data available')).not.toBeInTheDocument()
+    expect(main.getByRole('tab', { name: 'Week' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
     expect(main.queryByText('Unable to load rankings')).not.toBeInTheDocument()
     expect(api.get).not.toHaveBeenCalled()
     expect(localStorage.getItem(THEME_STORAGE_KEYS.mode)).toBe('light')
@@ -120,6 +132,34 @@ describe('rankings page', () => {
     expect(localStorage.getItem(THEME_STORAGE_KEYS.mode)).toBe('light')
     expect(document.documentElement).toHaveClass('light')
     expect(document.documentElement).not.toHaveClass('dark')
+  })
+
+  it('keeps the ranking sections for a partial snapshot with just one mover', async () => {
+    client.setQueryData(['rankings', 'week'], {
+      success: true,
+      data: {
+        ...emptySnapshot,
+        top_movers: [
+          {
+            model_name: 'test-mover',
+            vendor: 'test-vendor',
+            rank_delta: 1,
+            current_rank: 2,
+            growth_pct: 1,
+          },
+        ],
+      } satisfies RankingsSnapshot,
+    })
+    await renderRankings()
+    const main = within(await screen.findByRole('main'))
+    expect(main.getByRole('link', { name: 'test-mover' })).toBeVisible()
+    expect(main.getAllByText('No history data available')).toHaveLength(2)
+    expect(main.getByText('No models match the selected filters')).toBeVisible()
+    expect(main.getByText('No vendor data available')).toBeVisible()
+    expect(main.getByText('No notable drops right now')).toBeVisible()
+    expect(
+      main.queryByRole('navigation', { name: 'Model capabilities' })
+    ).not.toBeInTheDocument()
   })
 
   it('preserves the query error message without presenting a failed request as empty rankings', async () => {

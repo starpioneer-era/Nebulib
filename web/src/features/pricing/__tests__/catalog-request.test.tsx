@@ -25,7 +25,7 @@ import {
   Outlet,
   RouterProvider,
 } from '@tanstack/react-router'
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -121,6 +121,20 @@ async function renderCatalog(initialEntry = '/pricing') {
 }
 
 describe('model catalog request states', () => {
+  it('marks exactly one current category on entry, filtering and reset', async () => {
+    const user = userEvent.setup()
+    await renderCatalog()
+    const nav = within(
+      await screen.findByRole('navigation', { name: 'Model capabilities' })
+    )
+    const current = () => nav.getByRole('link', { current: 'page' })
+    expect(current()).toHaveTextContent('All')
+    await user.click(nav.getByRole('link', { name: 'Images' }))
+    await waitFor(() => expect(current()).toHaveTextContent('Images'))
+    await user.click(nav.getByRole('link', { name: 'All' }))
+    await waitFor(() => expect(current()).toHaveTextContent('All'))
+  })
+
   it('shows a retryable error instead of an empty catalog after a network failure', async () => {
     loadPricing.mockRejectedValue(new Error('Network unavailable'))
     await renderCatalog()
@@ -196,6 +210,14 @@ describe('model catalog request states', () => {
     await renderCatalog()
 
     expect(await screen.findByText('No models are listed yet.')).toBeVisible()
+    expect(screen.getByRole('link', { name: 'API setup' })).toHaveAttribute(
+      'href',
+      '/docs#api-setup'
+    )
+    expect(screen.getByRole('link', { name: 'Client setup' })).toHaveAttribute(
+      'href',
+      '/docs#clients'
+    )
     expect(
       screen.getByText('This site currently has 0 models enabled')
     ).toBeVisible()

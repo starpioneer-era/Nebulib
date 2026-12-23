@@ -16,6 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { Activity } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -40,6 +41,10 @@ export function RankingsHero(props: RankingsHeroProps) {
   return (
     <section className='rankings-hero'>
       <div className='min-w-0'>
+        <div className='rankings-signal'>
+          <Activity size={17} aria-hidden='true' />
+          {t('API usage')}
+        </div>
         <h1>{t('Rankings')}</h1>
         <p className='rankings-hero-description'>
           {t(

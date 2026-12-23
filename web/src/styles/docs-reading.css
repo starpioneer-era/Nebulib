@@ -591,3 +591,175 @@ html:root[data-site-style='professional']
     padding-top: 16px;
   }
 }
+
+.guide-step-mark {
+  display: none;
+}
+html:root[data-site-style='professional']:not([data-carbon]) .docs-ui-trial {
+  .docs-page-shell {
+    width: min(1200px, calc(100% - clamp(32px, 7vw, 96px)));
+    padding-top: 90px;
+  }
+  .docs-page-intro {
+    padding: 24px 0;
+    gap: 18px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    &::after {
+      content: none;
+    }
+    h1 {
+      font-size: clamp(30px, 3vw, 40px);
+      letter-spacing: -0.03em;
+      color: #10213c;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+  }
+  .docs-eyebrow {
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .docs-page-description {
+    margin-top: 9px;
+    line-height: 1.65;
+    font-size: 15px;
+  }
+  .docs-reference-link {
+    padding: 11px 14px;
+    background: var(--card);
+    font-size: 14px;
+    color: var(--primary);
+  }
+  .docs-reading-layout {
+    gap: clamp(24px, 3vw, 42px);
+  }
+  .docs-sidebar {
+    border: none;
+    padding: 0 8px 20px 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .docs-search-field input {
+    background: var(--card);
+  }
+  .docs-article-list {
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 22px #102d5605;
+    border-radius: 18px;
+  }
+  .docs-reader-toolbar {
+    font-size: 13px;
+    padding: 14px clamp(20px, 3vw, 36px);
+    border-color: var(--border);
+  }
+  .docs-reader-toolbar span:first-child {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .docs-article {
+    padding: clamp(20px, 3vw, 36px);
+  }
+  .docs-article-heading h2 {
+    font-weight: 700;
+  }
+  .docs-article-intro {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .docs-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+      &:hover,
+      &:focus-within {
+        border-color: #9ebffa;
+        box-shadow: 0 4px 14px #1853ae0d;
+      }
+      border: 1px solid #dce7f7;
+      border-radius: 14px;
+      padding: 20px 18px;
+      background: linear-gradient(145deg, #eef5ff 0%, #fafcff 72%);
+    }
+    .docs-step-number {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: auto;
+      height: auto;
+      border: 0;
+      background: none;
+      color: #728bab;
+      font:
+        500 14px/1.4 ui-monospace,
+        monospace;
+    }
+    .guide-step-mark {
+      display: block;
+      color: var(--primary);
+    }
+    li > div {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    h3 {
+      margin: 0;
+      color: #132a4d;
+      font-size: 17px;
+      font-weight: 650;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 8px 0 18px;
+    }
+    .docs-text-link {
+      margin-top: auto;
+      align-self: flex-start;
+      font-weight: 600;
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
+    }
+    @media (max-width: 1080px) {
+      grid-template-columns: 1fr;
+      li {
+        gap: 12px;
+      }
+      p {
+        margin-block: 6px 12px;
+      }
+    }
+  }
+  @media (max-width: 767px) {
+    .docs-page-shell {
+      padding-top: 76px;
+    }
+    .docs-page-intro {
+      align-items: flex-start;
+    }
+    .docs-sidebar {
+      padding: 0;
+    }
+    .docs-reading-layout {
+      gap: 12px;
+      padding-top: 20px;
+    }
+    .docs-article-list {
+      border-radius: 12px;
+    }
+  }
+}

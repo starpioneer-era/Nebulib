@@ -16,6 +16,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRouter,
+  RouterProvider,
+} from '@tanstack/react-router'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
@@ -23,15 +29,25 @@ import { describe, expect, it, vi } from 'vitest'
 import { EmptyState } from '../components/empty-state'
 
 describe('model catalog empty states', () => {
-  it('explains an empty catalog without suggesting a filter problem', () => {
-    render(
-      <EmptyState
-        catalogEmpty
-        hasActiveFilters={false}
-        onClearFilters={vi.fn()}
-      />
-    )
-    expect(screen.getByText('No models are listed yet.')).toBeVisible()
+  it('explains an empty catalog and provides setup links without suggesting a filter problem', async () => {
+    const user = userEvent.setup()
+    const router = createRouter({
+      routeTree: createRootRoute({
+        component: () => (
+          <EmptyState
+            catalogEmpty
+            hasActiveFilters={false}
+            onClearFilters={vi.fn()}
+          />
+        ),
+      }),
+      history: createMemoryHistory({ initialEntries: ['/'] }),
+    })
+    await router.load()
+    render(<RouterProvider router={router} />)
+    expect(await screen.findByText('No models are listed yet.')).toBeVisible()
+    await user.tab()
+    expect(screen.getByRole('link', { name: 'API setup' })).toHaveFocus()
     expect(
       screen.getByText(
         'Check the model catalog later for available models and pricing.'
@@ -64,6 +80,9 @@ describe('model catalog empty states', () => {
     ).toHaveFocus()
     await user.keyboard('{Enter}')
     expect(reset).toHaveBeenCalledOnce()
+    expect(
+      screen.queryByRole('navigation', { name: 'Quickstart' })
+    ).not.toBeInTheDocument()
   })
 
   it('retains filter guidance and reset when an existing catalog is filtered out', async () => {

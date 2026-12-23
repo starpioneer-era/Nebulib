@@ -986,3 +986,79 @@ html:root[data-site-style='professional'] .rankings-ui-trial {
     }
   }
 }
+
+/* Inner pages share a steady header with the same measure as their content. */
+html:root[data-site-style='professional']:not([data-carbon])
+  .site-public-header:has([data-slot='home-return']) {
+  background: #fffffffa;
+  border-bottom: 1px solid #dfe7f2;
+  > div {
+    width: min(1200px, calc(100% - clamp(32px, 7vw, 96px)));
+    padding: 0;
+  }
+  nav {
+    height: 66px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    > div:first-child > a:first-child {
+      gap: 8px;
+      color: #142440;
+      > span {
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+    }
+    [data-slot='home-return'] {
+      position: relative;
+      background: transparent;
+      border: 0;
+      color: #3660a3;
+      font-weight: 550;
+      &:hover {
+        color: var(--primary);
+        background: #eff5ff;
+      }
+    }
+    .site-primary-nav-link {
+      position: relative;
+      font-weight: 550;
+      &[aria-current='page'] {
+        color: #185ae6;
+        background: transparent;
+        box-shadow: none;
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -14px;
+          height: 3px;
+          background: currentColor;
+          border-radius: 3px 3px 0 0;
+          inset-inline: 12px;
+        }
+      }
+    }
+    @media (max-width: 639px) {
+      height: 60px;
+      [data-slot='home-return'] {
+        padding-inline: 0;
+      }
+      @container system-brand (min-width:190px) {
+        > div:first-child > a:first-child {
+          display: flex;
+        }
+        > div:first-child > a:first-child > span {
+          font-size: 17px;
+        }
+        [data-slot='home-return'] {
+          padding-inline: 6px;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}

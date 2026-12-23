@@ -17,10 +17,11 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, Info } from 'lucide-react'
+import { ArrowUpRight, Boxes, Info, KeyRound, Wallet } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { ApiBaseAddress } from '@/components/api-base-address'
 import { CopyButton } from '@/components/copy-button'
 import { LoadingState } from '@/components/loading-state'
 import {
@@ -52,6 +53,7 @@ export function DocsTopicContent(props: DocsTopicContentProps) {
     const steps = [
       {
         title: t('Choose your model'),
+        icon: Boxes,
         description: t(
           'Check model availability and pricing before you start.'
         ),
@@ -60,6 +62,7 @@ export function DocsTopicContent(props: DocsTopicContentProps) {
       },
       {
         title: t('Check your balance'),
+        icon: Wallet,
         description: t(
           'Review the model price and make sure your balance covers the request.'
         ),
@@ -68,6 +71,7 @@ export function DocsTopicContent(props: DocsTopicContentProps) {
       },
       {
         title: t('Create your API key'),
+        icon: KeyRound,
         description: t('Generate a key in the console and keep it private.'),
         action: t('Manage API keys'),
         to: '/keys' as const,
@@ -79,6 +83,7 @@ export function DocsTopicContent(props: DocsTopicContentProps) {
           {steps.map((step, index) => (
             <li key={step.to}>
               <span className='docs-step-number' aria-hidden='true'>
+                <step.icon className='guide-step-mark' size={21} />
                 {index + 1}
               </span>
               <div>
@@ -92,6 +97,9 @@ export function DocsTopicContent(props: DocsTopicContentProps) {
             </li>
           ))}
         </ol>
+        <div className='mt-5'>
+          <ApiBaseAddress baseUrl={props.baseUrl} />
+        </div>
         <nav aria-label={t('Next steps')} className='mt-8 space-y-3'>
           <h3 className='text-base font-semibold'>{t('Next steps')}</h3>
           <div className='grid gap-3 lg:grid-cols-3'>

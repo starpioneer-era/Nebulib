@@ -17,7 +17,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import type { ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
 
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
@@ -27,8 +26,7 @@ interface PanelWrapperProps {
   description?: ReactNode
   loading?: boolean
   empty?: boolean
-  emptyMessage?: string
-  height?: string
+  emptyContent?: ReactNode
   className?: string
   contentClassName?: string
   headerActions?: ReactNode
@@ -68,42 +66,33 @@ function PanelHeader(props: {
 }
 
 export function PanelWrapper(props: PanelWrapperProps) {
-  const { t } = useTranslation()
-  const resolvedEmptyMessage = props.emptyMessage ?? t('No data available')
-  const height = props.height ?? 'h-64'
   const frameClassName = cn(
-    'dashboard-panel min-w-0 overflow-hidden rounded-2xl border bg-card shadow-xs',
+    'dashboard-panel h-full min-w-0 overflow-hidden rounded-2xl border bg-card shadow-xs',
     props.className
   )
 
+  let body: ReactNode
   if (props.loading) {
-    return (
-      <div className={frameClassName}>
-        <PanelHeader title={props.title} description={props.description} />
-        <div className={cn('p-4 sm:p-5', props.contentClassName)}>
-          <Skeleton className={`w-full ${height}`} />
-        </div>
+    body = (
+      <div className='space-y-3 p-5'>
+        <Skeleton className='h-5 w-3/4' />
+        <Skeleton className='h-5 w-full' />
+        <Skeleton className='h-5 w-1/2' />
+      </div>
+    )
+  } else if (props.empty) {
+    body = (
+      <div className='space-y-3 px-4 py-4 text-sm sm:px-5'>
+        {props.emptyContent}
+      </div>
+    )
+  } else {
+    body = (
+      <div className={cn('p-4 sm:p-5', props.contentClassName)}>
+        {props.children}
       </div>
     )
   }
-
-  if (props.empty) {
-    return (
-      <div className={frameClassName}>
-        <PanelHeader title={props.title} description={props.description} />
-        <div
-          className={cn(
-            'text-muted-foreground flex items-center justify-center px-4 text-sm',
-            height,
-            props.contentClassName
-          )}
-        >
-          {resolvedEmptyMessage}
-        </div>
-      </div>
-    )
-  }
-
   return (
     <div className={frameClassName}>
       <PanelHeader
@@ -111,9 +100,7 @@ export function PanelWrapper(props: PanelWrapperProps) {
         description={props.description}
         actions={props.headerActions}
       />
-      <div className={cn('p-4 sm:p-5', props.contentClassName)}>
-        {props.children}
-      </div>
+      {body}
     </div>
   )
 }

@@ -237,3 +237,133 @@ For commercial licensing, please contact support@quantumnous.com
     text-align: left;
   }
 }
+.rankings-breakdown {
+  display: contents;
+}
+.rankings-ui-trial .rankings-quiet {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 10px;
+  padding: 20px;
+  background-image: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--primary) 6%, transparent),
+    transparent
+  );
+  ul {
+    grid-column: 1/-1;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  li svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  @media (min-width: 960px) {
+    grid-template-columns: auto minmax(0, auto) 1fr;
+    padding: 24px;
+    ul {
+      grid-column: 3;
+      margin-inline-start: auto;
+      padding-inline-start: 16px;
+    }
+  }
+}
+.rankings-explore {
+  padding-block: 8px;
+  overflow-wrap: anywhere;
+}
+.rankings-explore .rankings-card:hover {
+  border-color: var(--primary);
+}
+
+.rankings-signal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+html:root[data-site-style='professional']:not([data-carbon])
+  .rankings-ui-trial {
+  .rankings-page-shell {
+    width: min(1200px, calc(100% - clamp(32px, 7vw, 96px)));
+    padding-top: 90px;
+    gap: 22px;
+  }
+  .rankings-hero {
+    align-items: center;
+    padding: 24px 0 30px;
+    gap: 24px;
+    &::after {
+      content: none;
+    }
+    h1 {
+      color: #10213c;
+      font-size: clamp(32px, 3.25vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+    }
+  }
+  .rankings-hero-description {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .rankings-period-tabs [data-slot='tabs-list'] {
+    background: #eaf0f8;
+    border-color: #dfe8f4;
+    border-radius: 12px;
+  }
+  .rankings-period-tabs [data-slot='tabs-trigger'] {
+    border-radius: 9px;
+    min-height: 40px;
+  }
+  .rankings-period-tabs [data-slot='tabs-trigger'][aria-selected='true'] {
+    background: #245eea;
+    color: white;
+    border-color: #245eea;
+    box-shadow: 0 3px 6px #174cac20;
+  }
+  .rankings-breakdown {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    .rankings-pulse-grid {
+      grid-column: 1/-1;
+    }
+    .rankings-leaderboard,
+    .rankings-vendor-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (max-width: 1023px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .rankings-card {
+    border-radius: 16px;
+  }
+  .rankings-card-header {
+    background: linear-gradient(120deg, #f5f9ff, #fff);
+    padding: 22px 24px;
+  }
+  .rankings-list-block {
+    background: #f9fbff;
+  }
+  @media (max-width: 760px) {
+    .rankings-hero {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .rankings-page-shell {
+      padding-top: 76px;
+    }
+  }
+}

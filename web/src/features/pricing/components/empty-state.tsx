@@ -16,7 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Boxes, Search } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { ArrowUpRight, Boxes, Cable, Code2, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { EmptyState as SharedEmptyState } from '@/components/empty-state'
@@ -45,23 +46,53 @@ export function EmptyState(props: EmptyStateProps) {
   }
 
   return (
-    <SharedEmptyState
-      className='pricing-catalog-empty'
-      bordered
-      icon={props.catalogEmpty ? Boxes : Search}
-      title={
-        props.catalogEmpty
-          ? t('No models are listed yet.')
-          : t('No models found')
-      }
-      description={description}
-      action={
-        props.hasActiveFilters || hasSearch ? (
-          <Button variant='outline' size='sm' onClick={props.onClearFilters}>
-            {t('Clear all filters')}
-          </Button>
-        ) : undefined
-      }
-    />
+    <>
+      <SharedEmptyState
+        className='pricing-catalog-empty'
+        bordered
+        icon={props.catalogEmpty ? Boxes : Search}
+        title={
+          props.catalogEmpty
+            ? t('No models are listed yet.')
+            : t('No models found')
+        }
+        description={description}
+        action={
+          props.hasActiveFilters || hasSearch ? (
+            <Button variant='outline' size='sm' onClick={props.onClearFilters}>
+              {t('Clear all filters')}
+            </Button>
+          ) : undefined
+        }
+      />
+      {props.catalogEmpty && (
+        <nav aria-label={t('Quickstart')} className='pricing-start-links'>
+          <Link to='/docs' hash='api-setup' aria-label={t('API setup')}>
+            <Code2 aria-hidden='true' />
+            <span>
+              <strong>{t('API setup')}</strong>
+              <small>
+                {t(
+                  'Find your API address and the fields needed for a request.'
+                )}
+              </small>
+            </span>
+            <ArrowUpRight aria-hidden='true' />
+          </Link>
+          <Link to='/docs' hash='clients' aria-label={t('Client setup')}>
+            <Cable aria-hidden='true' />
+            <span>
+              <strong>{t('Client setup')}</strong>
+              <small>
+                {t(
+                  'Choose a compatible provider format in the app, then enter the API address, your key, and the model name.'
+                )}
+              </small>
+            </span>
+            <ArrowUpRight aria-hidden='true' />
+          </Link>
+        </nav>
+      )}
+    </>
   )
 }

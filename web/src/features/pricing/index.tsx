@@ -22,7 +22,14 @@ import {
   useSearch,
   useNavigate,
 } from '@tanstack/react-router'
-import { Boxes, Cable, Columns2, ReceiptText } from 'lucide-react'
+import {
+  Boxes,
+  Cable,
+  Columns2,
+  LayoutGrid,
+  ReceiptText,
+  Sparkles,
+} from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -234,21 +241,26 @@ export function Pricing() {
         <PageTransition className='pricing-page-shell'>
           <header className='pricing-page-intro'>
             <div className='pricing-page-title'>
-              <p className='pricing-eyebrow'>{t('Models on this platform')}</p>
+              <div className='catalog-meta'>
+                <Boxes size={17} aria-hidden='true' />
+                {hasRequestError
+                  ? t('Models on this platform')
+                  : t('This site currently has {{count}} models enabled', {
+                      count: models?.length || 0,
+                    })}
+              </div>
               <h1>{t('Model marketplace')}</h1>
               <p className='pricing-page-description'>
-                {t(
-                  'Choose a model, review its price, and check the API details before you connect.'
+                {selected ? (
+                  <>
+                    <strong>{selected.title}</strong> · {selected.description}
+                  </>
+                ) : (
+                  t(
+                    'Choose a model, review its price, and check the API details before you connect.'
+                  )
                 )}
               </p>
-              {!hasRequestError && (
-                <p className='pricing-model-count'>
-                  <span aria-hidden='true' />
-                  {t('This site currently has {{count}} models enabled', {
-                    count: models?.length || 0,
-                  })}
-                </p>
-              )}
               <div className='mt-4 flex flex-wrap gap-2'>
                 {!hasRequestError &&
                   (filteredModels.length > 0 ||
@@ -268,72 +280,49 @@ export function Pricing() {
                   variant='outline'
                   render={<Link to='/examples' />}
                 >
+                  <Sparkles aria-hidden='true' />
                   {t('Creative examples')}
                 </Button>
               </div>
             </div>
-            {selected ? (
-              <aside className='flex items-center justify-center gap-4 rounded-xl border bg-white/70 px-4 py-2 text-slate-800'>
-                <img
-                  className='size-24 shrink-0 object-contain sm:size-32'
-                  src={`/images/marketplace-${selected.id}.jpg`}
-                  alt=''
-                />
-                <div>
-                  <h2 className='font-semibold'>{selected.title}</h2>
-                  <p className='mt-1 text-sm'>{selected.description}</p>
-                </div>
-              </aside>
-            ) : (
-              <aside
-                className='pricing-reading-guide'
-                aria-labelledby='pricing-guide-title'
-              >
-                <h2 id='pricing-guide-title'>{t('Before you connect')}</h2>
-                <ul>
-                  <li>
-                    <Boxes aria-hidden='true' />
-                    <div>
-                      <h3>{t('Model capabilities')}</h3>
-                      <p>{t('Check supported tasks and input types.')}</p>
-                    </div>
-                  </li>
-                  <li>
-                    <ReceiptText aria-hidden='true' />
-                    <div>
-                      <h3>{t('Model rates')}</h3>
-                      <p>{t('Check the billing unit and account group.')}</p>
-                    </div>
-                  </li>
-                  <li>
-                    <Cable aria-hidden='true' />
-                    <div>
-                      <h3>{t('API reference')}</h3>
-                      <p>
-                        {t('Use the endpoint format listed for the model.')}
-                      </p>
-                    </div>
-                  </li>
-                </ul>
-              </aside>
-            )}
+            <div className='catalog-art' aria-hidden='true' />
           </header>
-          <nav
-            aria-label={t('Model capabilities')}
-            className='pricing-category-nav flex flex-wrap gap-2 pb-3'
-          >
-            {[{ id: undefined, label: t('All') }, ...catalog].map((item) => (
-              <Link
-                key={item.id || 'all'}
-                to='/pricing'
-                search={{ ...search, category: item.id }}
-                activeOptions={{ exact: true, explicitUndefined: true }}
-                className='rounded-lg border px-3 py-2 text-sm aria-[current=page]:border-blue-600 aria-[current=page]:text-blue-600'
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <div className='catalog-discovery'>
+            <nav
+              aria-label={t('Model capabilities')}
+              className='pricing-category-nav flex flex-wrap gap-2 pb-3'
+            >
+              {[
+                { id: undefined, label: t('All'), icon: LayoutGrid },
+                ...catalog,
+              ].map((item) => (
+                <Link
+                  key={item.id || 'all'}
+                  to='/pricing'
+                  search={{ ...search, category: item.id }}
+                  activeOptions={{ exact: true, explicitUndefined: true }}
+                  aria-current={category === item.id ? 'page' : undefined}
+                  className='rounded-lg border px-3 py-2 text-sm aria-[current=page]:border-blue-600 aria-[current=page]:text-blue-600'
+                >
+                  <item.icon size={17} aria-hidden='true' />
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            {!hasRequestError && (
+              <div className='pricing-search-panel'>
+                <SearchBar
+                  value={searchInput}
+                  onChange={setSearchInput}
+                  onClear={clearSearch}
+                  placeholder={t(
+                    'Search model name, provider, endpoint, or tag...'
+                  )}
+                  className='pricing-model-search'
+                />
+              </div>
+            )}
+          </div>
           {hasRequestError ? (
             <main
               className='pricing-results bg-card min-w-0 rounded-xl border p-6'
@@ -357,20 +346,6 @@ export function Pricing() {
             </main>
           ) : (
             <>
-              <div className='pricing-search-panel'>
-                <div className='pricing-search-caption'>
-                  <span>{t('Search models')}</span>
-                </div>
-                <SearchBar
-                  value={searchInput}
-                  onChange={setSearchInput}
-                  onClear={clearSearch}
-                  placeholder={t(
-                    'Search model name, provider, endpoint, or tag...'
-                  )}
-                  className='pricing-model-search'
-                />
-              </div>
               <div className='pricing-catalog-layout'>
                 <PricingSidebar
                   quotaTypeFilter={quotaTypeFilter}
@@ -432,6 +407,37 @@ export function Pricing() {
                 </main>
               </div>
 
+              <aside
+                className='pricing-reading-guide'
+                aria-labelledby='pricing-guide-title'
+              >
+                <h2 id='pricing-guide-title'>{t('Before you connect')}</h2>
+                <ul>
+                  <li>
+                    <Boxes aria-hidden='true' />
+                    <div>
+                      <h3>{t('Model capabilities')}</h3>
+                      <p>{t('Check supported tasks and input types.')}</p>
+                    </div>
+                  </li>
+                  <li>
+                    <ReceiptText aria-hidden='true' />
+                    <div>
+                      <h3>{t('Model rates')}</h3>
+                      <p>{t('Check the billing unit and account group.')}</p>
+                    </div>
+                  </li>
+                  <li>
+                    <Cable aria-hidden='true' />
+                    <div>
+                      <h3>{t('API reference')}</h3>
+                      <p>
+                        {t('Use the endpoint format listed for the model.')}
+                      </p>
+                    </div>
+                  </li>
+                </ul>
+              </aside>
               {selectedModel && (
                 <ModelDetailsDrawer
                   open={Boolean(selectedModel)}

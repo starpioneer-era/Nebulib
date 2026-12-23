@@ -17,8 +17,18 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, Check, PenLine } from 'lucide-react'
-import { useState } from 'react'
+import {
+  ArrowUpRight,
+  AudioLines,
+  BookOpen,
+  Check,
+  Image,
+  Palette,
+  PenLine,
+  Layers,
+  Quote,
+} from 'lucide-react'
+import { useRef, useState, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CopyButton } from '@/components/copy-button'
@@ -31,15 +41,40 @@ import { PosterStudio } from './poster-studio'
 
 import '@/styles/creative-examples.css'
 
+const collectionIcons: Record<string, typeof Image> = {
+  poster: Image,
+  music: AudioLines,
+  fiction: BookOpen,
+}
+
+const posterColors: Record<Piece['cover'], string[]> = {
+  'night-train': ['#101F30', '#F7E5BB', '#F05436'],
+  'tide-table': ['#144E50', '#84BBAD', '#BBBC9B'],
+  'after-hours': ['#2F164C', '#E7FE54', '#FF7958'],
+  'cold-brew': ['#102624', '#CE8746', '#FFF0BA'],
+}
+
 function posterUrl(piece: Piece) {
   if (piece.cover === 'cold-brew') return '/images/examples/cold-brew.webp'
   return `/images/examples/${piece.cover}.svg`
 }
 
-function CollectionViewer(props: { pieces: Piece[] }) {
+function CollectionViewer(props: {
+  pieces: Piece[]
+  collections: ReturnType<typeof useCreativeCollections>
+  cover: Piece['cover']
+  onSelect: (piece: Piece) => void
+  stage: RefObject<HTMLDivElement | null>
+}) {
   const { t } = useTranslation()
-  const [index, setIndex] = useState(0)
-  const piece = props.pieces[index]
+  const piece =
+    props.pieces.find((item) => item.cover === props.cover) ?? props.pieces[0]
+  const related = props.collections.flatMap(({ id, title, pieces }) => {
+    const work = pieces.find(
+      (item) => item.cover === piece.cover && item.kind !== piece.kind
+    )
+    return work ? [{ work, title, Icon: collectionIcons[id] }] : []
+  })
 
   return (
     <div className='creative-case'>
@@ -50,22 +85,28 @@ function CollectionViewer(props: { pieces: Piece[] }) {
       >
         <h2>{t('Choose a piece')}</h2>
         <div className='creative-choices'>
-          {props.pieces.map((item, i) => (
+          {props.pieces.map((item) => (
             <Button
               key={item.cover}
-              aria-pressed={i === index}
+              aria-pressed={piece.cover === item.cover}
               variant='ghost'
               className='creative-choice'
-              onClick={() => setIndex(i)}
+              onClick={() => props.onSelect(item)}
             >
               <img src={posterUrl(item)} alt='' width='30' height='40' />
               <span>{item.title}</span>
-              {i === index && <Check size={15} aria-hidden='true' />}
+              {piece.cover === item.cover && (
+                <Check size={15} aria-hidden='true' />
+              )}
             </Button>
           ))}
         </div>
       </div>
       <div
+        ref={props.stage}
+        tabIndex={-1}
+        aria-label={piece.title}
+        role='group'
         className='creative-mount'
         data-cover={piece.cover}
         data-kind={piece.kind}
@@ -116,7 +157,10 @@ function CollectionViewer(props: { pieces: Piece[] }) {
         )}
       </div>
       <aside className='creative-brief'>
-        <h2>{t('The prompt')}</h2>
+        <h2>
+          <Quote size={17} aria-hidden='true' />
+          {t('The prompt')}
+        </h2>
         <p>{piece.prompt}</p>
         <div className='flex flex-wrap items-center gap-2'>
           {piece.cover === 'cold-brew' && <PosterStudio />}
@@ -140,6 +184,50 @@ function CollectionViewer(props: { pieces: Piece[] }) {
             {t('Copy prompt')}
           </CopyButton>
         </div>
+        {piece.kind === 'poster' && (
+          <div className='creative-supplement'>
+            <h2>
+              <Palette size={17} aria-hidden='true' />
+              {t('Color')}
+            </h2>
+            <div className='poster-palette'>
+              {posterColors[piece.cover].map((color) => (
+                <CopyButton
+                  key={color}
+                  value={color}
+                  variant='ghost'
+                  size='sm'
+                  aria-label={color}
+                  tooltip={t('Copy to clipboard')}
+                >
+                  <span aria-hidden='true' style={{ backgroundColor: color }} />
+                  {color}
+                </CopyButton>
+              ))}
+            </div>
+          </div>
+        )}
+        {related.length > 0 && (
+          <div className='creative-supplement'>
+            <h2>
+              <Layers size={17} aria-hidden='true' />
+              {t('More')}
+            </h2>
+            {related.map(({ work, title, Icon }) => (
+              <Button
+                variant='ghost'
+                className='creative-companion'
+                key={work.kind}
+                onClick={() => props.onSelect(work)}
+              >
+                <Icon aria-hidden='true' />
+                <span>{title}</span>
+                <strong>{work.title}</strong>
+                <ArrowUpRight aria-hidden='true' />
+              </Button>
+            ))}
+          </div>
+        )}
       </aside>
     </div>
   )
@@ -148,31 +236,60 @@ function CollectionViewer(props: { pieces: Piece[] }) {
 export function CreativeExamples() {
   const { t } = useTranslation()
   const collections = useCreativeCollections()
+  const [active, setActive] = useState('poster')
+  const [cover, setCover] = useState<Piece['cover']>('night-train')
+  const stage = useRef<HTMLDivElement>(null)
+  function selectWork(piece: Piece) {
+    setCover(piece.cover)
+    if (piece.kind !== active) {
+      setActive(piece.kind)
+      requestAnimationFrame(() => {
+        stage.current?.focus({ preventScroll: true })
+        stage.current?.scrollIntoView?.({ block: 'nearest' })
+      })
+    }
+  }
   return (
     <PublicLayout showMainContainer={false}>
       <main className='creative-gallery'>
-        <header className='creative-heading'>
-          <h1>{t('Creative examples')}</h1>
-          <p>
-            {t(
-              'Browse posters, listen to original music and read short fiction. Each piece includes its creative brief.'
-            )}
-          </p>
-        </header>
-        <Tabs defaultValue='poster'>
-          <TabsList
-            aria-label={t('Creative examples')}
-            className='creative-tabs'
-          >
-            {collections.map((collection) => (
-              <TabsTrigger key={collection.id} value={collection.id}>
-                {collection.title}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+        <Tabs
+          value={active}
+          onValueChange={(value) => setActive(String(value))}
+          className='creative-workspace'
+        >
+          <header className='creative-heading'>
+            <div>
+              <h1>{t('Creative examples')}</h1>
+              <p>
+                {t(
+                  'Browse posters, listen to original music and read short fiction. Each piece includes its creative brief.'
+                )}
+              </p>
+            </div>
+            <TabsList
+              aria-label={t('Creative examples')}
+              className='creative-tabs'
+            >
+              {collections.map((collection) => {
+                const Icon = collectionIcons[collection.id] ?? Image
+                return (
+                  <TabsTrigger key={collection.id} value={collection.id}>
+                    <Icon aria-hidden='true' size={17} />
+                    {collection.title}
+                  </TabsTrigger>
+                )
+              })}
+            </TabsList>
+          </header>
           {collections.map((collection) => (
             <TabsContent key={collection.id} value={collection.id}>
-              <CollectionViewer pieces={collection.pieces} />
+              <CollectionViewer
+                pieces={collection.pieces}
+                collections={collections}
+                cover={cover}
+                onSelect={selectWork}
+                stage={stage}
+              />
             </TabsContent>
           ))}
         </Tabs>

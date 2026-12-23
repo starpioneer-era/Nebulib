@@ -16,7 +16,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useNavigate, useSearch } from '@tanstack/react-router'
+import { Link, useNavigate, useSearch } from '@tanstack/react-router'
+import {
+  ArrowUpRight,
+  ChartNoAxesColumn,
+  ChartPie,
+  History,
+  TrendingDown,
+  TrendingUp,
+} from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -26,6 +34,7 @@ import { Footer } from '@/components/layout/components/footer'
 import { PageTransition } from '@/components/page-transition'
 import { Skeleton } from '@/components/ui/skeleton'
 import { SiteThemeScope } from '@/context/site-style-provider'
+import { useCapabilityCatalog } from '@/features/pricing/capability-catalog'
 
 import {
   MarketShareSection,
@@ -76,8 +85,17 @@ export function Rankings() {
       />
     )
   } else {
-    content = (
-      <>
+    const noUsage =
+      !snapshot.models_history?.points?.length &&
+      !snapshot.vendor_share_history?.points?.length &&
+      !snapshot.models.length &&
+      !snapshot.vendors.length &&
+      !snapshot.top_movers.length &&
+      !snapshot.top_droppers.length
+    content = noUsage ? (
+      <RankingsEmpty />
+    ) : (
+      <div className='rankings-breakdown'>
         <ModelsSection
           history={snapshot.models_history}
           rows={snapshot.models}
@@ -92,7 +110,7 @@ export function Rankings() {
           movers={snapshot.top_movers}
           droppers={snapshot.top_droppers}
         />
-      </>
+      </div>
     )
   }
 
@@ -114,6 +132,79 @@ export function Rankings() {
         </PublicLayout>
       </div>
     </SiteThemeScope>
+  )
+}
+
+function RankingsEmpty() {
+  const { t } = useTranslation()
+  const categories = useCapabilityCatalog()
+  return (
+    <>
+      <div className='rankings-quiet rankings-card border'>
+        <History aria-hidden='true' className='text-primary size-5' />
+        <p role='status' className='font-semibold'>
+          {t('No history data available')}
+        </p>
+        <ul className='text-muted-foreground grid grid-cols-2 gap-x-5 gap-y-3 text-sm sm:flex sm:flex-wrap'>
+          <li>
+            <ChartNoAxesColumn aria-hidden='true' />
+            {t('Top Models')}
+          </li>
+          <li>
+            <ChartPie aria-hidden='true' />
+            {t('Market Share')}
+          </li>
+          <li>
+            <TrendingUp aria-hidden='true' />
+            {t('Trending up')}
+          </li>
+          <li>
+            <TrendingDown aria-hidden='true' />
+            {t('Trending down')}
+          </li>
+        </ul>
+      </div>
+      <nav aria-label={t('Model capabilities')} className='rankings-explore'>
+        <div className='mb-4 flex flex-wrap items-center justify-between gap-2'>
+          <h2 className='text-xl font-semibold'>
+            {t('Find a model for your task')}
+          </h2>
+          <Link
+            to='/pricing'
+            className='text-primary inline-flex min-h-10 items-center gap-1.5 text-sm font-medium hover:underline'
+          >
+            {t('Compare models & costs')}
+            <ArrowUpRight aria-hidden='true' className='size-4' />
+          </Link>
+        </div>
+        <div className='grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5'>
+          {categories.map(({ id, icon: Icon, label, title, description }) => (
+            <Link
+              key={id}
+              to='/pricing'
+              search={{ category: id }}
+              aria-label={label}
+              className='rankings-card group hover:border-primary/50 min-w-0 border p-4 transition-colors sm:p-5'
+            >
+              <div className='mb-4 flex items-center justify-between'>
+                <span className='bg-primary/10 text-primary flex size-10 items-center justify-center rounded-xl'>
+                  <Icon className='size-5' aria-hidden='true' />
+                </span>
+                <ArrowUpRight
+                  aria-hidden='true'
+                  className='text-muted-foreground group-hover:text-primary size-4'
+                />
+              </div>
+              <strong className='font-semibold'>{label}</strong>
+              <p className='text-muted-foreground mt-1.5 text-sm leading-relaxed'>
+                <span className='lg:hidden'>{title}</span>
+                <span className='hidden lg:inline'>{description}</span>
+              </p>
+            </Link>
+          ))}
+        </div>
+      </nav>
+    </>
   )
 }
 

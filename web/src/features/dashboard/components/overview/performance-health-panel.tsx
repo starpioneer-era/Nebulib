@@ -17,7 +17,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { useQuery } from '@tanstack/react-query'
-import { Gauge, HeartPulse, Timer } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { ArrowUpRight, Gauge, HeartPulse, Timer } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -100,6 +101,23 @@ export function PerformanceHealthPanel() {
           />
         </div>
 
+        {!loading && !hasData && (
+          <div className='flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs'>
+            <span className='text-muted-foreground'>
+              {metricsQuery.isError
+                ? t('Could not load')
+                : t('No performance data available')}
+            </span>
+            <Link
+              to='/dashboard/$section'
+              params={{ section: 'models' }}
+              className='text-primary inline-flex min-h-8 items-center gap-1 hover:underline'
+            >
+              {t('View model statistics and charts')}{' '}
+              <ArrowUpRight className='size-3.5' aria-hidden='true' />
+            </Link>
+          </div>
+        )}
         {loading ? (
           <div className='space-y-1'>
             {['success', 'latency', 'throughput'].map((key) => (
@@ -164,7 +182,7 @@ function MetricCell(props: {
         <IconBadge tone={props.tone} size='xs'>
           <Icon />
         </IconBadge>
-        <span className='truncate'>{props.label}</span>
+        <span className='break-words'>{props.label}</span>
       </div>
       {props.loading ? (
         <Skeleton className='mt-1.5 h-5 w-16' />

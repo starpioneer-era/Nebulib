@@ -35,7 +35,35 @@ import { PanelWrapper } from '../ui/panel-wrapper'
 
 export function FAQPanel() {
   const { t } = useTranslation()
-  const { items: list, loading } = useFAQ()
+  const { items, loading } = useFAQ()
+  const list: FAQItem[] = items.length
+    ? items
+    : [
+        {
+          question: t('Can I try a model without writing code?'),
+          answer: t(
+            'Open the playground, choose a model and enter a prompt. Check the model price before sending a request.'
+          ),
+        },
+        {
+          question: t('Can I use my existing AI client?'),
+          answer: t(
+            'Compatible clients can connect with your gateway address and API key. Check the documentation for the protocol your client supports.'
+          ),
+        },
+        {
+          question: t('Are all models ready to use?'),
+          answer: t(
+            'Available models depend on the channels configured by the administrator. Check the model catalog for this platform.'
+          ),
+        },
+        {
+          question: t('What does my balance pay for?'),
+          answer: t(
+            'Your balance covers model requests on this platform according to its pricing. Check the wallet for available payment options.'
+          ),
+        },
+      ]
 
   return (
     <PanelWrapper
@@ -49,12 +77,9 @@ export function FAQPanel() {
       }
       description={t('Answers for common access and billing questions')}
       loading={loading}
-      empty={!list.length}
-      emptyMessage={t('No FAQ entries available')}
-      height='h-80'
       contentClassName='p-0'
     >
-      <ScrollArea className='h-80'>
+      <ScrollArea className='dashboard-panel-scroll'>
         <Accordion className='w-full px-4 sm:px-5'>
           {list.map((item: FAQItem, idx: number) => {
             const key = item.id ?? `faq-${idx}`
@@ -71,7 +96,7 @@ export function FAQPanel() {
                   </Markdown>
                 </AccordionTrigger>
                 <AccordionContent>
-                  <Markdown className='text-muted-foreground/60 text-sm'>
+                  <Markdown className='text-muted-foreground text-sm leading-relaxed'>
                     {item.answer}
                   </Markdown>
                 </AccordionContent>

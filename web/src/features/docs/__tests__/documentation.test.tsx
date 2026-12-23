@@ -163,6 +163,20 @@ describe('Documentation center', () => {
     }
   )
 
+  it('lets a reader copy the site base URL directly from Quickstart', async () => {
+    const user = userEvent.setup()
+    await renderDocumentation({
+      server_address: 'https://gateway.example/relay/?source=ignore',
+    })
+    const guide = screen.getByRole('region', { name: 'Quickstart' })
+    await user.click(
+      within(guide).getByRole('button', { name: 'Copy API base URL' })
+    )
+    expect(await navigator.clipboard.readText()).toBe(
+      'https://gateway.example/relay/v1'
+    )
+  })
+
   it('keeps next steps available on mobile and preserves the selected model', async () => {
     const user = userEvent.setup()
     vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({

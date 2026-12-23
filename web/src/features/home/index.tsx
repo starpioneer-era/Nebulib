@@ -25,6 +25,7 @@ import { PublicLayout } from '@/components/layout'
 import { RichContent } from '@/components/rich-content'
 import { useSiteStyle } from '@/context/site-style-provider'
 import { useTheme } from '@/context/theme-provider'
+import { useMediaQuery } from '@/hooks/use-media-query'
 import { isLikelyHtml } from '@/lib/content-format'
 import { useAuthStore } from '@/stores/auth-store'
 
@@ -36,6 +37,7 @@ import { MarketplaceScene } from './components/sections/marketplace-scene'
 import { AccountTools } from './components/sections/platform-sections'
 import { SectionTrace } from './components/sections/section-trace'
 import { useHomePageContent } from './hooks'
+import { attachSectionScroll } from './lib/section-scroll'
 
 import '@/styles/home-trial.css'
 import '@/styles/site-design.css'
@@ -54,6 +56,9 @@ export function Home() {
   const business =
     style === 'professional' &&
     (defaultPlatform || params.get('layout') === 'business')
+  const smoothWheel = useMediaQuery(
+    'screen and (min-width: 761px) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+  )
   const { resolvedTheme } = useTheme()
   const { auth } = useAuthStore()
   const isAuthenticated = !!auth.user
@@ -145,7 +150,14 @@ export function Home() {
   return (
     <div className='site-design-surface home-ui-trial home-premium'>
       <PublicLayout showMainContainer={false}>
-        <div className={business ? 'business-home' : 'home-continuous-scene'}>
+        <div
+          ref={
+            business && platform === 'platform' && smoothWheel
+              ? attachSectionScroll
+              : undefined
+          }
+          className={business ? 'business-home' : 'home-continuous-scene'}
+        >
           <main>
             {business ? (
               <BusinessHome

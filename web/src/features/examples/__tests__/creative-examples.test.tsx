@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { readFileSync } from 'node:fs'
+
 import {
   createMemoryHistory,
   createRootRoute,
@@ -37,6 +39,29 @@ vi.mock('@/components/layout', () => ({
 afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
+})
+
+it('shows a visible swatch for each copyable color on the poster', async () => {
+  const styles = document.createElement('style')
+  styles.textContent = readFileSync('src/styles/creative-examples.css', 'utf8')
+  document.head.append(styles)
+  try {
+    render(<CreativeExamples />)
+    const colors = await screen.findAllByRole('button', {
+      name: /^#[A-F0-9]{6}$/,
+    })
+    expect(colors).toHaveLength(3)
+    for (const color of colors) {
+      const swatch = color.querySelector('span')
+      if (!swatch) throw new Error('Missing swatch')
+      expect(swatch).toHaveStyle({ backgroundColor: color.textContent ?? '' })
+      expect(
+        Number.parseFloat(getComputedStyle(swatch).height)
+      ).toBeGreaterThan(0)
+    }
+  } finally {
+    styles.remove()
+  }
 })
 
 it('previews each work and copies its visible prompt without sending a generation request', async () => {
@@ -70,6 +95,16 @@ it('previews each work and copies its visible prompt without sending a generatio
     'Music',
     'Short fiction',
   ])
+  const poster = within(screen.getByRole('tabpanel'))
+  await user.click(poster.getByRole('button', { name: '#F05436' }))
+  expect(await navigator.clipboard.readText()).toBe('#F05436')
+  await user.click(poster.getByRole('button', { name: 'Tide Table' }))
+  expect(poster.queryByText('#F05436')).not.toBeInTheDocument()
+  await user.click(
+    poster.getByRole('button', { name: /Short fiction.*Low water/ })
+  )
+  expect(tabs[2]).toHaveAttribute('aria-selected', 'true')
+  expect(screen.getByRole('heading', { name: 'Low water' })).toBeVisible()
   const prompts = new Set<string>()
   for (const tab of tabs) {
     await user.click(tab)

@@ -1,0 +1,141 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+
+.access-visual {
+  display: none;
+}
+html:root[data-site-style='professional']:not([data-carbon]) .access-page {
+  background: white;
+  > header {
+    padding: 24px clamp(20px, 4vw, 60px);
+    position: relative;
+  }
+  h1 {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+  .access-layout {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 0 0 clamp(24px, 7vh, 80px);
+  }
+  .access-form {
+    min-width: 0;
+    width: min(100%, 478px);
+    padding: 32px;
+    h2 {
+      font-size: clamp(28px, 2.3vw, 36px);
+      font-weight: 700;
+      text-align: start;
+    }
+    a {
+      color: #1956d9;
+    }
+    input:not([type='hidden'], [type='checkbox'], [data-input-otp]) {
+      min-height: 44px;
+    }
+    button[type='submit'] {
+      min-height: 46px;
+      font-size: 15px;
+    }
+  }
+  @media (min-width: 950px) {
+    background: linear-gradient(
+      90deg,
+      #eff5ff 49.95%,
+      #dbe7fa 50%,
+      white 50.07%
+    );
+    .access-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .access-visual {
+      display: grid;
+      justify-items: center;
+      gap: 20px;
+      p {
+        font-size: clamp(34px, 3.45vw, 62px);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+        max-width: 95%;
+        text-align: center;
+        color: #122644;
+      }
+      span {
+        display: block;
+        color: #245eea;
+      }
+      &::after {
+        content: '';
+        width: 100%;
+        height: clamp(235px, 24vw, 430px);
+        background: url('../../public/images/gateway-layers.svg') center/contain
+          no-repeat;
+      }
+    }
+  }
+  @media (max-width: 520px) {
+    > header {
+      padding: 16px 20px;
+    }
+    .access-form {
+      padding: 24px;
+    }
+  }
+}
+
+.access-resources {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+  @media (max-width: 479px) {
+    justify-content: center;
+    align-items: start;
+    a {
+      flex: 1;
+      text-align: center;
+      flex-direction: column;
+    }
+  }
+}

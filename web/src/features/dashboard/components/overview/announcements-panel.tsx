@@ -16,7 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Megaphone } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { Megaphone, BookOpen, Images } from 'lucide-react'
 import { memo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -70,11 +71,27 @@ export function AnnouncementsPanel() {
       description={t('Latest platform updates and notices')}
       loading={loading}
       empty={!list.length}
-      emptyMessage={t('No announcements at this time')}
-      height='h-72'
+      emptyContent={
+        <>
+          <div className='bg-muted/45 text-muted-foreground flex min-h-16 items-center gap-2 rounded-xl px-3'>
+            <span className='bg-muted-foreground/40 size-2 shrink-0 rounded-full' />
+            {t('No announcements at this time')}
+          </div>
+          <div className='dashboard-resource-links'>
+            <Link to='/docs' hash='quickstart'>
+              <BookOpen aria-hidden='true' />
+              {t('Quickstart')}
+            </Link>
+            <Link to='/examples'>
+              <Images aria-hidden='true' />
+              {t('Creative examples')}
+            </Link>
+          </div>
+        </>
+      }
       contentClassName='p-0'
     >
-      <ScrollArea className='h-72'>
+      <ScrollArea className='dashboard-panel-scroll'>
         <div>
           {list.map((item: AnnouncementItem, idx: number) => {
             const key = item.id ?? `announcement-${idx}`

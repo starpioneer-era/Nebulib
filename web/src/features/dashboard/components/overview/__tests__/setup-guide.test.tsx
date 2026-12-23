@@ -25,7 +25,16 @@ import {
 } from '@tanstack/react-router'
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest'
 
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/stores/auth-store'
@@ -33,8 +42,27 @@ import { useSystemConfigStore } from '@/stores/system-config-store'
 
 import { OverviewDashboard } from '../overview-dashboard'
 
+// Base UI scroll areas inspect running animations, which jsdom does not implement.
+const animations = Object.getOwnPropertyDescriptor(
+  HTMLElement.prototype,
+  'getAnimations'
+)
+beforeAll(() => {
+  Object.defineProperty(HTMLElement.prototype, 'getAnimations', {
+    configurable: true,
+    value: () => [],
+  })
+})
+afterAll(() => {
+  if (animations) {
+    Object.defineProperty(HTMLElement.prototype, 'getAnimations', animations)
+  } else Reflect.deleteProperty(HTMLElement.prototype, 'getAnimations')
+})
+
 const storageKey = 'dashboard_overview_setup_guide_expanded'
 let client: QueryClient
+let uptimeResponse: { success: boolean; data: unknown[] }
+let panelConfig: Record<string, unknown>
 let keyLookupError: Error | null
 
 beforeEach(() => {
@@ -51,6 +79,8 @@ beforeEach(() => {
   client = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   })
+  uptimeResponse = { success: true, data: [] }
+  panelConfig = {}
   keyLookupError = null
   vi.spyOn(api, 'get').mockImplementation(async (url) => {
     switch (url) {
@@ -64,6 +94,8 @@ beforeEach(() => {
             },
           },
         }
+      case '/api/uptime/status':
+        return { data: uptimeResponse }
       case '/api/status':
         return {
           data: {
@@ -72,6 +104,7 @@ beforeEach(() => {
               announcements_enabled: false,
               faq_enabled: false,
               uptime_kuma_enabled: false,
+              ...panelConfig,
             },
           },
         }
@@ -120,6 +153,80 @@ async function renderOverview() {
 }
 
 describe('overview setup guide', () => {
+  it('offers a copyable address and useful next steps when enabled panels have no content', async () => {
+    const user = userEvent.setup()
+    panelConfig = {
+      api_info_enabled: true,
+      announcements_enabled: true,
+      faq_enabled: true,
+      uptime_kuma_enabled: true,
+      server_address: 'https://gateway.example/relay/v1/?query=discard',
+    }
+    await renderOverview()
+    await user.click(
+      await screen.findByRole('button', { name: 'Copy API base URL' })
+    )
+    expect(await navigator.clipboard.readText()).toBe(
+      'https://gateway.example/relay/v1'
+    )
+    expect(screen.getByText('No announcements at this time')).toBeVisible()
+    expect(
+      screen.getByRole('link', { name: 'Creative examples' })
+    ).toHaveAttribute('href', '/examples')
+    expect(
+      screen.getByRole('link', { name: 'Troubleshooting' })
+    ).toHaveAttribute('href', '/docs#troubleshooting')
+    expect(screen.getByRole('button', { name: 'Refresh' })).toBeEnabled()
+    await user.click(
+      screen.getByRole('button', { name: 'Can I use my existing AI client?' })
+    )
+    expect(
+      await screen.findByText(/Compatible clients can connect/)
+    ).toBeVisible()
+  })
+
+  it('allows a failed status check to be retried without presenting a false outage', async () => {
+    const user = userEvent.setup()
+    panelConfig = { uptime_kuma_enabled: true }
+    uptimeResponse = { success: false, data: [] }
+    await renderOverview()
+    expect(await screen.findByText('Could not load')).toBeVisible()
+    expect(
+      screen.queryByText('No uptime monitoring configured')
+    ).not.toBeInTheDocument()
+    uptimeResponse = {
+      success: true,
+      data: [
+        {
+          categoryName: 'Gateway',
+          monitors: [{ name: 'Site availability', status: 1, uptime: 0.995 }],
+        },
+      ],
+    }
+    await user.click(screen.getByRole('button', { name: 'Refresh' }))
+    expect(await screen.findByText('Site availability')).toBeVisible()
+    expect(screen.getByText('99.50%')).toBeVisible()
+    expect(screen.queryByText('Could not load')).not.toBeInTheDocument()
+  })
+
+  it('gives published FAQ and announcements priority over the starter content', async () => {
+    panelConfig = {
+      announcements_enabled: true,
+      faq_enabled: true,
+      announcements: [{ content: 'Planned maintenance' }],
+      faq: [{ question: 'Custom question', answer: 'Custom answer' }],
+    }
+    await renderOverview()
+    expect(await screen.findByText('Custom question')).toBeVisible()
+    expect(screen.getByText('Planned maintenance')).toBeVisible()
+    expect(
+      screen.queryByText('Can I use my existing AI client?')
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByText('No announcements at this time')
+    ).not.toBeInTheDocument()
+  })
+
   it('shows usage first and only a header entry when setup is complete', async () => {
     await renderOverview()
 
@@ -133,8 +240,8 @@ describe('overview setup guide', () => {
     for (const name of ['API Keys', 'Channels', 'Usage Logs', 'Pricing']) {
       expect(screen.queryByRole('button', { name })).not.toBeInTheDocument()
     }
-    const panel = document.getElementById(
-      toggle.getAttribute('aria-controls') ?? ''
+    const panel = document.querySelector(
+      `[id="${toggle.getAttribute('aria-controls')}"]`
     )
     expect(panel).toBeInTheDocument()
     expect(panel).not.toBeVisible()
@@ -150,7 +257,7 @@ describe('overview setup guide', () => {
     await user.keyboard('{Enter}')
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
     expect(
-      document.getElementById(toggle.getAttribute('aria-controls') ?? '')
+      document.querySelector(`[id="${toggle.getAttribute('aria-controls')}"]`)
     ).toBeVisible()
     expect(
       screen.getByRole('heading', {

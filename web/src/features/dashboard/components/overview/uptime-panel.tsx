@@ -16,8 +16,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Activity, RotateCw } from 'lucide-react'
-import { memo, useEffect, useState } from 'react'
+import { Link } from '@tanstack/react-router'
+import {
+  Activity,
+  RotateCw,
+  FileText,
+  LifeBuoy,
+  ArrowUpRight,
+} from 'lucide-react'
+import { memo, useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
@@ -48,52 +55,40 @@ const StatusDot = memo(function StatusDot(props: { status: number }) {
 export function UptimePanel() {
   const { t } = useTranslation()
   const [groups, setGroups] = useState<UptimeGroupResult[]>([])
+  const [failed, setFailed] = useState(false)
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
 
-  useEffect(() => {
-    const abortController = new AbortController()
-
-    void getUptimeStatus()
-      .then((res) => {
-        if (abortController.signal.aborted) return
-        setGroups(res?.data || [])
-      })
-      .catch(() => {
-        if (abortController.signal.aborted) return
-        setGroups([])
-      })
-      .finally(() => {
-        if (!abortController.signal.aborted) {
-          setLoading(false)
-        }
-      })
-
-    return () => {
-      abortController.abort()
+  const loadStatus = useCallback(async (signal?: AbortSignal) => {
+    try {
+      const res = await getUptimeStatus()
+      if (signal?.aborted) return
+      setFailed(!res?.success)
+      setGroups(res?.success ? res.data || [] : [])
+    } catch {
+      if (signal?.aborted) return
+      setFailed(true)
+      setGroups([])
+    } finally {
+      if (!signal?.aborted) {
+        setLoading(false)
+        setRefreshing(false)
+      }
     }
   }, [])
 
-  const handleRefresh = () => {
-    const abortController = new AbortController()
-    setRefreshing(true)
+  useEffect(() => {
+    const controller = new AbortController()
+    void loadStatus(controller.signal)
+    return () => controller.abort()
+  }, [loadStatus])
 
-    void getUptimeStatus()
-      .then((res) => {
-        if (abortController.signal.aborted) return
-        setGroups(res?.data || [])
-      })
-      .catch(() => {
-        if (abortController.signal.aborted) return
-        setGroups([])
-      })
-      .finally(() => {
-        if (!abortController.signal.aborted) {
-          setRefreshing(false)
-        }
-      })
+  let description = t('Grouped monitor status from Uptime Kuma')
+  if (!loading && !groups.length) {
+    description = failed
+      ? t('Could not load')
+      : t('No uptime monitoring configured')
   }
-
   return (
     <PanelWrapper
       title={
@@ -104,28 +99,58 @@ export function UptimePanel() {
           {t('Uptime')}
         </span>
       }
-      description={t('Grouped monitor status from Uptime Kuma')}
+      description={description}
       loading={loading}
       empty={!groups.length}
-      emptyMessage={t('No uptime monitoring configured')}
-      height='h-80'
+      emptyContent={
+        <div className='dashboard-diagnostics'>
+          <Link to='/usage-logs' aria-label={t('Request logs')}>
+            <FileText aria-hidden='true' />
+            <span>
+              <strong>{t('Request logs')}</strong>
+              <small>
+                {t('Inspect requests, errors, and billing details')}
+              </small>
+            </span>
+            <ArrowUpRight aria-hidden='true' />
+          </Link>
+          <Link
+            to='/docs'
+            hash='troubleshooting'
+            aria-label={t('Troubleshooting')}
+          >
+            <LifeBuoy aria-hidden='true' />
+            <span>
+              <strong>{t('Troubleshooting')}</strong>
+              <small>
+                {t('Invalid key or model')} · {t('Connection timeout')}
+              </small>
+            </span>
+            <ArrowUpRight aria-hidden='true' />
+          </Link>
+        </div>
+      }
       contentClassName='p-0'
       headerActions={
         <Button
           variant='ghost'
           size='sm'
-          onClick={handleRefresh}
-          disabled={refreshing}
+          onClick={() => {
+            setRefreshing(true)
+            void loadStatus()
+          }}
+          aria-label={t('Refresh')}
+          disabled={loading || refreshing}
           className='size-7 p-0'
         >
           <RotateCw
             className={cn('size-3.5', refreshing && 'animate-spin')}
-            aria-label={t('Refresh')}
+            aria-hidden='true'
           />
         </Button>
       }
     >
-      <ScrollArea className='h-80'>
+      <ScrollArea className='dashboard-panel-scroll'>
         <div>
           {groups.map((group, groupIdx) => (
             <div key={group.categoryName}>

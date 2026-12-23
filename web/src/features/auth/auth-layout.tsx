@@ -17,11 +17,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
+import { BookOpen, Boxes, Images } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { HomeReturnLink } from '@/components/layout/components/home-return-link'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSystemConfig } from '@/hooks/use-system-config'
+
+import '@/styles/auth-entry.css'
 
 type AuthLayoutProps = {
   children: React.ReactNode
@@ -32,7 +35,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
   const { systemName, logo, loading } = useSystemConfig()
 
   return (
-    <div className='grid min-h-svh grid-rows-[auto_1fr]'>
+    <div className='access-page grid min-h-svh grid-rows-[auto_1fr]'>
       <header className='flex items-center justify-between gap-4 px-4 pt-4 sm:px-8'>
         <Link to='/' className='flex min-w-0 items-center gap-2'>
           <div className='relative h-8 w-8 shrink-0'>
@@ -54,9 +57,28 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         </Link>
         <HomeReturnLink />
       </header>
-      <div className='container flex items-center'>
-        <div className='mx-auto flex w-full flex-col justify-center space-y-2 px-4 py-8 sm:w-[480px] sm:p-8'>
+      <div className='access-layout container flex items-center'>
+        <div className='access-visual' aria-hidden='true'>
+          <p>
+            {t('One API.')} <span>{t('Multiple AI models.')}</span>
+          </p>
+        </div>
+        <div className='access-form mx-auto flex w-full flex-col justify-center space-y-2 px-4 py-8 sm:w-[480px] sm:p-8'>
           {children}
+          <nav className='access-resources' aria-label={t('Resources')}>
+            <Link to='/pricing'>
+              <Boxes aria-hidden='true' />
+              {t('Model marketplace')}
+            </Link>
+            <Link to='/docs' hash='quickstart'>
+              <BookOpen aria-hidden='true' />
+              {t('Quickstart')}
+            </Link>
+            <Link to='/examples'>
+              <Images aria-hidden='true' />
+              {t('Creative examples')}
+            </Link>
+          </nav>
         </div>
       </div>
     </div>
