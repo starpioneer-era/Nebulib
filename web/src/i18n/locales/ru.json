@@ -1,5 +1,12 @@
 {
   "translation": {
+    "Text.": "Текст.",
+    "Images.": "Фото.",
+    "Video.": "Видео.",
+    "Send a prompt to different AI models. Manage keys, usage, and costs in one place.": "Отправляйте запросы разным моделям ИИ. Управляйте ключами, расходами и использованием в одном месте.",
+    "Get API key": "Получить ключ API",
+    "Explore models": "Все модели",
+    "Next section": "Следующий раздел",
     "Business transfer": "Корпоративный перевод",
     "Online top-up": "Онлайн-пополнение",
     "Account holder": "Получатель",

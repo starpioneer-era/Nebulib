@@ -1,5 +1,12 @@
 {
   "translation": {
+    "Text.": "Text.",
+    "Images.": "Images.",
+    "Video.": "Video.",
+    "Send a prompt to different AI models. Manage keys, usage, and costs in one place.": "Send a prompt to different AI models. Manage keys, usage, and costs in one place.",
+    "Get API key": "Get API key",
+    "Explore models": "Explore models",
+    "Next section": "Next section",
     "Not provided by the catalog": "Not provided by the catalog",
     "Compare models & costs": "Compare models & costs",
     "Back to marketplace": "Back to marketplace",

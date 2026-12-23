@@ -1,5 +1,12 @@
 {
   "translation": {
+    "Text.": "文字。",
+    "Images.": "圖像。",
+    "Video.": "影片。",
+    "Send a prompt to different AI models. Manage keys, usage, and costs in one place.": "向不同 AI 模型傳送提示詞，集中管理金鑰、用量與費用。",
+    "Get API key": "取得 API 金鑰",
+    "Explore models": "探索模型",
+    "Next section": "下一區",
     "Business transfer": "企業匯款",
     "Online top-up": "線上儲值",
     "Account holder": "收款戶名",

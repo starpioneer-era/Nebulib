@@ -1,5 +1,12 @@
 {
   "translation": {
+    "Text.": "Texte.",
+    "Images.": "Images.",
+    "Video.": "Vidéo.",
+    "Send a prompt to different AI models. Manage keys, usage, and costs in one place.": "Envoyez une même requête à différents modèles IA. Gérez vos clés, votre utilisation et vos coûts au même endroit.",
+    "Get API key": "Obtenir une clé API",
+    "Explore models": "Voir les modèles",
+    "Next section": "Section suivante",
     "Business transfer": "Virement professionnel",
     "Online top-up": "Recharge en ligne",
     "Account holder": "Titulaire du compte",

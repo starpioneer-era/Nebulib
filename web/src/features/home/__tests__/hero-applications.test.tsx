@@ -56,7 +56,7 @@ afterEach(() => {
 async function renderHero(
   style: 'professional' | 'cartoon' | 'console',
   isAuthenticated = false,
-  business = false,
+  business: boolean | 'default' = false,
   initialUrl = '/',
   includeAccount = false
 ) {
@@ -67,7 +67,10 @@ async function renderHero(
     component: () =>
       business ? (
         <>
-          <BusinessHome isAuthenticated={isAuthenticated} />
+          <BusinessHome
+            isAuthenticated={isAuthenticated}
+            defaultPlatform={business === 'default'}
+          />
           {includeAccount && <AccountTools />}
         </>
       ) : (
@@ -262,6 +265,51 @@ describe('Professional hero scene navigation', () => {
 })
 
 describe('Business homepage', () => {
+  it('lets guests change the default opening by keyboard without leaving the catalog', async () => {
+    const user = userEvent.setup()
+    await renderHero('professional', false, 'default')
+    const panel = screen
+      .getByRole('heading', { level: 1 })
+      .closest<HTMLElement>('.platform-opening')
+    if (!panel) throw new Error('Missing platform opening')
+    const intro = within(panel)
+    expect(intro.getByRole('heading')).toHaveTextContent('One API. Text.')
+    expect(intro.getByRole('link', { name: 'Get API key' })).toHaveAttribute(
+      'href',
+      '/sign-up'
+    )
+    expect(intro.getByRole('link', { name: 'Explore models' })).toHaveAttribute(
+      'href',
+      '/pricing'
+    )
+    expect(
+      intro.getByRole('button', { name: 'Text', pressed: true })
+    ).toBeVisible()
+    for (const [name, title] of [
+      ['Image', 'Images.'],
+      ['Video', 'Video.'],
+      ['Text', 'Text.'],
+    ]) {
+      const control = intro.getByRole('button', { name })
+      control.focus()
+      await user.keyboard('{Enter}')
+      expect(control).toHaveFocus()
+      expect(control).toHaveAttribute('aria-pressed', 'true')
+      expect(intro.getByRole('heading')).toHaveTextContent(title)
+    }
+    expect(panel.nextElementSibling).toBe(
+      document.querySelector('#marketplace')
+    )
+  })
+
+  it('links signed-in users directly to their keys on the default page', async () => {
+    await renderHero('professional', true, 'default')
+    expect(screen.getByRole('link', { name: 'Get API key' })).toHaveAttribute(
+      'href',
+      '/keys'
+    )
+  })
+
   it('shows the catalog and creative samples without switching the hero', async () => {
     await renderHero(
       'professional',

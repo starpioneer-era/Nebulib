@@ -263,6 +263,7 @@ export function BusinessHome({
     return (
       <PlatformHome
         isAuthenticated={isAuthenticated}
+        signal={defaultPlatform}
         switcher={view === 'switch'}
       >
         <ModelPreview product brand />

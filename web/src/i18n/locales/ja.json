@@ -1,5 +1,12 @@
 {
   "translation": {
+    "Text.": "テキスト。",
+    "Images.": "画像。",
+    "Video.": "動画。",
+    "Send a prompt to different AI models. Manage keys, usage, and costs in one place.": "さまざまな AI モデルにプロンプトを送り、キー、使用量、費用を一元管理できます。",
+    "Get API key": "API キーを取得",
+    "Explore models": "モデルを見る",
+    "Next section": "次のセクション",
     "Business transfer": "法人振込",
     "Online top-up": "オンライン入金",
     "Account holder": "口座名義",
