@@ -296,6 +296,29 @@ describe('Original documentation reader', () => {
     }
   )
 
+  it('jumps within a long article without losing the selected project document', async () => {
+    const user = userEvent.setup()
+    preloadDocumentation('en', englishIndex, [
+      `${englishContent[0]}\n\n## Client options\n\nChoose a client.`,
+      englishContent[1],
+    ])
+    const { history } = await renderReader()
+    const trigger = await screen.findByRole('button', { name: 'On this page' })
+    const heading = screen.getByRole('heading', { name: 'Client options' })
+    expect(
+      screen.getByRole('progressbar', { name: 'Reading progress' })
+    ).toBeInTheDocument()
+    await user.click(trigger)
+    await user.click(
+      await screen.findByRole('menuitem', { name: 'Client options' })
+    )
+    await waitFor(() => expect(history.location.hash).toBe('#client-options'))
+    expect(history.location.search).toContain('doc=index')
+    expect(screen.getByRole('heading', { name: 'Client options' })).toBe(
+      heading
+    )
+  })
+
   it('opens an explicitly linked project article with its source and formatted content', async () => {
     preloadDocumentation('en', englishIndex, englishContent)
     await renderReader()

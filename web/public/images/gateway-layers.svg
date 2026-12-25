@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .trace { animation: flow 2s linear 2; }
+      .top { animation: lift 2s ease-in-out 2; }
+      .mid { animation: lift 2s ease-in-out .13s 2; }
+    }
+    @keyframes flow { to { stroke-dashoffset: -54; } }
+    @keyframes lift { 50% { translate: 0 -8px; } }
+  </style>
   <defs>
     <linearGradient id="glass" x2="0.8" y2="0.6">
       <stop stop-color="#fff"/><stop offset=".62" stop-color="#e4f1ff"/><stop offset="1" stop-color="#afd4ff"/>
@@ -41,7 +50,7 @@
     <path fill="url(#grid)" d="M0 0H640V320H0Z"/>
     <g stroke="#6f9ef7" stroke-width="1.5">
       <path d="M0 180L122 116L240 178M640 180L518 116L400 178M160 320L256 270L256 210M480 320L384 270V210"/>
-      <path d="M0 240L114 180L190 220L320 151L450 220L526 180L640 240M114 0L228 60V120M526 0L412 60V120" stroke-dasharray="4 5"/>
+      <path class="trace" d="M0 240L114 180L190 220L320 151L450 220L526 180L640 240M114 0L228 60V120M526 0L412 60V120" stroke-dasharray="4 5"/>
     </g>
   </g>
   <ellipse cx="320" cy="225" rx="150" ry="62" fill="url(#glow)"/>
@@ -51,9 +60,9 @@
   </g>
   <use href="#plate" x="320" y="188"/>
   <ellipse cx="320" cy="183" rx="110" ry="49" fill="url(#glow)"/>
-  <use href="#plate" x="320" y="149"/>
+  <use class="mid" href="#plate" x="320" y="149"/>
   <ellipse cx="320" cy="145" rx="114" ry="54" fill="url(#glow)"/>
-  <g transform="translate(320 100)">
+  <g class="top" transform="translate(320 100)">
     <use href="#side" fill="url(#rim)"/>
     <use href="#face" fill="url(#tile)" stroke="#76c1ff" stroke-width="1.5"/>
     <use href="#face" transform="scale(.9)" stroke="white" opacity=".42"/>

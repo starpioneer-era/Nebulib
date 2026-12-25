@@ -20,15 +20,29 @@ import { useTranslation } from 'react-i18next'
 
 import type { StoryExampleId } from './story-drafts'
 
+export const exampleCovers = [
+  'night-train',
+  'tide-table',
+  'after-hours',
+  'cold-brew',
+] as const
+
 export type Piece = {
-  cover: 'night-train' | 'tide-table' | 'after-hours' | 'cold-brew'
+  cover: (typeof exampleCovers)[number]
   title: string
   prompt: string
 } & (
   | { kind: 'poster' }
-  | { kind: 'music'; audio: string }
+  | { kind: 'music'; audio: string; seconds: number; bars: number[] }
   | { kind: 'fiction'; storyId: StoryExampleId; paragraphs: string[] }
 )
+
+export const posterColors: Record<Piece['cover'], string[]> = {
+  'night-train': ['#101F30', '#F7E5BB', '#F05436'],
+  'tide-table': ['#144E50', '#84BBAD', '#BBBC9B'],
+  'after-hours': ['#F58447', '#132F50', '#FFF0CE'],
+  'cold-brew': ['#102624', '#CE8746', '#FFF0BA'],
+}
 
 export function useCreativeCollections() {
   const { t } = useTranslation()
@@ -66,12 +80,20 @@ export function useCreativeCollections() {
       ),
     },
   ]
+  // Durations and 72 RMS levels from the bundled MP3s, available without fetching any audio.
   const music: Piece[] = [
     {
       kind: 'music',
       cover: 'night-train',
       title: t('Night Train'),
       audio: '/audio/night-train-demo.mp3',
+      seconds: 14.25,
+      bars: [
+        16, 29, 26, 25, 22, 19, 23, 19, 17, 24, 22, 17, 16, 22, 18, 23, 25, 26,
+        23, 18, 12, 23, 19, 17, 23, 20, 13, 10, 8, 4, 25, 30, 25, 19, 14, 29,
+        24, 22, 26, 23, 21, 16, 10, 21, 18, 30, 23, 26, 20, 15, 18, 21, 17, 10,
+        23, 23, 17, 28, 24, 19, 16, 13, 10, 7, 5, 3, 2, 2, 2, 2, 2, 2,
+      ],
       prompt: t(
         'Compose a short instrumental for a late train pulling away. Give it a gentle pulse, a warm melody and a quiet ending. Leave out vocals.'
       ),
@@ -81,6 +103,13 @@ export function useCreativeCollections() {
       cover: 'after-hours',
       title: t('After Hours'),
       audio: '/audio/after-hours-demo.mp3',
+      seconds: 19.333,
+      bars: [
+        25, 22, 26, 20, 24, 23, 21, 18, 24, 27, 20, 24, 18, 23, 20, 27, 16, 30,
+        21, 26, 22, 27, 23, 22, 17, 25, 23, 26, 23, 21, 24, 20, 21, 13, 25, 21,
+        27, 18, 26, 21, 24, 18, 26, 23, 25, 23, 21, 22, 23, 23, 19, 28, 20, 26,
+        19, 26, 18, 27, 22, 30, 24, 24, 18, 24, 25, 19, 15, 3, 2, 2, 2, 2,
+      ],
       prompt: t(
         'Write a short late-night jazz cue with upright bass, brushed drums and a loose swing. Leave space between phrases and finish on a soft chord.'
       ),

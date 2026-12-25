@@ -20,28 +20,36 @@ import { Link } from '@tanstack/react-router'
 import {
   ArrowRight,
   ArrowUpRight,
-  ChartNoAxesColumn,
   KeyRound,
   ReceiptText,
   ChartSpline,
   Columns2,
   Headphones,
+  ChevronLeft,
+  ChevronRight,
   GitBranch,
   Gauge,
 } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CopyButton } from '@/components/copy-button'
-import { useCreativeCollections } from '@/features/examples/collections'
+import { Button } from '@/components/ui/button'
+import {
+  posterColors,
+  useCreativeCollections,
+} from '@/features/examples/collections'
+import { SamplePlayer } from '@/features/examples/sample-player'
 import {
   matchesCategory,
   useCapabilityCatalog,
 } from '@/features/pricing/capability-catalog'
 import type { PricingModel } from '@/features/pricing/types'
 
+import { GallerySleeves } from './gallery-sleeves'
 import { ModelIllustration } from './ModelIllustration'
 import { WalletExample } from './platform-costs'
+import { SignalField } from './signal-field'
 
 import '@/styles/platform-sections.css'
 
@@ -72,7 +80,17 @@ export function ModelDirectory({
       <div className='platform-heading'>
         <div>
           <p className='platform-label'>
-            <ChartNoAxesColumn />
+            <svg
+              className='directory-mark'
+              viewBox='0 0 28 28'
+              aria-hidden='true'
+              fill='currentColor'
+            >
+              <path d='M14 2 26 8 14 14 2 8Z' />
+              <path d='m2 11 11 5.5V26L2 20.5z' opacity='.62' />
+              <path d='m15 16.5 11-5.5v9.5L15 26z' />
+              <path d='m17 14 9-4.5v4L17 18Z' fill='var(--biz-warm)' />
+            </svg>
             {t('Model marketplace')}
           </p>
           <h2 id='directory-title'>{t('Find a model for your task')}</h2>
@@ -91,7 +109,10 @@ export function ModelDirectory({
       <div className='platform-categories'>
         {categories.map(({ id, label, count }) => (
           <Link key={id} to='/pricing' search={{ category: id }}>
-            <ModelIllustration category={id} />
+            <span className='model-visual'>
+              <SignalField kind={id} />
+              <ModelIllustration category={id} />
+            </span>
             <h3>{label}</h3>
             <p>{usage[id]}</p>
             <span className='model-action'>
@@ -108,23 +129,107 @@ export function ModelDirectory({
   )
 }
 
+const galleryCovers = ['tide-table', 'night-train', 'after-hours'] as const
+
 export function CreativeGallery() {
   const { t } = useTranslation()
-  const collections = useCreativeCollections()
-  const track = collections
-    .find((c) => c.id === 'music')
-    ?.pieces.find((p) => p.cover === 'after-hours')
+  const [playing, setPlaying] = useState(false)
+  const [selected, setSelected] = useState(1)
+  const works = useCreativeCollections().flatMap(({ pieces }) => pieces)
+  const samples = galleryCovers.map(
+    (cover) =>
+      works.find((piece) => piece.cover === cover && piece.kind === 'music') ??
+      works.find((piece) => piece.cover === cover && piece.kind === 'poster')
+  )
+  const sample = samples[selected]
+  if (!sample) return null
+  const next = (selected + 1) % samples.length
+  const previous = (selected + samples.length - 1) % samples.length
+
+  function selectSample(index: number) {
+    if (index === selected) return
+    setPlaying(false)
+    setSelected(index)
+  }
+
   return (
-    <section aria-labelledby='gallery-title' className='platform-gallery'>
-      <div className='gallery-sleeves' aria-hidden='true'>
-        {['tide-table', 'night-train', 'after-hours'].map((slug) => (
-          <img
-            key={slug}
-            loading='lazy'
-            alt=''
-            src={`/images/examples/${slug}.svg`}
-          />
-        ))}
+    <section
+      aria-labelledby='gallery-title'
+      className='platform-gallery'
+      data-playing={playing}
+      data-cover={sample.cover}
+    >
+      <div
+        className='gallery-art'
+        role='group'
+        aria-label={t('Choose a piece')}
+      >
+        <GallerySleeves
+          onStep={(step) => selectSample(step === 1 ? next : previous)}
+        >
+          {samples.map((piece, index) => {
+            if (!piece) return null
+            // Move the covers, keeping the buttons mounted and keyboard focus intact.
+            const offset = (index - selected + samples.length) % samples.length
+            const position = ['center', 'right', 'left'][offset]
+            return (
+              <Button
+                key={piece.cover}
+                type='button'
+                variant='ghost'
+                className='gallery-cover'
+                data-position={position}
+                aria-label={piece.title}
+                aria-pressed={index === selected}
+                aria-description={index === selected ? t('Next') : undefined}
+                onClick={() => selectSample(index === selected ? next : index)}
+              >
+                <img
+                  loading='lazy'
+                  alt=''
+                  draggable={false}
+                  src={`/images/examples/${piece.cover}.svg`}
+                />
+              </Button>
+            )
+          })}
+        </GallerySleeves>
+
+        <div className='gallery-controls'>
+          <Button
+            type='button'
+            variant='outline'
+            size='icon-lg'
+            aria-label={t('Previous')}
+            onClick={() => selectSample(previous)}
+          >
+            <ChevronLeft aria-hidden='true' />
+          </Button>
+          {samples.map(
+            (piece, index) =>
+              piece && (
+                <Button
+                  type='button'
+                  key={piece.cover}
+                  variant='ghost'
+                  size='icon'
+                  className='gallery-dot'
+                  aria-current={index === selected}
+                  aria-label={`${t('Choose a piece')} · ${piece.title}`}
+                  onClick={() => selectSample(index)}
+                />
+              )
+          )}
+          <Button
+            type='button'
+            variant='outline'
+            size='icon-lg'
+            aria-label={t('Next')}
+            onClick={() => selectSample(next)}
+          >
+            <ChevronRight aria-hidden='true' />
+          </Button>
+        </div>
       </div>
       <div className='gallery-description'>
         <p className='platform-label'>
@@ -137,43 +242,64 @@ export function CreativeGallery() {
             'Browse posters, listen to music and read short fiction. Copy a prompt and adapt it to your own idea.'
           )}
         </p>
-        {track?.kind === 'music' && (
-          <div className='gallery-track'>
-            <span>
-              {t('Audio sample')} · {track.title}
-              <svg
-                className='gallery-wave'
-                viewBox='0 0 126 22'
-                aria-hidden='true'
-                fill='none'
-                stroke='currentColor'
-                strokeWidth='2'
-                strokeLinecap='round'
-              >
-                <path d='M2 10v2m4-3v4m4-7v10m4-13v16m4-14v12m4-8v4m4-6v8m4-13v18m4-14v10m4-8v6m4-5v4m4-3v2m4-4v6m4-10v14m4-12v10m4-8v6m4-11v16m4-18v20m4-14v8m4-6v4m4-3v2m4-4v6m4-9v12m4-10v8m4-6v4m4-3v2m4-4v6m4-10v14m4-11v8m4-6v4m4-3v2' />
-              </svg>
-            </span>
-            <audio
-              controls
-              preload='none'
-              aria-label={track.title}
-              src={track.audio}
+        <div className='gallery-track'>
+          <span aria-live='polite' aria-atomic='true'>
+            {sample.kind === 'music' ? t('Audio sample') : t('Poster')} ·{' '}
+            {sample.title}
+          </span>
+          {sample.kind === 'music' ? (
+            <SamplePlayer
+              key={sample.cover}
+              piece={sample}
+              label={`${t('Audio sample')} · ${sample.title}`}
+              playing={playing}
+              onPlayingChange={setPlaying}
             />
-            <div className='track-prompt'>
-              <p>{track.prompt}</p>
-              <CopyButton
-                value={track.prompt}
-                size='sm'
-                variant='outline'
-                aria-label={t('Copy prompt')}
-              >
-                {t('Copy prompt')}
-              </CopyButton>
+          ) : (
+            <div className='gallery-inks' role='group' aria-label={t('Color')}>
+              {posterColors[sample.cover].map((color) => (
+                <CopyButton
+                  key={color}
+                  value={color}
+                  variant='ghost'
+                  size='sm'
+                  aria-label={color}
+                  tooltip={t('Copy to clipboard')}
+                >
+                  <span aria-hidden='true' style={{ backgroundColor: color }} />
+                  {color}
+                </CopyButton>
+              ))}
             </div>
+          )}
+          <div className='track-prompt'>
+            {/* Reserve the tallest translated prompt so a selection never moves the controls. */}
+            <div className='gallery-prompts'>
+              {samples.map(
+                (piece, index) =>
+                  piece && (
+                    <p key={piece.cover} aria-hidden={selected !== index}>
+                      {piece.prompt}
+                    </p>
+                  )
+              )}
+            </div>
+            <CopyButton
+              value={sample.prompt}
+              size='sm'
+              variant='outline'
+              aria-label={t('Copy prompt')}
+            >
+              {t('Copy prompt')}
+            </CopyButton>
           </div>
-        )}
-        <Link to='/examples' className='platform-inline'>
-          {t('Browse examples')}
+        </div>
+        <Link
+          to='/examples'
+          search={{ tab: sample.kind, cover: sample.cover }}
+          className='platform-inline'
+        >
+          {t('View this example')}
           <ArrowRight />
         </Link>
       </div>
@@ -290,6 +416,7 @@ export function GatewayTools() {
         </p>
         <h2 id='gateway-title'>{t('Route requests and trace errors')}</h2>
         <div className='gateway-diagram' aria-hidden='true'>
+          <SignalField kind='hub' />
           <svg
             viewBox='0 0 460 168'
             fill='none'
@@ -301,9 +428,11 @@ export function GatewayTools() {
               opacity='.17'
             />
             <path d='M40 84H190M236 84H307' />
+            <path className='gateway-pulse' d='M40 84H201' pathLength='100' />
             {tools.map(({ id, branch, y }) => (
               <g key={id} data-branch={id}>
                 <path d={branch} />
+                <path className='gateway-pulse' d={branch} pathLength='100' />
                 <circle
                   cx='436'
                   cy={y}
@@ -315,7 +444,13 @@ export function GatewayTools() {
                 <circle cx='436' cy={y} r='6' fill='var(--node-fill)' />
               </g>
             ))}
-            <circle cx='40' cy='84' r='5' fill='currentColor' />
+            <circle
+              cx='40'
+              cy='84'
+              r='5'
+              fill='var(--biz-warm)'
+              stroke='var(--biz-floor)'
+            />
           </svg>
           <strong>nebulib</strong>
         </div>
@@ -355,6 +490,8 @@ export function GatewayTools() {
     </section>
   )
 }
+
+const usageTrend = 'M12 66L44 61 72 45 112 52 146 30 174 39 206 27 248 34 284 9'
 
 export function AccountTools() {
   const { t } = useTranslation()
@@ -403,33 +540,38 @@ export function AccountTools() {
           />
           <path
             d='M12 58L44 53 72 59 112 40 146 45 174 24 206 36 248 16 284 21'
-            opacity='.24'
+            pathLength='100'
+            stroke='var(--biz-warm)'
+            opacity='.9'
             strokeWidth='2'
           />
           <path
-            d='M12 66L44 61 72 45 112 52 146 30 174 39 206 27 248 34 284 9V76H12Z'
+            d={`${usageTrend}V76H12Z`}
             stroke='none'
             fill='currentColor'
             opacity='.06'
           />
           <path
-            d='M12 66L44 61 72 45 112 52 146 30 174 39 206 27 248 34 284 9'
+            d={usageTrend}
             strokeWidth='2'
             strokeLinejoin='round'
+            pathLength='100'
           />
+          <path className='trend-signal' pathLength='100' d={usageTrend} />
           <circle
             cx='284'
-            cy='9'
+            cy='21'
             r='8'
-            fill='currentColor'
-            opacity='.12'
+            fill='var(--biz-warm)'
+            opacity='.22'
             stroke='none'
           />
           <circle
             cx='284'
-            cy='9'
-            r='3.5'
-            fill='var(--biz-floor)'
+            cy='21'
+            r='4'
+            fill='var(--biz-warm)'
+            stroke='var(--biz-floor)'
             strokeWidth='2'
           />
         </svg>

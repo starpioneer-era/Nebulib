@@ -16,12 +16,16 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { SlidersHorizontal, X } from 'lucide-react'
+import { RefreshCw, SlidersHorizontal, X } from 'lucide-react'
 import { useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ModelGroupSelector } from '@/components/model-group-selector'
 import { Button } from '@/components/ui/button'
+import {
+  usePromptTemplates,
+  type TemplateId,
+} from '@/features/examples/prompt-templates'
 import {
   useStoryDrafts,
   type StoryExampleId,
@@ -46,14 +50,24 @@ import {
 } from './hooks'
 
 export function Playground(
-  props: { requestedModel?: string; requestedStory?: StoryExampleId } = {}
+  props: {
+    requestedModel?: string
+    requestedStory?: StoryExampleId
+    requestedTemplate?: TemplateId
+  } = {}
 ) {
   const { t } = useTranslation()
   const storyDrafts = useStoryDrafts()
+  const templates = usePromptTemplates()
   const [editedDraft, setDraft] = useState<string>()
+  const storyDraft = props.requestedStory
+    ? storyDrafts[props.requestedStory]
+    : ''
   const draft =
     editedDraft ??
-    (props.requestedStory ? storyDrafts[props.requestedStory] : '')
+    (props.requestedTemplate
+      ? templates[props.requestedTemplate].prompt
+      : storyDraft)
   const [parametersOpen, setParametersOpen] = useState(true)
   const isWideScreen = useMediaQuery('(min-width: 1200px)')
   const textareaRef = useRef<HTMLTextAreaElement>(null)
@@ -102,6 +116,8 @@ export function Playground(
 
   const {
     isLoadingModels,
+    refreshOptions,
+    refreshing,
     requestedModelUnavailable,
     dismissRequestedModelNotice,
   } = usePlaygroundOptions({
@@ -114,6 +130,7 @@ export function Playground(
     updateConfig,
   })
 
+  const draftOnly = !models.length || !groups.length
   const parameterProps = {
     config,
     disabled: isGenerating,
@@ -132,6 +149,9 @@ export function Playground(
           <p>{t('Choose a model, enter a prompt, and review the response.')}</p>
         </div>
         <div className='playground-header-controls'>
+          {config.model && (
+            <span className='playground-model-label'>{t('Model')}</span>
+          )}
           <ModelGroupSelector
             className='playground-model-selector'
             selectedModel={config.model}
@@ -174,10 +194,23 @@ export function Playground(
             )}
           </p>
         )}
-        {!isLoadingModels && models.length === 0 && (
-          <p className='playground-model-notice' role='status'>
-            {t('No models available')}
-          </p>
+        {!isLoadingModels && draftOnly && (
+          <div className='playground-model-notice flex items-center gap-2'>
+            <span role='status'>{t('No models available')}</span>
+            <Button
+              type='button'
+              size='sm'
+              variant='ghost'
+              disabled={refreshing || isGenerating}
+              onClick={refreshOptions}
+            >
+              <RefreshCw
+                aria-hidden='true'
+                className={refreshing ? 'motion-safe:animate-spin' : undefined}
+              />
+              {t('Refresh')}
+            </Button>
+          </div>
         )}
       </header>
 
@@ -185,6 +218,8 @@ export function Playground(
         <div className='playground-chat-column'>
           <div className='playground-conversation flex min-h-0 flex-1 flex-col overflow-hidden'>
             <PlaygroundChat
+              draftOnly={draftOnly}
+              draft={draft}
               messages={messages}
               isLoadingMessages={isLoadingMessages}
               onRegenerateMessage={handleRegenerateMessage}

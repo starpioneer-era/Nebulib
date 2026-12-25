@@ -17,36 +17,146 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { useQuery } from '@tanstack/react-query'
-import { Construction } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import {
+  ArrowUpRight,
+  BookOpen,
+  Boxes,
+  MessagesSquare,
+  CodeXml,
+  Image,
+  AudioLines,
+  Video,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import '@/styles/brand-about.css'
 import { PublicLayout } from '@/components/layout'
 import { RichContent } from '@/components/rich-content'
 import { Skeleton } from '@/components/ui/skeleton'
 import { isHttpUrl, isLikelyHtml } from '@/lib/content-format'
 import { requireServerSuccess } from '@/lib/server-error-message'
+import { useSystemConfigStore } from '@/stores/system-config-store'
 
 import { getAboutContent } from './api'
 
-function EmptyAboutState() {
+const gatewayPaths = [
+  'M0 110 H200',
+  'M200 110 C316 110 246 26 354 26',
+  'M200 110 C324 110 256 82 354 82',
+  'M200 110 C324 110 256 138 354 138',
+  'M200 110 C316 110 246 194 354 194',
+]
+
+function GatewayArt({ logo }: { logo: string }) {
+  return (
+    <div className='about-gateway' aria-hidden='true'>
+      <svg viewBox='0 0 400 220' fill='none'>
+        {gatewayPaths.map((path) => (
+          <g key={path} stroke='currentColor' strokeLinecap='round'>
+            <path d={path} strokeWidth='1.6' opacity='.44' />
+            <path
+              className='gateway-packet'
+              d={path}
+              pathLength='100'
+              strokeWidth='3.5'
+              strokeDasharray='6 106'
+              strokeDashoffset='8'
+            />
+          </g>
+        ))}
+        <circle
+          cx='200'
+          cy='110'
+          r='87'
+          stroke='currentColor'
+          strokeOpacity='.12'
+          strokeDasharray='3 6'
+        />
+        <circle
+          cx='200'
+          cy='110'
+          r='67'
+          stroke='currentColor'
+          strokeOpacity='.16'
+        />
+        <circle cx='96' cy='110' r='4' fill='currentColor' />
+      </svg>
+      <div className='about-hub'>
+        <img src={logo} width={56} height={56} alt='' />
+      </div>
+      <div className='about-outputs'>
+        <CodeXml />
+        <Image />
+        <AudioLines />
+        <Video />
+      </div>
+    </div>
+  )
+}
+
+function BrandAbout() {
   const { t } = useTranslation()
   const currentYear = new Date().getFullYear()
 
+  const { systemName, logo } = useSystemConfigStore((state) => state.config)
+  const links = [
+    {
+      to: '/pricing',
+      icon: Boxes,
+      title: t('Model marketplace'),
+      detail: t(
+        'Choose a model, review its price, and check the API details before you connect.'
+      ),
+    },
+    {
+      to: '/playground',
+      icon: MessagesSquare,
+      title: t('Playground'),
+      detail: t('Choose a model, enter a prompt, and review the response.'),
+    },
+    {
+      to: '/docs',
+      icon: BookOpen,
+      title: t('Quickstart'),
+      detail: t(
+        'Choose a model, create an API key, and connect your application with the code example.'
+      ),
+    },
+  ] as const
   return (
-    <div className='flex min-h-[60vh] items-center justify-center p-8'>
-      <div className='max-w-2xl space-y-6 text-center'>
-        <div className='flex justify-center'>
-          <Construction className='text-muted-foreground h-24 w-24' />
-        </div>
-        <div className='space-y-2'>
-          <h2 className='text-2xl font-bold'>{t('No About Content Set')}</h2>
-          <p className='text-muted-foreground'>
+    <div className='brand-about'>
+      <section className='about-intro'>
+        <div>
+          <p className='about-eyebrow'>
+            {t('About')} <span /> {t('AI gateway')}
+          </p>
+          <h1>{systemName}</h1>
+          <p>
             {t(
-              'The administrator has not configured any about content yet. You can set it in the settings page, supporting HTML or URL.'
+              'Access models from different providers through one API endpoint. Manage API keys, request logs, and usage costs in the same platform.'
             )}
           </p>
         </div>
-        <div className='space-y-4 text-sm'>
+        <GatewayArt logo={logo} />
+      </section>
+      <nav className='about-links' aria-label={t('Quickstart')}>
+        {links.map((item) => (
+          <Link
+            key={item.to}
+            to={item.to}
+            hash={item.to === '/docs' ? 'api-setup' : undefined}
+          >
+            <item.icon aria-hidden='true' />
+            <ArrowUpRight aria-hidden='true' />
+            <strong>{item.title}</strong>
+            <p>{item.detail}</p>
+          </Link>
+        ))}
+      </nav>
+      <section className='about-credits'>
+        <h2>{t('Open Source')}</h2>
+        <div className='space-y-2 text-sm'>
           <p>
             {t('New API Project Repository:')}{' '}
             <a
@@ -108,7 +218,7 @@ function EmptyAboutState() {
             .
           </p>
         </div>
-      </div>
+      </section>
     </div>
   )
 }
@@ -141,7 +251,7 @@ export function About() {
   if (!hasContent) {
     return (
       <PublicLayout>
-        <EmptyAboutState />
+        <BrandAbout />
       </PublicLayout>
     )
   }

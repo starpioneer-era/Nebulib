@@ -25,7 +25,7 @@ import {
   createRouter,
   RouterProvider,
 } from '@tanstack/react-router'
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ReactNode } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -34,6 +34,10 @@ import { CreativeExamples } from '@/features/examples'
 
 vi.mock('@/components/layout', () => ({
   PublicLayout: ({ children }: { children: ReactNode }) => children,
+}))
+
+vi.mock('@/hooks/use-sidebar-config', () => ({
+  useIsSidebarModuleVisible: () => true,
 }))
 
 afterEach(() => {
@@ -62,6 +66,47 @@ it('shows a visible swatch for each copyable color on the poster', async () => {
   } finally {
     styles.remove()
   }
+})
+
+it('opens the linked music cover with its matching prompt and player', async () => {
+  render(<CreativeExamples tab='music' selectedCover='after-hours' />)
+  expect(
+    screen.getByRole('button', { name: 'After Hours', pressed: true })
+  ).toBeVisible()
+  expect(
+    screen.getByLabelText('After Hours', { selector: 'audio' })
+  ).toHaveAttribute('src', '/audio/after-hours-demo.mp3')
+  expect(screen.getByText(/late-night jazz cue/)).toBeVisible()
+  expect(screen.getByRole('button', { name: 'Play' })).toBeEnabled()
+})
+
+it('moves the record only during playback and resets it on track changes', async () => {
+  const user = userEvent.setup()
+  render(<CreativeExamples tab='music' />)
+  const choices = within(
+    screen.getByRole('group', { name: 'Choose a piece' })
+  ).getAllByRole('button')
+  const audio = screen.getByLabelText(choices[0].textContent?.trim() ?? '', {
+    selector: 'audio',
+  })
+  const sleeve = audio.closest('.creative-sleeve')
+  expect(sleeve).toHaveAttribute('data-playing', 'false')
+  for (const event of ['waiting', 'pause', 'ended', 'error']) {
+    fireEvent.playing(audio)
+    expect(sleeve).toHaveAttribute('data-playing', 'true')
+    fireEvent(audio, new Event(event))
+    expect(sleeve).toHaveAttribute('data-playing', 'false')
+  }
+  fireEvent.playing(audio)
+  await user.click(choices[1])
+  expect(audio).not.toBeInTheDocument()
+  expect(
+    screen
+      .getByLabelText(choices[1].textContent?.trim() ?? '', {
+        selector: 'audio',
+      })
+      .closest('.creative-sleeve')
+  ).toHaveAttribute('data-playing', 'false')
 })
 
 it('previews each work and copies its visible prompt without sending a generation request', async () => {
@@ -94,6 +139,7 @@ it('previews each work and copies its visible prompt without sending a generatio
     'Poster',
     'Music',
     'Short fiction',
+    'Prompt library',
   ])
   const poster = within(screen.getByRole('tabpanel'))
   await user.click(poster.getByRole('button', { name: '#F05436' }))
@@ -106,7 +152,7 @@ it('previews each work and copies its visible prompt without sending a generatio
   expect(tabs[2]).toHaveAttribute('aria-selected', 'true')
   expect(screen.getByRole('heading', { name: 'Low water' })).toBeVisible()
   const prompts = new Set<string>()
-  for (const tab of tabs) {
+  for (const tab of tabs.slice(0, 3)) {
     await user.click(tab)
     expect(tab).toHaveAttribute('aria-selected', 'true')
     const panel = screen.getByRole('tabpanel')
@@ -138,7 +184,10 @@ it('previews each work and copies its visible prompt without sending a generatio
           within(panel).getByLabelText(choice.textContent?.trim() ?? '', {
             selector: 'audio',
           })
-        ).toHaveAttribute('controls')
+        ).toHaveAttribute('preload', 'none')
+        expect(
+          within(panel).getByRole('slider', { name: 'Playback position' })
+        ).toBeVisible()
       }
       if (tab.textContent === 'Poster') {
         const fullSize = within(panel).getByRole('link', {
@@ -168,6 +217,22 @@ it('previews each work and copies its visible prompt without sending a generatio
     }
   }
   expect(prompts.size).toBe(8)
+  await user.click(tabs[3])
+  const library = within(screen.getByRole('tabpanel'))
+  for (const [name, id] of [
+    ['Product copy', 'launch'],
+    ['Meeting notes', 'meeting'],
+    ['Code review', 'review'],
+    ['Video script', 'video'],
+  ]) {
+    await user.click(library.getByRole('button', { name }))
+    expect(
+      library.getByRole('link', { name: 'Try in playground' })
+    ).toHaveAttribute('href', `/playground?template=${id}`)
+    await user.click(library.getByRole('button', { name: 'Copy prompt' }))
+    const prompt = await navigator.clipboard.readText()
+    expect(library.getByText(prompt)).toBeVisible()
+  }
   expect(fetchSpy).not.toHaveBeenCalled()
   expect(xhrSend).not.toHaveBeenCalled()
 })

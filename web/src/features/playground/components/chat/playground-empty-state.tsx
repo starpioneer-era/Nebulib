@@ -19,7 +19,8 @@ For commercial licensing, please contact support@quantumnous.com
 import {
   CodeSquareIcon,
   Languages,
-  MessageSquarePlusIcon,
+  ArrowUpRight,
+  MessagesSquare,
   NotepadTextIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -27,6 +28,8 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 
 type PlaygroundEmptyStateProps = {
+  draftOnly?: boolean
+  draft?: string
   onSelectPrompt: (prompt: string) => void
 }
 
@@ -57,11 +60,17 @@ We design lightweight lamps for small workspaces.`),
   return (
     <div className='playground-empty-state'>
       <div className='playground-empty-icon' aria-hidden='true'>
-        <MessageSquarePlusIcon size={24} />
+        <MessagesSquare size={26} strokeWidth={1.8} />
       </div>
       <h2>{t('What would you like to try?')}</h2>
       <p>
-        {t('Select an example to fill the input, then edit it before sending.')}
+        {props.draftOnly
+          ? t(
+              'You can draft a prompt here. Select an available model to send it.'
+            )
+          : t(
+              'Select an example to fill the input, then edit it before sending.'
+            )}
       </p>
       <div className='playground-examples'>
         {examples.map((example) => (
@@ -69,10 +78,21 @@ We design lightweight lamps for small workspaces.`),
             key={example.label}
             variant='outline'
             className='playground-example'
+            data-selected={props.draft === example.prompt}
+            aria-label={example.label}
             onClick={() => props.onSelectPrompt(example.prompt)}
           >
-            <example.icon size={18} aria-hidden='true' />
-            <span>{example.label}</span>
+            <span className='playground-starter-symbol'>
+              <example.icon size={18} aria-hidden='true' />
+            </span>
+            <span className='playground-starter-label'>{example.label}</span>
+            <span className='playground-starter-sample'>
+              {example.prompt.split('\n').at(-1)}
+            </span>
+            <ArrowUpRight
+              className='playground-starter-arrow'
+              aria-hidden='true'
+            />
           </Button>
         ))}
       </div>

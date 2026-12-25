@@ -19,7 +19,12 @@ For commercial licensing, please contact support@quantumnous.com
 import { Activity } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Tabs,
+  TabsIndicator,
+  TabsList,
+  TabsTrigger,
+} from '@/components/ui/tabs'
 
 import type { RankingPeriod } from '../types'
 
@@ -42,7 +47,7 @@ export function RankingsHero(props: RankingsHeroProps) {
     <section className='rankings-hero'>
       <div className='min-w-0'>
         <div className='rankings-signal'>
-          <Activity size={17} aria-hidden='true' />
+          <Activity key={props.period} size={17} aria-hidden='true' />
           {t('API usage')}
         </div>
         <h1>{t('Rankings')}</h1>
@@ -68,6 +73,7 @@ export function RankingsHero(props: RankingsHeroProps) {
                 {t(period.labelKey)}
               </TabsTrigger>
             ))}
+            <TabsIndicator />
           </TabsList>
         </Tabs>
       </div>

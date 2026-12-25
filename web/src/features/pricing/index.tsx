@@ -28,7 +28,7 @@ import {
   Columns2,
   LayoutGrid,
   ReceiptText,
-  Sparkles,
+  GalleryHorizontalEnd,
 } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -37,6 +37,8 @@ import { ErrorState } from '@/components/error-state'
 import { PublicLayout } from '@/components/layout'
 import { PageTransition } from '@/components/page-transition'
 import { Button } from '@/components/ui/button'
+import { ModelIllustration } from '@/features/home/components/sections/ModelIllustration'
+import { useModelLibrary, useLibraryOwner } from '@/stores/model-library-store'
 
 import { useCapabilityCatalog, matchesCategory } from './capability-catalog'
 import {
@@ -50,6 +52,7 @@ import {
   ModelDetailsDrawer,
 } from './components'
 import { ModelComparison } from './components/model-comparison'
+import { ModelLibrary } from './components/model-library'
 import { EXCLUDED_GROUPS, VIEW_MODES } from './constants'
 import { useFilters } from './hooks/use-filters'
 import { usePricingData } from './hooks/use-pricing-data'
@@ -124,9 +127,15 @@ export function Pricing() {
     clearSearch,
   } = useFilters(categoryModels, modelOrder)
 
-  const handleModelClick = useCallback((modelName: string) => {
-    setSelectedModelName(modelName)
-  }, [])
+  const owner = useLibraryOwner()
+  const changeLibrary = useModelLibrary((state) => state.change)
+  const handleModelClick = useCallback(
+    (modelName: string) => {
+      changeLibrary(owner, 'visit', modelName)
+      setSelectedModelName(modelName)
+    },
+    [owner, changeLibrary]
+  )
 
   const selectedModel = useMemo(
     () =>
@@ -165,11 +174,14 @@ export function Pricing() {
 
   const hasRequestError = Boolean(error) || retrying
 
+  const emptyCatalog = !hasRequestError && !models?.length
   const renderPricingContent = () => {
     if (filteredModels.length === 0) {
       return (
         <EmptyState
-          catalogEmpty={!models?.length}
+          catalogEmpty={emptyCatalog}
+          onRefresh={() => void refetch()}
+          refreshing={isFetching}
           searchQuery={searchInput}
           hasActiveFilters={hasActiveFilters || Boolean(selected)}
           onClearFilters={handleClearAll}
@@ -250,42 +262,53 @@ export function Pricing() {
                     })}
               </div>
               <h1>{t('Model marketplace')}</h1>
-              <p className='pricing-page-description'>
-                {selected ? (
-                  <>
-                    <strong>{selected.title}</strong> · {selected.description}
-                  </>
-                ) : (
-                  t(
+              <p className='pricing-page-description switch-description'>
+                <span aria-hidden={Boolean(selected)}>
+                  {t(
                     'Choose a model, review its price, and check the API details before you connect.'
-                  )
-                )}
+                  )}
+                </span>
+                {catalog.map((item) => (
+                  <span key={item.id} aria-hidden={selected?.id !== item.id}>
+                    <strong>{item.title}</strong> · {item.description}
+                  </span>
+                ))}
               </p>
               <div className='mt-4 flex flex-wrap gap-2'>
-                {!hasRequestError &&
-                  (filteredModels.length > 0 ||
-                    (import.meta.env.DEV && !models.length)) && (
-                    <Button
-                      className='min-h-11'
-                      render={
-                        <Link to='/pricing' hash='compare' search={search} />
-                      }
-                    >
-                      <Columns2 aria-hidden='true' />
-                      {t('Compare models & costs')}
-                    </Button>
-                  )}
+                {!hasRequestError && filteredModels.length > 0 && (
+                  <Button
+                    className='min-h-11'
+                    render={
+                      <Link to='/pricing' hash='compare' search={search} />
+                    }
+                  >
+                    <Columns2 aria-hidden='true' />
+                    {t('Compare models & costs')}
+                  </Button>
+                )}
+                {emptyCatalog && (
+                  <Button className='min-h-11' render={<Link to='/docs' />}>
+                    <Cable aria-hidden='true' />
+                    {t('Quickstart')}
+                  </Button>
+                )}
                 <Button
                   className='min-h-11'
                   variant='outline'
                   render={<Link to='/examples' />}
                 >
-                  <Sparkles aria-hidden='true' />
+                  <GalleryHorizontalEnd aria-hidden='true' />
                   {t('Creative examples')}
                 </Button>
               </div>
             </div>
-            <div className='catalog-art' aria-hidden='true' />
+            <div
+              className='catalog-art capability-art'
+              key={selected?.id ?? 'all'}
+              aria-hidden='true'
+            >
+              {selected && <ModelIllustration category={selected.id} />}
+            </div>
           </header>
           <div className='catalog-discovery'>
             <nav
@@ -309,7 +332,7 @@ export function Pricing() {
                 </Link>
               ))}
             </nav>
-            {!hasRequestError && (
+            {!hasRequestError && !emptyCatalog && (
               <div className='pricing-search-panel'>
                 <SearchBar
                   value={searchInput}
@@ -346,67 +369,79 @@ export function Pricing() {
             </main>
           ) : (
             <>
-              <div className='pricing-catalog-layout'>
-                <PricingSidebar
-                  quotaTypeFilter={quotaTypeFilter}
-                  endpointTypeFilter={endpointTypeFilter}
-                  vendorFilter={vendorFilter}
-                  groupFilter={groupFilter}
-                  tagFilter={tagFilter}
-                  onQuotaTypeChange={setQuotaTypeFilter}
-                  onEndpointTypeChange={setEndpointTypeFilter}
-                  onVendorChange={setVendorFilter}
-                  onGroupChange={setGroupFilter}
-                  onTagChange={setTagFilter}
-                  vendors={vendors || []}
-                  groups={availableGroups}
-                  groupRatios={groupRatio}
-                  tags={availableTags}
-                  models={models || []}
-                  hasActiveFilters={hasActiveFilters}
-                  onClearFilters={clearFilters}
-                  className='pricing-filter-panel hover-scrollbar sticky top-20 hidden max-h-[calc(100dvh-6rem)] self-start overflow-y-auto xl:block'
-                />
-
+              {emptyCatalog ? (
                 <main
-                  className='pricing-results min-w-0 space-y-4'
                   aria-label={t('Model marketplace')}
+                  className='pricing-results catalog-standby'
+                  aria-busy={isFetching}
                 >
-                  <PricingToolbar
-                    filteredCount={filteredModels.length}
-                    totalCount={models?.length}
-                    sortBy={sortBy}
-                    onSortChange={setSortBy}
-                    tokenUnit={tokenUnit}
-                    onTokenUnitChange={setTokenUnit}
-                    showRechargePrice={showRechargePrice}
-                    onRechargePriceChange={setShowRechargePrice}
-                    viewMode={viewMode}
-                    onViewModeChange={setViewMode}
-                    quotaTypeFilter={quotaTypeFilter}
-                    endpointTypeFilter={endpointTypeFilter}
-                    vendorFilter={vendorFilter}
-                    groupFilter={groupFilter}
-                    tagFilter={tagFilter}
-                    onQuotaTypeChange={setQuotaTypeFilter}
-                    onEndpointTypeChange={setEndpointTypeFilter}
-                    onVendorChange={setVendorFilter}
-                    onGroupChange={setGroupFilter}
-                    onTagChange={setTagFilter}
-                    vendors={vendors || []}
-                    groups={availableGroups}
-                    groupRatios={groupRatio}
-                    tags={availableTags}
-                    models={models || []}
-                    hasActiveFilters={hasActiveFilters}
-                    activeFilterCount={activeFilterCount}
-                    onClearFilters={clearFilters}
-                  />
-
                   {renderPricingContent()}
                 </main>
-              </div>
+              ) : (
+                <>
+                  <ModelLibrary models={models} onSelect={handleModelClick} />
+                  <div className='pricing-catalog-layout'>
+                    <PricingSidebar
+                      quotaTypeFilter={quotaTypeFilter}
+                      endpointTypeFilter={endpointTypeFilter}
+                      vendorFilter={vendorFilter}
+                      groupFilter={groupFilter}
+                      tagFilter={tagFilter}
+                      onQuotaTypeChange={setQuotaTypeFilter}
+                      onEndpointTypeChange={setEndpointTypeFilter}
+                      onVendorChange={setVendorFilter}
+                      onGroupChange={setGroupFilter}
+                      onTagChange={setTagFilter}
+                      vendors={vendors || []}
+                      groups={availableGroups}
+                      groupRatios={groupRatio}
+                      tags={availableTags}
+                      models={models || []}
+                      hasActiveFilters={hasActiveFilters}
+                      onClearFilters={clearFilters}
+                      className='pricing-filter-panel hover-scrollbar sticky top-20 hidden max-h-[calc(100dvh-6rem)] self-start overflow-y-auto xl:block'
+                    />
 
+                    <main
+                      className='pricing-results min-w-0 space-y-4'
+                      aria-label={t('Model marketplace')}
+                    >
+                      <PricingToolbar
+                        filteredCount={filteredModels.length}
+                        totalCount={models?.length}
+                        sortBy={sortBy}
+                        onSortChange={setSortBy}
+                        tokenUnit={tokenUnit}
+                        onTokenUnitChange={setTokenUnit}
+                        showRechargePrice={showRechargePrice}
+                        onRechargePriceChange={setShowRechargePrice}
+                        viewMode={viewMode}
+                        onViewModeChange={setViewMode}
+                        quotaTypeFilter={quotaTypeFilter}
+                        endpointTypeFilter={endpointTypeFilter}
+                        vendorFilter={vendorFilter}
+                        groupFilter={groupFilter}
+                        tagFilter={tagFilter}
+                        onQuotaTypeChange={setQuotaTypeFilter}
+                        onEndpointTypeChange={setEndpointTypeFilter}
+                        onVendorChange={setVendorFilter}
+                        onGroupChange={setGroupFilter}
+                        onTagChange={setTagFilter}
+                        vendors={vendors || []}
+                        groups={availableGroups}
+                        groupRatios={groupRatio}
+                        tags={availableTags}
+                        models={models || []}
+                        hasActiveFilters={hasActiveFilters}
+                        activeFilterCount={activeFilterCount}
+                        onClearFilters={clearFilters}
+                      />
+
+                      {renderPricingContent()}
+                    </main>
+                  </div>
+                </>
+              )}
               <aside
                 className='pricing-reading-guide'
                 aria-labelledby='pricing-guide-title'

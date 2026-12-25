@@ -103,6 +103,11 @@ For commercial licensing, please contact support@quantumnous.com
   background: var(--card);
   box-shadow: 0 8px 24px #00000020;
 }
+/* A disabled Send button should not dim an editable draft. */
+.playground-ui-trial .playground-composer-surface:has(textarea:enabled) {
+  opacity: 1;
+  background: var(--card);
+}
 .playground-ui-trial .playground-composer-surface:focus-within {
   border-color: #c5f27788;
   box-shadow: 0 0 0 2px #c5f2770d;
@@ -165,70 +170,191 @@ For commercial licensing, please contact support@quantumnous.com
   flex: 1;
   padding: 0 3px 4px;
 }
-.playground-ui-trial .playground-empty-state {
+
+.playground-ui-trial .playground-model-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.playground-header-controls .playground-model-selector {
+  border-color: color-mix(in srgb, var(--primary) 24%, var(--border));
+}
+.playground-conversation {
+  container: conversation / size;
+}
+.playground-starters {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  max-width: 620px;
-  min-height: min(400px, 45dvh);
-  margin-inline: auto;
-  padding-block: 28px;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 24px;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    color-mix(in srgb, var(--primary) 5%, transparent),
+    transparent 65%
+  );
+}
+.playground-empty-state {
+  margin: auto;
+  width: min(100%, 810px);
   text-align: center;
 }
-.playground-ui-trial .playground-empty-icon {
+.playground-starters .playground-empty-icon {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 24px;
+  margin: 0 auto 15px;
+  width: 50px;
+  height: 50px;
   color: var(--primary);
-  background: #c5f2770b;
-  border: 1px solid #c5f27730;
-  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--primary) 12%, transparent);
 }
-.playground-ui-trial .playground-empty-state h2 {
-  font-size: clamp(20px, 2vw, 28px);
-  line-height: 1.4;
-  font-weight: 550;
-  letter-spacing: -0.03em;
+.playground-empty-state h2 {
+  font-size: clamp(20px, 3.8cqi, 30px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
 }
-.playground-ui-trial .playground-empty-state > p {
-  max-width: 420px;
-  margin-top: 12px;
+.playground-empty-state > p {
+  margin: 10px auto 0;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--muted-foreground);
-  font-size: 12px;
-  line-height: 1.9;
 }
-.playground-ui-trial .playground-examples {
+.playground-examples {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
-  gap: 10px;
-  width: 100%;
-  max-width: 540px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
   margin-top: 28px;
 }
-.playground-ui-trial .playground-example {
-  min-height: 58px;
+.playground-ui-trial .playground-starters .playground-example {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto 1fr;
   height: auto;
-  padding: 14px;
-  justify-content: flex-start;
-  gap: 12px;
-  white-space: normal;
-  text-align: left;
+  min-width: 0;
+  padding: 17px;
+  gap: 10px;
   background: var(--card);
-  border-color: var(--border);
-  font-size: 12px;
+  white-space: normal;
+  text-align: start;
+  align-items: start;
+  justify-items: start;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  line-height: 1.45;
+  transition:
+    box-shadow 0.16s,
+    border-color 0.16s;
 }
-.playground-ui-trial .playground-example > svg {
+.playground-example .playground-starter-symbol {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  width: 34px;
+  background: color-mix(in srgb, var(--primary) 9%, var(--card));
+  color: var(--primary);
+  border-radius: 10px;
+}
+.playground-starter-arrow {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  color: var(--muted-foreground);
+}
+.playground-starter-label,
+.playground-starter-sample {
+  grid-column: 1/-1;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.playground-starter-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.playground-starter-sample {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.playground-example:last-child .playground-starter-sample {
+  font-family: var(--font-mono);
+}
+.playground-ui-trial
+  .playground-starters
+  .playground-examples
+  .playground-example:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--primary) 48%, var(--border));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 9%, transparent);
+}
+.playground-example:is(:hover, :focus-visible) .playground-starter-arrow {
   color: var(--primary);
 }
-.playground-ui-trial .playground-example:hover {
-  background: var(--muted);
-  border-color: #c5f27760;
+.playground-ui-trial
+  .playground-parameter-field:has([role='switch'][aria-checked='true']) {
+  background: color-mix(in srgb, var(--primary) 5%, var(--card));
+  border-radius: 10px;
 }
-.playground-ui-trial .is-user .playground-message > div {
-  box-shadow: none;
+.playground-ui-trial
+  .playground-workspace
+  .playground-composer-surface:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 10%, transparent);
+}
+@container conversation (max-height: 385px) {
+  .playground-starters {
+    padding-block: 14px;
+  }
+  .playground-starters .playground-empty-icon {
+    display: none;
+  }
+  .playground-examples {
+    margin-top: 18px;
+  }
+  .playground-ui-trial .playground-starters .playground-example {
+    padding: 14px;
+    gap: 7px;
+  }
+}
+@container conversation (max-width: 650px) {
+  .playground-starters {
+    padding: 15px;
+  }
+  .playground-starters .playground-empty-icon {
+    display: none;
+  }
+  .playground-examples {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .playground-ui-trial .playground-starters .playground-example {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 2px 12px;
+    padding: 12px;
+  }
+  .playground-starter-symbol {
+    grid-row: 1/3;
+    align-self: center;
+  }
+  .playground-starter-label,
+  .playground-starter-sample {
+    grid-column: 2;
+  }
+  .playground-starter-sample {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  .playground-starter-arrow {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
 }
 @media (max-width: 767px) {
   .playground-ui-trial .playground-header {
@@ -254,17 +380,216 @@ For commercial licensing, please contact support@quantumnous.com
     min-height: 76px;
     padding: 14px;
   }
-  .playground-ui-trial .playground-empty-state {
-    min-height: 0;
-    padding-block: 16px;
+  .playground-model-label {
+    display: none;
   }
-  .playground-ui-trial .playground-examples {
-    gap: 8px;
-    margin-top: 20px;
+}
+
+/* A pair of short chat traces frames the empty state. No submitted state
+   is simulated and the artwork disappears with the starter suggestions. */
+html:root[data-site-style='professional'] .playground-ui-trial {
+  .playground-starters .playground-empty-icon {
+    position: relative;
+    color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 25%, var(--border));
+    box-shadow: 0 5px 20px color-mix(in srgb, var(--primary) 12%, transparent);
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      width: min(18cqi, 106px);
+      height: 22px;
+      top: calc(50% - 11px);
+      pointer-events: none;
+      background:
+        radial-gradient(circle, var(--nb-warm) 2px, transparent 2.5px) 93%
+          center / 6px 6px no-repeat,
+        linear-gradient(90deg, transparent, currentColor) 0 center / 84% 1px
+          no-repeat,
+        linear-gradient(
+            90deg,
+            transparent,
+            color-mix(in srgb, currentColor 42%, transparent)
+          )
+          23% 3px / 55% 1px no-repeat,
+        linear-gradient(
+            90deg,
+            transparent,
+            color-mix(in srgb, currentColor 42%, transparent)
+          )
+          72% 18px / 40% 1px no-repeat;
+    }
+    &::before {
+      right: calc(100% + 9px);
+    }
+    &::after {
+      left: calc(100% + 9px);
+      rotate: 180deg;
+    }
   }
-  .playground-ui-trial .playground-example {
-    min-height: 54px;
-    gap: 8px;
-    padding: 12px;
+  @media (prefers-reduced-motion: no-preference) {
+    .playground-empty-icon::before,
+    .playground-empty-icon::after {
+      animation: nb-traces 0.85s var(--nb-ease) backwards;
+    }
+    .playground-starter-symbol {
+      animation-delay: calc(0.18s + var(--step-lag, 0s));
+    }
+    .playground-example:is(:hover, :focus-visible)
+      .playground-starter-symbol
+      svg
+      path {
+      stroke-dasharray: 90;
+      animation: nb-draw 0.68s var(--nb-ease);
+    }
+    .playground-composer-surface {
+      transition:
+        border-color 0.24s,
+        box-shadow 0.24s;
+    }
+  }
+}
+
+@container conversation (min-height: 455px) and (max-width:650px) {
+  .playground-starters .playground-empty-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 12px;
+  }
+}
+
+.playground-ui-trial {
+  .playground-model-notice button {
+    color: var(--primary);
+    height: 26px;
+    font-size: 12px;
+  }
+  .playground-starters .playground-example {
+    --task: var(--primary);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    &:nth-child(2) {
+      --task: var(--signal, #087e77);
+    }
+    &:nth-child(3) {
+      --task: var(--signal, #bd5818);
+    }
+    .playground-starter-symbol {
+      color: var(--task);
+      background: color-mix(in srgb, var(--task) 10%, var(--card));
+    }
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      inset: 0;
+      background: radial-gradient(
+        ellipse at top left,
+        color-mix(in srgb, var(--task) 9%, transparent),
+        transparent 65%
+      );
+    }
+    &:is(:hover, :focus-visible, [data-selected='true']) {
+      border-color: color-mix(in srgb, var(--task) 56%, var(--border));
+      box-shadow: 0 6px 20px -9px
+        color-mix(in srgb, var(--task) 27%, transparent);
+      .playground-starter-arrow {
+        color: var(--task);
+      }
+      .playground-starter-symbol {
+        background: var(--task);
+        color: var(--carbon, #fff);
+      }
+    }
+  }
+  .playground-composer-surface {
+    position: relative;
+  }
+  .playground-composer-surface:focus-within::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--primary),
+      var(--signal, #62addf),
+      var(--primary),
+      transparent
+    );
+  }
+  .reply-wave {
+    display: inline-flex;
+    height: 20px;
+    align-items: center;
+    gap: 3px;
+    color: var(--primary);
+  }
+  .reply-wave i {
+    width: 3px;
+    height: 8px;
+    border-radius: 4px;
+    background: currentColor;
+  }
+  .reply-wave i:nth-child(even) {
+    height: 14px;
+    animation-delay: -0.36s;
+  }
+  .reply-wave i:nth-child(3) {
+    height: 18px;
+    animation-delay: -0.58s;
+  }
+  .reply-wave i:nth-child(4) {
+    animation-delay: -0.76s;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .reply-wave i {
+      animation: nb-reply 0.88s ease-in-out infinite alternate;
+    }
+    .playground-starters .playground-example .playground-starter-symbol {
+      transition:
+        background 0.22s,
+        color 0.22s;
+    }
+    .playground-composer-surface:focus-within::before {
+      animation: nb-input-sweep 0.72s ease-out;
+    }
+    .playground-parameter-field {
+      transition:
+        background-color 0.26s,
+        border-color 0.26s,
+        box-shadow 0.26s;
+    }
+    .playground-parameter-field:has([role='switch'][aria-checked='true']) {
+      box-shadow: inset 2px 0
+        color-mix(in srgb, var(--primary) 48%, transparent);
+    }
+  }
+}
+@keyframes nb-input-sweep {
+  from {
+    scale: 0.1 1;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes nb-reply {
+  from {
+    scale: 1 0.34;
+    opacity: 0.5;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
   }
 }

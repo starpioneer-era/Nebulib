@@ -228,6 +228,12 @@ console.log(await response.json());`,
                   <path d='M10 43h57l19 16h43l21 10h25 M35 31h48l20 16h34l23 11h18 M5 58h44l22 19h65l22 10h28' />
                   <path d='M222 63h29l25-20h63l31-26h24 M231 74h30l25-19h58l29-25h12 M220 87h46l25-18h69' />
                 </g>
+                <g className='circuit-packets' strokeLinecap='round'>
+                  <path pathLength='100' d='M10 43h57l19 16h43l21 10h25' />
+                  <path pathLength='100' d='M222 63h29l25-20h63l31-26h24' />
+                  <path pathLength='100' d='M5 58h44l22 19h65l22 10h28' />
+                  <path pathLength='100' d='M220 87h46l25-18h69' />
+                </g>
                 <g fill='var(--circuit-ink, #5485b4)' fillOpacity='.09'>
                   <path d='m148 65 47-24 48 24v10l-48 24-47-24z' />
                   <path d='m148 65 47 24 48-24m-48 24v10' />

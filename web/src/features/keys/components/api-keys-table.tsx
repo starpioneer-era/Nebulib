@@ -56,6 +56,7 @@ import {
 import { useApiKeysColumns } from './api-keys-columns'
 import { CreateApiKeyButton } from './api-keys-primary-buttons'
 import { useApiKeys } from './api-keys-provider'
+import { ApiKeysSummary } from './api-keys-summary'
 import { DataTableBulkActions } from './data-table-bulk-actions'
 import { DataTableRowActions } from './data-table-row-actions'
 
@@ -255,7 +256,7 @@ export function ApiKeysTable() {
 
   // Fetch data with React Query
   // eslint-disable-next-line @tanstack/query/exhaustive-deps
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading, isFetching, isPlaceholderData } = useQuery({
     queryKey: [
       'keys',
       pagination.pageIndex + 1,
@@ -342,54 +343,61 @@ export function ApiKeysTable() {
   }, [columnVisibility, table])
 
   return (
-    <DataTablePage
-      table={table}
-      columns={columns}
-      isLoading={isLoading}
-      isFetching={isFetching}
-      className='keys-data-table'
-      tableClassName='rounded-xl border-border'
-      emptyTitle={emptyTitle}
-      emptyDescription={emptyDescription}
-      emptyIcon={<KeyRound className='size-6' aria-hidden='true' />}
-      emptyAction={emptyAction}
-      skeletonKeyPrefix='api-keys-skeleton'
-      applyHeaderSize
-      toolbarProps={{
-        searchPlaceholder: t('Filter by name...'),
-        searchDebounceMs: 500,
-        additionalSearch: (
-          <Input
-            placeholder={t('Filter by API key...')}
-            aria-label={t('Filter by API key...')}
-            value={tokenFilterInput}
-            onChange={(e) => setTokenFilterInput(e.target.value)}
-            className='w-full sm:w-50 lg:w-60'
-          />
-        ),
-        filters: [
-          {
-            columnId: 'status',
-            title: t('Status'),
-            options: API_KEY_STATUS_OPTIONS,
-            singleSelect: true,
-          },
-        ],
-      }}
-      mobile={
-        <ApiKeysMobileList
-          table={table}
-          isLoading={isLoading}
-          now={now}
-          emptyTitle={emptyTitle}
-          emptyDescription={emptyDescription}
-          emptyAction={emptyAction}
+    <>
+      {data && !isPlaceholderData && (
+        <ApiKeysSummary
+          statuses={table.getRowModel().rows.map((row) => row.original.status)}
         />
-      }
-      getRowClassName={(row) =>
-        isDisabledApiKeyRow(row.original) ? DISABLED_ROW_DESKTOP : undefined
-      }
-      bulkActions={<DataTableBulkActions table={table} />}
-    />
+      )}
+      <DataTablePage
+        table={table}
+        columns={columns}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        className='keys-data-table'
+        tableClassName='keys-table-frame rounded-xl border-border'
+        emptyTitle={emptyTitle}
+        emptyDescription={emptyDescription}
+        emptyIcon={<KeyRound className='size-6' aria-hidden='true' />}
+        emptyAction={emptyAction}
+        skeletonKeyPrefix='api-keys-skeleton'
+        applyHeaderSize
+        toolbarProps={{
+          searchPlaceholder: t('Filter by name...'),
+          searchDebounceMs: 500,
+          additionalSearch: (
+            <Input
+              placeholder={t('Filter by API key...')}
+              aria-label={t('Filter by API key...')}
+              value={tokenFilterInput}
+              onChange={(e) => setTokenFilterInput(e.target.value)}
+              className='w-full sm:w-50 lg:w-60'
+            />
+          ),
+          filters: [
+            {
+              columnId: 'status',
+              title: t('Status'),
+              options: API_KEY_STATUS_OPTIONS,
+              singleSelect: true,
+            },
+          ],
+        }}
+        mobile={
+          <ApiKeysMobileList
+            table={table}
+            isLoading={isLoading}
+            now={now}
+            emptyTitle={emptyTitle}
+            emptyDescription={emptyDescription}
+            emptyAction={emptyAction}
+          />
+        }
+        getRowClassName={(row) =>
+          isDisabledApiKeyRow(row.original) ? DISABLED_ROW_DESKTOP : undefined
+        }
+        bulkActions={<DataTableBulkActions table={table} />}
+      />
+    </>
   )
 }

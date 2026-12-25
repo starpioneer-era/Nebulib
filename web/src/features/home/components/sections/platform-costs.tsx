@@ -23,9 +23,6 @@ import {
   WalletCards,
   ArrowDownLeft,
   Activity,
-  Layers,
-  Braces,
-  MousePointerClick,
 } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -34,6 +31,58 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import type { PricingModel } from '@/features/pricing/types'
 import { formatBillingCurrencyFromUSD } from '@/lib/currency'
 import { useSystemConfigStore } from '@/stores/system-config-store'
+
+import { SignalField } from './signal-field'
+
+function RateMark({ unit }: { unit: 'token' | 'request' | 'usage' }) {
+  const warm = 'var(--biz-warm)'
+  const marks = {
+    token: (
+      <>
+        <ellipse
+          cx='15'
+          cy='9'
+          rx='10.5'
+          ry='4.5'
+          fill='currentColor'
+          fillOpacity='.1'
+        />
+        <path d='M4.5 9v11c0 6.4 21 6.4 21 0V9M4.5 14.5c0 6.4 21 6.4 21 0' />
+        <path d='m12 9 3-1.5 3 1.5-3 1.5z' stroke={warm} fill={warm} />
+      </>
+    ),
+    request: (
+      <>
+        <path
+          d='M14 22H8a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v4'
+          fill='currentColor'
+          fillOpacity='.08'
+        />
+        <path d='m9 10 3.5 3.5L9 17' />
+        <path d='m16 14 10 5-4.5 2-2 5Z' fill={warm} stroke={warm} />
+      </>
+    ),
+    usage: (
+      <>
+        <path d='M5 24V12m7 12V5m7 19V13m6 11V9' strokeWidth='3.6' />
+        <path d='M19 8V6' stroke={warm} strokeWidth='3.6' />
+      </>
+    ),
+  }
+  return (
+    <svg
+      aria-hidden='true'
+      viewBox='0 0 30 30'
+      fill='none'
+      stroke='currentColor'
+      strokeWidth='1.8'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+    >
+      {marks[unit]}
+    </svg>
+  )
+}
 
 // Keep the catalog's full pricing renderer off the initial path for empty catalogs.
 const PriceCell = lazy(async () => ({
@@ -64,28 +113,28 @@ export function RatePreview(props: RateProps) {
   if (!featured.length) {
     const units = [
       {
-        icon: Braces,
+        id: 'token',
         title: t('By token'),
         detail: t('Check input and output prices separately.'),
       },
       {
-        icon: MousePointerClick,
+        id: 'request',
         title: t('By request'),
         detail: t('Check the cost of one call.'),
       },
       {
-        icon: Layers,
+        id: 'usage',
         title: t('By usage'),
         detail: t('Some models bill by image or duration.'),
       },
-    ]
+    ] as const
     return (
       <section className='rate-preview' aria-labelledby='rates-title'>
         <h3 id='rates-title'>{t('How model pricing works')}</h3>
         <div className='rate-grid'>
           {units.map((unit) => (
             <div key={unit.title} className='rate-guide'>
-              <unit.icon aria-hidden />
+              <RateMark unit={unit.id} />
               <div>
                 <strong>{unit.title}</strong>
                 <span>{unit.detail}</span>
@@ -206,6 +255,7 @@ export function WalletExample() {
               <div className='sample-credit'>
                 <span>{t('Available balance')}</span>
                 <strong>{money(stage.end)}</strong>
+                <SignalField kind='credit' />
                 <span aria-hidden='true'>{config.systemName}</span>
               </div>
               <dl>

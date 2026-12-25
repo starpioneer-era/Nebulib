@@ -1,0 +1,133 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+.sample-player {
+  --wave-ink: var(--biz-accent, var(--signal, #1f62da));
+  --wave-progress: var(--biz-warm, var(--signal, #f57935));
+  --wave-rest: color-mix(in srgb, var(--wave-ink) 65%, transparent);
+  --wave-floor: var(--graphite, #fff);
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  padding: 9px 9px 9px 12px;
+  min-width: 0;
+  height: 64px;
+  background: var(--wave-floor);
+  border: 1px solid var(--biz-line, var(--seam, #dce6f6));
+  border-radius: 16px;
+  box-shadow: 0 6px 18px -11px
+    color-mix(in srgb, var(--wave-ink) 35%, transparent);
+  color: var(--paper, #11253b);
+  font-size: 13px;
+}
+.sample-player audio {
+  display: none;
+}
+.sample-player [role='status'] {
+  flex: 1;
+}
+.sample-player .sample-toggle[data-slot='button'] {
+  width: 40px;
+  height: 40px;
+  color: var(--carbon, #fff);
+  border-radius: 50%;
+  background: var(--wave-ink);
+  box-shadow: 0 4px 10px -4px
+    color-mix(in srgb, var(--wave-ink) 58%, transparent);
+}
+.sample-player button {
+  cursor: pointer;
+}
+.sample-player .sample-toggle:hover {
+  filter: brightness(1.1);
+}
+.sample-player .sample-toggle :is(.lucide-play, .lucide-pause) {
+  fill: currentColor;
+}
+.sample-player .sample-toggle .lucide-play {
+  translate: 1px;
+}
+.sample-player .sample-volume {
+  color: var(--ash, #50617a);
+}
+.sample-player .sample-volume:hover {
+  color: var(--wave-ink);
+  background: color-mix(in srgb, var(--wave-ink) 9%, transparent);
+}
+.sample-scrub {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+}
+.sample-player .sample-scrub svg.sample-wave {
+  position: absolute;
+  inset: 5px 0;
+  width: 100%;
+  height: 32px;
+  pointer-events: none;
+}
+.sample-scrub [data-slot='slider'],
+.sample-scrub [data-slot='slider'] > div {
+  height: 100%;
+  cursor: pointer;
+}
+.sample-scrub [data-slot='slider-track'],
+.sample-scrub [data-slot='slider-range'] {
+  background: transparent;
+}
+.sample-scrub [data-slot='slider-thumb'] {
+  width: 3px;
+  height: 32px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--wave-progress);
+  box-shadow: 0 0 0 1.5px var(--wave-floor);
+}
+.sample-scrub:has(:focus-visible) {
+  outline: 2px solid var(--wave-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.sample-time {
+  display: flex;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  font-size: 12px;
+  gap: 4px;
+  line-height: 1.4;
+}
+.sample-time span:nth-child(2) {
+  opacity: 0.42;
+}
+.sample-time span:last-child {
+  color: var(--ash, #536582);
+}
+@media (max-width: 440px) {
+  .sample-player {
+    padding-inline: 9px 5px;
+    gap: 8px;
+  }
+  .sample-time {
+    flex-direction: column;
+    gap: 0;
+  }
+  .sample-time span:nth-child(2) {
+    display: none;
+  }
+}

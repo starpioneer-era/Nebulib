@@ -20,6 +20,9 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import {
   ArrowRight,
+  ChartPie,
+  Columns2,
+  LibraryBig,
   BookOpen,
   Check,
   ChevronDown,
@@ -55,6 +58,7 @@ import { fetchTokenKey, getApiKeys } from '@/features/keys/api'
 import type { ApiKey } from '@/features/keys/types'
 import { usePricingData } from '@/features/pricing/hooks/use-pricing-data'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
+import { useIsSidebarModuleVisible } from '@/hooks/use-sidebar-config'
 import { getUserModels } from '@/lib/api'
 import { handleServerError } from '@/lib/handle-server-error'
 import { MOTION_TRANSITION } from '@/lib/motion'
@@ -553,6 +557,7 @@ function CompactQuickAction(props: { action: QuickAction }) {
 export function OverviewDashboard() {
   const { t } = useTranslation()
   const setupGuideId = useId()
+  const canViewSpend = useIsSidebarModuleVisible('/dashboard/models')
   const setupGuideToggleRef = useRef<HTMLButtonElement>(null)
   const user = useAuthStore((state) => state.auth.user)
   const { items: apiInfoItems } = useApiInfo()
@@ -789,6 +794,30 @@ export function OverviewDashboard() {
       </SectionPageLayout.Actions>
       <SectionPageLayout.Content>
         <div className='dashboard-overview flex min-w-0 flex-col gap-5 sm:gap-6'>
+          <SummaryCards />
+          <div className='overview-tools'>
+            <Link to='/examples' search={{ tab: 'prompts' }}>
+              <LibraryBig aria-hidden='true' />
+              {t('Prompt library')}
+              <ArrowRight aria-hidden='true' />
+            </Link>
+            <Link to='/pricing' hash='compare'>
+              <Columns2 aria-hidden='true' />
+              {t('Model comparison')}
+              <ArrowRight aria-hidden='true' />
+            </Link>
+            {canViewSpend && (
+              <Link
+                to='/dashboard/$section'
+                params={{ section: 'models' }}
+                hash='spend'
+              >
+                <ChartPie aria-hidden='true' />
+                {t('Cost analysis')}
+                <ArrowRight aria-hidden='true' />
+              </Link>
+            )}
+          </div>
           <div id={setupGuideId} hidden={!setupGuideExpanded}>
             {setupGuideExpanded && (
               <CardStaggerContainer className='dashboard-setup-grid grid min-w-0 items-stretch gap-4'>
@@ -931,8 +960,6 @@ export function OverviewDashboard() {
               </CardStaggerItem>
             </CardStaggerContainer>
           )}
-
-          <SummaryCards />
 
           {isAdmin && <PerformanceHealthPanel />}
           {showContentPanels && (

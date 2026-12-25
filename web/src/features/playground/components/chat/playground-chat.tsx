@@ -47,6 +47,8 @@ import { PlaygroundEmptyState } from './playground-empty-state'
 const MAX_RENDERED_HISTORY_MESSAGES = 24
 
 interface PlaygroundChatProps {
+  draftOnly?: boolean
+  draft?: string
   messages: MessageType[]
   onCopyMessage?: (message: MessageType) => void
   onRegenerateMessage?: (message: MessageType) => void
@@ -63,6 +65,8 @@ interface PlaygroundChatProps {
 }
 
 export function PlaygroundChat({
+  draftOnly,
+  draft,
   messages,
   onCopyMessage,
   onRegenerateMessage,
@@ -193,10 +197,16 @@ export function PlaygroundChat({
     )
   })
 
-  if (visibleMessages.length === 0 && onSelectPrompt) {
-    chatContent = [
-      <PlaygroundEmptyState key='empty' onSelectPrompt={onSelectPrompt} />,
-    ]
+  if (!isLoadingMessages && visibleMessages.length === 0 && onSelectPrompt) {
+    return (
+      <div className='playground-starters'>
+        <PlaygroundEmptyState
+          draftOnly={draftOnly}
+          draft={draft}
+          onSelectPrompt={onSelectPrompt}
+        />
+      </div>
+    )
   }
 
   if (isLoadingMessages) {

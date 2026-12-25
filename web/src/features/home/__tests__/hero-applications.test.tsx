@@ -24,7 +24,13 @@ import {
   createRouter,
   RouterProvider,
 } from '@tanstack/react-router'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -265,6 +271,254 @@ describe('Professional hero scene navigation', () => {
 })
 
 describe('Business homepage', () => {
+  it('switches cover, audio or colors and the copied prompt together without autoplay', async () => {
+    const user = userEvent.setup()
+    const pause = vi
+      .spyOn(HTMLMediaElement.prototype, 'pause')
+      .mockImplementation(() => {})
+    await renderHero('professional', false, 'default')
+    const section = screen.getByRole('region', {
+      name: 'See the prompt behind the work',
+    })
+    const gallery = within(section)
+    const train = gallery.getByRole('button', {
+      name: 'Night Train',
+      pressed: true,
+    })
+    const player = gallery.getByLabelText('Audio sample · Night Train')
+    expect(player).toHaveAttribute('src', '/audio/night-train-demo.mp3')
+    vi.spyOn(player as HTMLAudioElement, 'paused', 'get').mockReturnValue(false)
+    fireEvent.playing(player)
+    await user.click(
+      gallery.getByRole('button', { name: 'Choose a piece · Night Train' })
+    )
+    expect(pause).not.toHaveBeenCalled()
+    await user.click(gallery.getByRole('button', { name: 'Tide Table' }))
+    expect(pause).toHaveBeenCalledOnce()
+    expect(section).toHaveAttribute('data-playing', 'false')
+    expect(section.querySelector('audio')).toBeNull()
+    expect(gallery.getByText('Poster · Tide Table')).toBeVisible()
+    expect(gallery.getByRole('group', { name: 'Color' })).toBeVisible()
+    await user.click(gallery.getByRole('button', { name: 'Copy prompt' }))
+    expect(await navigator.clipboard.readText()).toMatch(
+      /coastal survey poster/
+    )
+    const jazz = gallery.getByRole('button', { name: 'After Hours' })
+    jazz.focus()
+    await user.keyboard('{Enter}')
+    expect(jazz).toHaveFocus()
+    expect(jazz).toHaveAttribute('aria-pressed', 'true')
+    expect(
+      gallery.getByLabelText('Audio sample · After Hours')
+    ).toHaveAttribute('src', '/audio/after-hours-demo.mp3')
+    await user.click(gallery.getByRole('button', { name: 'Copy prompt' }))
+    expect(await navigator.clipboard.readText()).toMatch(/late-night jazz/)
+    await user.click(train)
+    expect(pause).toHaveBeenCalledOnce()
+    expect(
+      gallery.getByLabelText('Audio sample · Night Train')
+    ).not.toHaveAttribute('autoplay')
+    expect(gallery.getByText(/Compose a short instrumental/)).toBeVisible()
+  })
+
+  it('moves the next cover into the middle on a center click and lets the controls select any piece', async () => {
+    const user = userEvent.setup()
+    await renderHero('professional', false, 'default')
+    const gallery = within(
+      screen.getByRole('region', { name: 'See the prompt behind the work' })
+    )
+    function center(name: string) {
+      const cover = gallery.getByRole('button', { name, pressed: true })
+      expect(cover).toHaveAttribute('data-position', 'center')
+      expect(
+        gallery.getByRole('button', { name: `Choose a piece · ${name}` })
+      ).toHaveAttribute('aria-current', 'true')
+      return cover
+    }
+    await user.click(center('Night Train'))
+    await user.click(center('After Hours'))
+    center('Tide Table')
+    expect(gallery.getByText('Poster · Tide Table')).toBeVisible()
+    await user.click(gallery.getByRole('button', { name: 'Previous' }))
+    center('After Hours')
+    await user.click(gallery.getByRole('button', { name: 'Next' }))
+    center('Tide Table')
+    await user.click(
+      gallery.getByRole('button', { name: 'Choose a piece · Night Train' })
+    )
+    center('Night Train')
+    expect(
+      gallery.getByLabelText('Audio sample · Night Train')
+    ).toHaveAttribute('src', '/audio/night-train-demo.mp3')
+  })
+
+  it('swipes the artwork once per gesture, ignores vertical scrolling and links to the selected work', async () => {
+    await renderHero('professional', false, 'default')
+    const gallery = within(
+      screen.getByRole('region', { name: 'See the prompt behind the work' })
+    )
+    const details = gallery.getByRole('link', { name: 'View this example' })
+    function swipe(dx: number, dy: number, cancel = false) {
+      const cover = gallery.getByRole('button', { pressed: true })
+      const start = {
+        pointerId: 7,
+        pointerType: 'touch',
+        isPrimary: true,
+        button: 0,
+        clientX: 180,
+        clientY: 120,
+      }
+      const end = { ...start, clientX: 180 + dx, clientY: 120 + dy }
+      fireEvent.pointerDown(cover, start)
+      fireEvent.pointerMove(cover, end)
+      if (cancel) fireEvent.pointerCancel(cover, end)
+      else fireEvent.pointerUp(cover, end)
+    }
+    swipe(-18, 105)
+    swipe(-130, 0, true)
+    expect(details).toHaveAttribute(
+      'href',
+      '/examples?tab=music&cover=night-train'
+    )
+    swipe(-120, 7)
+    expect(
+      gallery.getByRole('button', { name: 'After Hours', pressed: true })
+    ).toBeVisible()
+    expect(details).toHaveAttribute(
+      'href',
+      '/examples?tab=music&cover=after-hours'
+    )
+    swipe(-132, -6)
+    expect(details).toHaveAttribute(
+      'href',
+      '/examples?tab=poster&cover=tide-table'
+    )
+    expect(gallery.queryByRole('slider')).toBeNull()
+    swipe(91, 3)
+    expect(
+      gallery.getByRole('button', { name: 'After Hours', pressed: true })
+    ).toBeVisible()
+  })
+
+  it('shows track duration before loading, seeks by keyboard, and resets the player on cover change', async () => {
+    const user = userEvent.setup()
+    await renderHero('professional', false, 'default')
+    const gallery = within(
+      screen.getByRole('region', { name: 'See the prompt behind the work' })
+    )
+    const player = gallery.getByLabelText<HTMLAudioElement>(
+      'Audio sample · Night Train'
+    )
+    expect(gallery.getByText('0:14')).toBeVisible()
+    const seek = gallery.getByRole('slider', { name: 'Playback position' })
+    seek.focus()
+    await user.keyboard('{ArrowRight}')
+    expect(player.currentTime).toBeGreaterThan(0)
+    await user.click(gallery.getByRole('button', { name: 'Mute' }))
+    expect(player.muted).toBe(true)
+    await user.click(gallery.getByRole('button', { name: 'Unmute' }))
+    expect(player.muted).toBe(false)
+    fireEvent.playing(player)
+    expect(gallery.getByRole('button', { name: 'Pause' })).toBeVisible()
+    fireEvent.error(player)
+    expect(gallery.getByText('Audio playback failed')).toBeVisible()
+    expect(gallery.getByRole('button', { name: 'Retry' })).toBeEnabled()
+    await user.click(gallery.getByRole('button', { name: 'After Hours' }))
+    expect(gallery.queryByText('Audio playback failed')).toBeNull()
+    expect(gallery.getByText('0:19')).toBeVisible()
+    expect(gallery.getByRole('slider')).toHaveValue('0')
+  })
+
+  it('recovers from failed playback and lets the user pause a buffering track', async () => {
+    const user = userEvent.setup()
+    await renderHero('professional', false, 'default')
+    const gallery = within(
+      screen.getByRole('region', { name: 'See the prompt behind the work' })
+    )
+    const audio = gallery.getByLabelText<HTMLAudioElement>(
+      'Audio sample · Night Train'
+    )
+    const play = vi
+      .spyOn(audio, 'play')
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValue(undefined)
+    const pause = vi.spyOn(audio, 'pause').mockImplementation(() => {})
+    const reload = vi.spyOn(audio, 'load').mockImplementation(() => {})
+    fireEvent.waiting(audio)
+    await user.click(gallery.getByRole('button', { name: 'Play' }))
+    await user.click(await gallery.findByRole('button', { name: 'Retry' }))
+    expect(reload).toHaveBeenCalledOnce()
+    expect(play).toHaveBeenCalledTimes(2)
+    expect(gallery.queryByText('Audio playback failed')).toBeNull()
+    fireEvent.playing(audio)
+    audio.currentTime = 6
+    fireEvent.timeUpdate(audio)
+    expect(gallery.getByText('0:06')).toBeVisible()
+    const paused = vi.spyOn(audio, 'paused', 'get').mockReturnValue(false)
+    fireEvent.waiting(audio)
+    await user.click(gallery.getByRole('button', { name: 'Pause' }))
+    expect(pause).toHaveBeenCalledOnce()
+    paused.mockReturnValue(true)
+    expect(gallery.getByRole('button', { name: 'Play' })).toBeEnabled()
+  })
+
+  it('only shows the record when the sample actually plays and returns to posters on pause or end', async () => {
+    await renderHero('professional', false, 'default')
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'After Hours' }))
+    const player = screen.getByLabelText('Audio sample · After Hours')
+    const gallery = screen.getByRole('region', {
+      name: 'See the prompt behind the work',
+    })
+    expect(player).not.toHaveAttribute('autoplay')
+    expect(gallery).not.toHaveAttribute('data-playing', 'true')
+    for (const stop of ['pause', 'ended', 'waiting', 'error']) {
+      fireEvent.playing(player)
+      expect(gallery).toHaveAttribute('data-playing', 'true')
+      fireEvent(player, new Event(stop))
+      expect(gallery).not.toHaveAttribute('data-playing', 'true')
+    }
+  })
+
+  it('pauses the scene, keeps manual controls and resumes with the selected image', async () => {
+    const original = window.matchMedia.bind(window)
+    vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
+      ...original(query),
+      matches: false,
+    }))
+    const user = userEvent.setup()
+    await renderHero('professional', false, 'default')
+    const pause = screen.getByRole('button', { name: 'Pause animation' })
+    pause.focus()
+    await user.keyboard('{Enter}')
+    const resume = screen.getByRole('button', { name: 'Resume animation' })
+    expect(resume).toHaveFocus()
+    await user.click(screen.getByRole('button', { name: 'Image' }))
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Images.'
+    )
+    expect(screen.getByRole('button', { name: 'Image' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
+    expect(resume.closest('section')).toHaveAttribute('data-paused', 'true')
+    await user.click(resume)
+    expect(pause).toHaveAccessibleName('Pause animation')
+    expect(pause.closest('section')).not.toHaveAttribute('data-paused', 'true')
+  })
+
+  it('keeps manual scene selection available without autoplay for reduced motion', async () => {
+    const user = userEvent.setup()
+    await renderHero('professional', false, 'default')
+    expect(
+      screen.queryByRole('button', { name: 'Pause animation' })
+    ).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Video' }))
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Video.'
+    )
+  })
+
   it('lets guests change the default opening by keyboard without leaving the catalog', async () => {
     const user = userEvent.setup()
     await renderHero('professional', false, 'default')
@@ -333,8 +587,8 @@ describe('Business homepage', () => {
       ).toBeVisible()
     }
     expect(
-      screen.getByRole('link', { name: /Browse examples/ })
-    ).toHaveAttribute('href', '/examples')
+      screen.getByRole('link', { name: 'View this example' })
+    ).toHaveAttribute('href', '/examples?tab=music&cover=night-train')
     expect(
       screen.getByRole('link', { name: /Model rankings/ })
     ).toHaveAttribute('href', '/rankings')
@@ -359,7 +613,10 @@ describe('Business homepage', () => {
     expect(
       document.querySelector('#marketplace a[href="/pricing?category=audio"]')
     ).toHaveTextContent('2 models')
-    const prompt = screen.getByText(/Write a short late-night jazz cue/)
+    const prompt = screen.getByText(
+      /Compose a short instrumental for a late train/
+    )
+    expect(prompt).toHaveAttribute('aria-hidden', 'false')
     await user.click(screen.getByRole('button', { name: 'Copy prompt' }))
     expect(await navigator.clipboard.readText()).toBe(prompt.textContent)
   })

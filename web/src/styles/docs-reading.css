@@ -595,7 +595,7 @@ html:root[data-site-style='professional']
 .guide-step-mark {
   display: none;
 }
-html:root[data-site-style='professional']:not([data-carbon]) .docs-ui-trial {
+html:root[data-site-style='professional'] .docs-ui-trial {
   .docs-page-shell {
     width: min(1200px, calc(100% - clamp(32px, 7vw, 96px)));
     padding-top: 90px;
@@ -611,7 +611,7 @@ html:root[data-site-style='professional']:not([data-carbon]) .docs-ui-trial {
     h1 {
       font-size: clamp(30px, 3vw, 40px);
       letter-spacing: -0.03em;
-      color: #10213c;
+      color: var(--paper, #10213c);
       line-height: 1.2;
       font-weight: 700;
     }
@@ -682,13 +682,28 @@ html:root[data-site-style='professional']:not([data-carbon]) .docs-ui-trial {
       gap: 18px;
       &:hover,
       &:focus-within {
-        border-color: #9ebffa;
+        border-color: var(--accent-edge, #9ebffa);
         box-shadow: 0 4px 14px #1853ae0d;
       }
-      border: 1px solid #dce7f7;
+      border: 1px solid var(--seam, #dce7f7);
       border-radius: 14px;
       padding: 20px 18px;
-      background: linear-gradient(145deg, #eef5ff 0%, #fafcff 72%);
+      background: linear-gradient(
+        145deg,
+        var(--raised, #eef5ff) 0%,
+        var(--graphite, #fafcff) 72%
+      );
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          border-color 0.22s,
+          box-shadow 0.22s;
+        & .guide-step-mark {
+          transition: translate 0.24s ease;
+        }
+        &:is(:hover, :focus-within) .guide-step-mark {
+          translate: 0 -3px;
+        }
+      }
     }
     .docs-step-number {
       display: flex;
@@ -699,7 +714,7 @@ html:root[data-site-style='professional']:not([data-carbon]) .docs-ui-trial {
       height: auto;
       border: 0;
       background: none;
-      color: #728bab;
+      color: var(--ash, #728bab);
       font:
         500 14px/1.4 ui-monospace,
         monospace;
@@ -715,7 +730,7 @@ html:root[data-site-style='professional']:not([data-carbon]) .docs-ui-trial {
     }
     h3 {
       margin: 0;
-      color: #132a4d;
+      color: var(--paper, #132a4d);
       font-size: 17px;
       font-weight: 650;
     }
@@ -761,5 +776,101 @@ html:root[data-site-style='professional']:not([data-carbon]) .docs-ui-trial {
     .docs-article-list {
       border-radius: 12px;
     }
+  }
+}
+
+.docs-ui-trial {
+  .article-jump:not(:empty) {
+    position: sticky;
+    top: 70px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 5;
+    margin: 16px 0;
+    padding: 7px 10px 7px 5px;
+    background: var(--docs-panel);
+    border: 1px solid var(--docs-edge);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px #102d5609;
+    button {
+      min-width: 0;
+      max-width: 80%;
+      color: var(--primary);
+    }
+    [data-slot='progress'] {
+      min-width: 32px;
+      flex: 1;
+    }
+    [data-slot='progress-indicator'] {
+      background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--signal, #31adc2)
+      );
+    }
+  }
+  .docs-article:has(.article-jump:not(:empty))
+    .docs-upstream-content
+    :is(h1, h2, h3, h4, h5, h6) {
+    scroll-margin-top: 138px;
+  }
+  .docs-steps li {
+    position: relative;
+  }
+  .docs-steps .docs-text-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+  }
+  .docs-steps li:is(:hover, :focus-within) h3 {
+    color: var(--primary);
+  }
+  .docs-eyebrow strong {
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .docs-steps li::before {
+      content: '';
+      position: absolute;
+      inset: -1px 16% auto;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--signal, #48b1c4)
+      );
+      scale: 0 1;
+      transform-origin: left;
+      transition: scale 0.28s ease;
+    }
+    .docs-steps li:is(:hover, :focus-within)::before {
+      scale: 1;
+    }
+    .docs-code-block pre {
+      animation: doc-lines-in 0.32s ease-out both;
+    }
+    .docs-code-header span::before {
+      content: '›_';
+      display: inline-block;
+      margin-right: 10px;
+      color: var(--signal, #83bfff);
+      font-family: monospace;
+    }
+    .docs-topic-nav a[aria-current='page'] {
+      animation: doc-lines-in 0.22s ease-out both;
+    }
+  }
+}
+@keyframes doc-lines-in {
+  from {
+    opacity: 0.4;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
   }
 }

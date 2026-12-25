@@ -95,11 +95,17 @@ afterEach(async () => {
   document.documentElement.classList.remove('light', 'dark')
 })
 
-async function renderPlayground(requestedModel?: string) {
+async function renderPlayground(
+  requestedModel?: string,
+  requestedTemplate?: 'launch'
+) {
   render(
     <QueryClientProvider client={queryClient}>
       <ThemeProvider defaultTheme='dark'>
-        <Playground requestedModel={requestedModel} />
+        <Playground
+          requestedModel={requestedModel}
+          requestedTemplate={requestedTemplate}
+        />
       </ThemeProvider>
     </QueryClientProvider>
   )
@@ -109,6 +115,16 @@ async function renderPlayground(requestedModel?: string) {
 }
 
 describe('Playground composition', () => {
+  it('opens a template as an editable draft without sending it', async () => {
+    const prompt = await renderPlayground(undefined, 'launch')
+    expect(prompt.value).toContain('[product]')
+    const user = userEvent.setup()
+    await user.clear(prompt)
+    await user.type(prompt, 'My product')
+    expect(prompt).toHaveValue('My product')
+    expect(chatRequests).toHaveLength(0)
+  })
+
   it('returns focus to the parameter trigger after the wide sidebar is closed with the keyboard', async () => {
     const matchMedia = window.matchMedia
     vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
@@ -154,6 +170,20 @@ describe('Playground composition', () => {
     ).toBeVisible()
   })
 
+  it('previews the translation task and moves keyboard focus into the draft', async () => {
+    const user = userEvent.setup()
+    const prompt = await renderPlayground()
+    const button = screen.getByRole('button', {
+      name: 'Translate an introduction',
+    })
+    expect(button).toHaveTextContent('We design lightweight lamps')
+    button.focus()
+    await user.keyboard('{Enter}')
+    expect(prompt).toHaveFocus()
+    expect(prompt.value).toContain('Translate this introduction into Spanish')
+    expect(chatRequests).toHaveLength(0)
+  })
+
   it('sends only the edited draft once after Send is clicked', async () => {
     const user = userEvent.setup()
     const prompt = await renderPlayground()
@@ -183,6 +213,12 @@ describe('Playground composition', () => {
       else availableGroups = {}
       const user = userEvent.setup()
       const prompt = await renderPlayground()
+      expect(
+        screen.getByText(
+          'You can draft a prompt here. Select an available model to send it.'
+        )
+      ).toBeVisible()
+      expect(screen.queryByText(/then edit it before sending/)).toBeNull()
       await user.type(prompt, 'Keep this request as a draft')
       const send = screen.getByRole('button', { name: 'Send' })
       expect(prompt).toBeEnabled()
@@ -196,6 +232,20 @@ describe('Playground composition', () => {
     }
   )
 
+  it('restores sending after refreshing the catalog without changing or submitting the draft', async () => {
+    availableModels = []
+    const user = userEvent.setup()
+    const prompt = await renderPlayground()
+    await user.click(screen.getByRole('button', { name: 'Polish a sentence' }))
+    const original = prompt.value
+    availableModels = ['test-model']
+    await user.click(screen.getByRole('button', { name: 'Refresh' }))
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled()
+    )
+    expect(prompt).toHaveValue(original)
+    expect(chatRequests).toHaveLength(0)
+  })
   it('keeps Stop available during generation and cancels the pending request', async () => {
     const user = userEvent.setup()
     const prompt = await renderPlayground()

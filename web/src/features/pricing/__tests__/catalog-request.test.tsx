@@ -128,11 +128,51 @@ describe('model catalog request states', () => {
       await screen.findByRole('navigation', { name: 'Model capabilities' })
     )
     const current = () => nav.getByRole('link', { current: 'page' })
+    const artwork = () =>
+      document.querySelector('.catalog-art[aria-hidden="true"]')
+    const descriptions = () =>
+      document.querySelectorAll(
+        '.pricing-page-description > [aria-hidden="false"]'
+      )
+    expect(descriptions()).toHaveLength(1)
     expect(current()).toHaveTextContent('All')
+    expect(artwork()).toBeEmptyDOMElement()
     await user.click(nav.getByRole('link', { name: 'Images' }))
     await waitFor(() => expect(current()).toHaveTextContent('Images'))
+    expect(artwork()?.querySelector('.model-sun')).toBeInTheDocument()
+    expect(descriptions()).toHaveLength(1)
+    expect(descriptions()[0]).toHaveTextContent('Image generation and editing')
     await user.click(nav.getByRole('link', { name: 'All' }))
     await waitFor(() => expect(current()).toHaveTextContent('All'))
+    expect(artwork()).toBeEmptyDOMElement()
+  })
+
+  it('bookmarks catalog models and opens the last visited model from the catalog', async () => {
+    const user = userEvent.setup()
+    await renderCatalog()
+    const bookmark = await screen.findByRole('button', {
+      name: 'Bookmark available-chat-model',
+    })
+    await user.click(bookmark)
+    expect(bookmark).toHaveAttribute('aria-pressed', 'true')
+    await user.click(screen.getByRole('button', { name: 'Bookmarked models' }))
+    await user.click(
+      screen.getByRole('button', { name: 'available-chat-model' })
+    )
+    expect(await screen.findByRole('dialog')).toBeVisible()
+    await user.keyboard('{Escape}')
+    await user.click(
+      await screen.findByRole('button', { name: 'Recently viewed' })
+    )
+    expect(
+      screen.getByRole('button', { name: 'available-chat-model' })
+    ).toBeEnabled()
+    await user.click(screen.getByRole('button', { name: 'Clear' }))
+    expect(screen.queryByRole('button', { name: 'Recently viewed' })).toBeNull()
+    await user.click(bookmark)
+    expect(
+      screen.queryByRole('button', { name: 'Bookmarked models' })
+    ).toBeNull()
   })
 
   it('shows a retryable error instead of an empty catalog after a network failure', async () => {
@@ -210,6 +250,11 @@ describe('model catalog request states', () => {
     await renderCatalog()
 
     expect(await screen.findByText('No models are listed yet.')).toBeVisible()
+    expect(
+      screen.queryByRole('link', { name: 'Compare models & costs' })
+    ).toBeNull()
+    expect(screen.queryByRole('textbox', { name: 'Search models' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Refresh' })).toBeEnabled()
     expect(screen.getByRole('link', { name: 'API setup' })).toHaveAttribute(
       'href',
       '/docs#api-setup'

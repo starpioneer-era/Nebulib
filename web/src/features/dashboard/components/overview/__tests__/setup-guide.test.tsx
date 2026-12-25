@@ -231,6 +231,16 @@ describe('overview setup guide', () => {
     await renderOverview()
 
     const toggle = await screen.findByRole('button', { name: 'Setup guide' })
+    expect(
+      screen.getByRole('link', { name: 'Prompt library' })
+    ).toHaveAttribute('href', '/examples?tab=prompts')
+    expect(
+      screen.getByRole('link', { name: 'Model comparison' })
+    ).toHaveAttribute('href', '/pricing#compare')
+    expect(screen.getByRole('link', { name: 'Cost analysis' })).toHaveAttribute(
+      'href',
+      '/dashboard/models#spend'
+    )
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(
       screen.getAllByRole('heading').map((heading) => heading.textContent)

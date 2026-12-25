@@ -128,3 +128,17 @@ it('marks only retired log types as deprecated while keeping historical filters 
     expect(router.state.location.search).toMatchObject({ type: ['7'], page: 1 })
   )
 })
+
+it('switches directly between only errors and all types', async () => {
+  const router = await renderFilter()
+  const toggle = screen.getByRole('button', { name: 'Errors only' })
+  await userEvent.click(toggle)
+  await waitFor(() =>
+    expect(router.state.location.search).toMatchObject({ type: ['5'], page: 1 })
+  )
+  expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await userEvent.click(toggle)
+  await waitFor(() =>
+    expect(router.state.location.search).toMatchObject({ type: ['0'], page: 1 })
+  )
+})

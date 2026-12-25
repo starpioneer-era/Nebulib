@@ -299,7 +299,9 @@ export function DocsPage() {
           <header className='docs-page-intro'>
             <div>
               <p className='docs-eyebrow'>
-                <BookOpen size={15} aria-hidden='true' /> New API / {t('Docs')}
+                <BookOpen size={15} aria-hidden='true' />{' '}
+                <strong>nebulib</strong>
+                <span aria-hidden='true'>·</span> New API / {t('Docs')}
               </p>
               <h1>{t('Documentation center')}</h1>
               <p className='docs-page-description'>

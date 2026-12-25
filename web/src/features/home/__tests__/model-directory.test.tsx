@@ -44,6 +44,19 @@ it('keeps each illustration decorative and routes the whole card to its model ca
   const directory = await screen.findByRole('region', {
     name: 'Find a model for your task',
   })
+  expect(directory.querySelector('.directory-mark')).toHaveAttribute(
+    'aria-hidden',
+    'true'
+  )
+  const actions = [
+    '.model-cursor',
+    '.model-sun',
+    '.model-vinyl',
+    '.model-playhead',
+  ]
+  for (const selector of actions) {
+    expect(directory.querySelectorAll(selector)).toHaveLength(1)
+  }
   for (const [label, category] of [
     ['Text & code', 'text'],
     ['Images', 'images'],

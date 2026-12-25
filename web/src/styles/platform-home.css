@@ -53,12 +53,113 @@ html:root[data-site-style='professional']
 .business-home:has(.platform-home) {
   --biz-ink: var(--paper, #102039);
   --biz-accent: var(--signal, #155bd7);
+  --biz-warm: var(--signal, #f57b38);
+  --biz-warm-ink: var(--signal, #a1430b);
+  --biz-warm-light: color-mix(in srgb, var(--biz-warm) 60%, white);
   --biz-secondary: var(--ash, #50617a);
   --biz-line: var(--seam, #dfe6ef);
   --biz-floor: var(--carbon, #fff);
   --ray-mid: var(--biz-accent);
   --ray-end: var(--signal, #368bec);
 }
+/* Reuse the same radii and color stops where the light crosses section edges. */
+html:not([data-carbon]) .business-home:has(.platform-opening) {
+  --wash-size: 52% 68%;
+  --sunlight:
+    color-mix(in srgb, var(--biz-warm) 19%, transparent),
+    color-mix(in srgb, var(--biz-warm) 8%, transparent) 48%, transparent;
+  --skylight:
+    color-mix(in srgb, var(--biz-accent) 9%, transparent), transparent;
+  --blue-top: radial-gradient(
+    ellipse var(--wash-size) at 7% 0%,
+    var(--skylight)
+  );
+  --blue-bottom: radial-gradient(
+    ellipse var(--wash-size) at 7% 100%,
+    var(--skylight)
+  );
+  --orange-top: radial-gradient(
+    ellipse var(--wash-size) at 7% 0%,
+    var(--sunlight)
+  );
+  --orange-bottom: radial-gradient(
+    ellipse var(--wash-size) at 7% 100%,
+    var(--sunlight)
+  );
+
+  &
+    :is(
+      .platform-opening,
+      .platform-directory,
+      .platform-gateway,
+      .platform-help
+    ) {
+    isolation: isolate;
+    position: relative;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 calc(50% - 50vw);
+      pointer-events: none;
+      z-index: -1;
+    }
+  }
+
+  & .platform-opening::before {
+    background:
+      radial-gradient(ellipse var(--wash-size) at 93% 16%, var(--sunlight)),
+      var(--blue-bottom);
+  }
+  & .platform-directory::before {
+    background: var(--blue-top), var(--orange-bottom);
+  }
+  & .platform-gallery::before {
+    background:
+      var(--orange-top),
+      radial-gradient(ellipse 46% 50% at 30% 50%, var(--skylight)),
+      linear-gradient(
+        transparent,
+        color-mix(in srgb, var(--biz-accent) 3%, transparent),
+        transparent
+      );
+  }
+  & .platform-gateway::before {
+    background:
+      radial-gradient(ellipse var(--wash-size) at 93% 100%, var(--sunlight)),
+      radial-gradient(ellipse 39% 46% at 19% 52%, var(--skylight));
+  }
+  & #get-connected {
+    background:
+      radial-gradient(ellipse var(--wash-size) at 93% 0%, var(--sunlight)),
+      var(--blue-bottom), var(--biz-floor);
+  }
+  & .platform-account::before {
+    background:
+      var(--blue-top), var(--orange-bottom),
+      radial-gradient(ellipse 54% 50% at 89% 50%, var(--skylight));
+  }
+  & .platform-help::before {
+    background:
+      var(--orange-top),
+      radial-gradient(ellipse var(--wash-size) at 93% 100%, var(--skylight));
+  }
+  & #home-footer:has(.site-footer-shell) {
+    background:
+      radial-gradient(ellipse var(--wash-size) at 93% 0%, var(--skylight)),
+      radial-gradient(
+        ellipse 42% 48% at 6% 50%,
+        color-mix(in srgb, var(--biz-warm) 10%, transparent),
+        transparent
+      ),
+      linear-gradient(var(--biz-floor), #f3f8fe);
+  }
+  @media (max-width: 760px) {
+    --wash-size: 72% 43%;
+    --sunlight:
+      color-mix(in srgb, var(--biz-warm) 15%, transparent), transparent;
+  }
+}
+
 .business-intro.business-brand.platform-home {
   padding-block: clamp(116px, 9vw, 152px) 0;
   --stage-height: 456px;
@@ -109,8 +210,7 @@ html:root[data-site-style='professional']
 .platform-brand span {
   margin-inline-start: 0.85em;
   padding-inline-start: 1.3em;
-  border-inline-start: 1px solid
-    color-mix(in srgb, var(--biz-accent) 23%, var(--biz-line));
+  border-inline-start: 3px solid var(--biz-warm);
   color: var(--biz-secondary);
   font-size: 14px;
   line-height: 1.55;
@@ -178,7 +278,15 @@ html:root[data-site-style='professional']
   border-radius: 0 0 15px 15px;
 }
 .platform-home .business-preview [role='tab']::after {
-  background: #76b9ff;
+  background: var(--biz-warm-light);
+}
+.platform-home .product-code-bar strong {
+  color: var(--biz-warm-light);
+  background: color-mix(in srgb, var(--biz-warm) 13%, transparent);
+}
+.platform-home .product-response[data-provider='OpenAI'] .brand-train {
+  --moon: var(--biz-warm-light);
+  --horizon: var(--biz-warm);
 }
 .platform-home .product-code b:first-child {
   color: #b7d8ff;
@@ -374,6 +482,7 @@ html[data-site-style='professional']
     list-style: none;
   }
   & .integration-steps li {
+    position: relative;
     display: grid;
     grid-template-columns: 32px minmax(0, 1fr);
     align-items: start;
@@ -382,9 +491,6 @@ html[data-site-style='professional']
     padding: 0;
     border: 0;
     box-shadow: none;
-  }
-  & .integration-steps li {
-    position: relative;
   }
   & .integration-steps li:not(:last-child)::after {
     content: '';
@@ -395,13 +501,13 @@ html[data-site-style='professional']
     width: 1px;
     background: repeating-linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--biz-accent) 34%, transparent) 0 4px,
+      color-mix(in srgb, var(--biz-warm) 52%, transparent) 0 4px,
       transparent 4px 8px
     );
     pointer-events: none;
   }
   & .integration-steps li:is(:hover, :focus-within) .step-number {
-    background: var(--biz-accent);
+    background: var(--biz-warm-ink);
     color: var(--biz-floor);
   }
 
@@ -418,9 +524,9 @@ html[data-site-style='professional']
     font:
       600 13px/1 ui-monospace,
       monospace;
-    color: var(--biz-accent);
-    background: color-mix(in srgb, var(--biz-accent) 7%, var(--biz-floor));
-    border: 1px solid color-mix(in srgb, var(--biz-accent) 17%, transparent);
+    color: var(--biz-warm-ink);
+    background: color-mix(in srgb, var(--biz-warm) 12%, var(--biz-floor));
+    border: 1px solid color-mix(in srgb, var(--biz-warm) 38%, transparent);
     border-radius: 50%;
   }
   & .integration-steps h3 {
@@ -457,6 +563,9 @@ html[data-site-style='professional']
     display: block;
     width: 14px;
     height: 14px;
+  }
+  & .integration-journey-tabs [data-slot='tabs-trigger'][data-active] {
+    border-color: var(--biz-warm-light);
   }
   & .integration-workbench {
     box-shadow: none;
@@ -790,7 +899,7 @@ html[data-site-style='professional']
       margin-bottom: 12px;
     }
     & .model-illustration {
-      height: 64px;
+      height: 78px;
       margin-bottom: 10px;
     }
     & .rate-grid {

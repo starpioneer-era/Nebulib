@@ -35,6 +35,7 @@ import {
 } from '@/components/ui/accordion'
 
 import { ModelIllustration } from './ModelIllustration'
+import { SignalField } from './signal-field'
 
 export function HomeFAQ({ children }: { children?: ReactNode }) {
   const { t } = useTranslation()
@@ -89,7 +90,10 @@ export function HomeFAQ({ children }: { children?: ReactNode }) {
             FAQ
           </p>
           <h2 id='faq-title'>{t('Frequently Asked Questions')}</h2>
-          <ModelIllustration category='help' />
+          <div className='model-visual'>
+            <SignalField kind='help' />
+            <ModelIllustration category='help' />
+          </div>
           {children && <div className='help-actions'>{children}</div>}
         </div>
         <Accordion defaultValue={['playground']}>

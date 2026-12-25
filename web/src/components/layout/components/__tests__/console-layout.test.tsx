@@ -147,6 +147,13 @@ async function renderConsole() {
 }
 
 describe('Console layout', () => {
+  it('opens the prompt library directly from the main sidebar', async () => {
+    await renderConsole()
+    expect(
+      screen.getByRole('link', { name: 'Prompt library' })
+    ).toHaveAttribute('href', '/examples?tab=prompts')
+  })
+
   it.each([320, 1280])(
     'returns directly to the public homepage from the console header at %ipx',
     async (width) => {

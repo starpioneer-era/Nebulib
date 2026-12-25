@@ -162,7 +162,7 @@ function LineSparkline(props: { values?: number[]; tone: StatCardTone }) {
       <svg
         viewBox='0 0 160 36'
         preserveAspectRatio='none'
-        className='size-full'
+        className='stat-sparkline size-full'
       >
         <defs>
           <linearGradient id={gradientId} x1='0' x2='0' y1='0' y2='1'>
@@ -189,7 +189,7 @@ function BarSparkline(props: { values?: number[]; tone: StatCardTone }) {
   const sparkline = normalizeSparkline(props.values)
 
   return (
-    <div className='flex h-8 items-end gap-1' aria-hidden='true'>
+    <div className='stat-bars flex h-8 items-end gap-1' aria-hidden='true'>
       {sparkline.map((bucket) => (
         <span
           key={bucket.position}

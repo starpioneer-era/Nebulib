@@ -36,11 +36,14 @@ import { HomeFooter } from './components/sections/home-footer'
 import { MarketplaceScene } from './components/sections/marketplace-scene'
 import { AccountTools } from './components/sections/platform-sections'
 import { SectionTrace } from './components/sections/section-trace'
+import { SignalField } from './components/sections/signal-field'
 import { useHomePageContent } from './hooks'
+import { observeHomeScenes } from './lib/home-scenes'
 import { attachSectionScroll } from './lib/section-scroll'
 
 import '@/styles/home-trial.css'
 import '@/styles/site-design.css'
+import '@/styles/signal-scenes.css'
 
 export function Home() {
   const { i18n, t } = useTranslation()
@@ -48,14 +51,13 @@ export function Home() {
   const { style } = useSiteStyle()
   const searchStr = useLocation({ select: (location) => location.searchStr })
   const params = new URLSearchParams(searchStr)
-  const defaultPlatform =
-    !params.has('layout') &&
-    !params.has('view') &&
-    !['gold', 'lime'].includes(params.get('palette') ?? '')
+  const defaultPlatform = !params.has('layout') && !params.has('view')
   const platform = defaultPlatform ? 'platform' : params.get('view')
   const business =
     style === 'professional' &&
     (defaultPlatform || params.get('layout') === 'business')
+  const scenes = business && defaultPlatform
+  const animate = useMediaQuery('(prefers-reduced-motion: no-preference)')
   const smoothWheel = useMediaQuery(
     'screen and (min-width: 761px) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
   )
@@ -158,7 +160,11 @@ export function Home() {
           }
           className={business ? 'business-home' : 'home-continuous-scene'}
         >
-          <main>
+          <main
+            lang={scenes ? i18n.resolvedLanguage || i18n.language : undefined}
+            ref={scenes && animate ? observeHomeScenes : undefined}
+            className={scenes ? 'signal-home' : undefined}
+          >
             {business ? (
               <BusinessHome
                 defaultPlatform={defaultPlatform}
@@ -196,6 +202,7 @@ export function Home() {
                 </HomeFAQ>
               </>
             )}
+            {scenes && <SignalField kind='horizon' />}
           </main>
           {!business && <SectionTrace section='footer' />}
           <HomeFooter />

@@ -22,16 +22,19 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
+import { useSiteStyle } from '@/context/site-style-provider'
 import { useMediaQuery } from '@/hooks/use-media-query'
 
 import { createSignalRenderer, signalArt } from '../../lib/signal-art'
 
 import '@/styles/signal-hero.css'
 
-const duration = 4250
+const duration = 5900
 
 export function SignalHero({ isAuthenticated }: { isAuthenticated: boolean }) {
   const { t } = useTranslation()
+  const { palette } = useSiteStyle()
+  const lightMode = palette === 'original'
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
   const [paused, setPaused] = useState(false)
   const [slide, setSlide] = useState(0)
@@ -39,19 +42,19 @@ export function SignalHero({ isAuthenticated }: { isAuthenticated: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const progress = useRef<HTMLDivElement>(null)
   const renderer = useRef<ReturnType<typeof createSignalRenderer> | null>(null)
-  const elapsed = useRef(0)
+  const elapsed = useRef(900)
   const previous = useRef(0)
   const labels = [t('Text'), t('Image'), t('Video')]
   const titles = [t('Text.'), t('Images.'), t('Video.')]
   function select(next: number) {
     if (next === slide) return
-    previous.current = slide
+    previous.current = paused || reduced ? next : slide
     elapsed.current = 0
     setSlide(next)
   }
   useEffect(() => {
     const node = canvas.current
-    if (!node || reduced || typeof Image.prototype.decode !== 'function') return
+    if (!node || typeof Image.prototype.decode !== 'function') return
     let cancelled = false
     setReady(false)
     const images = signalArt.map((src) => {
@@ -62,7 +65,7 @@ export function SignalHero({ isAuthenticated }: { isAuthenticated: boolean }) {
     Promise.all(images.map((image) => image.decode()))
       .then(() => {
         if (cancelled) return
-        renderer.current = createSignalRenderer(node, images)
+        renderer.current = createSignalRenderer(node, images, lightMode)
         setReady(true)
       })
       .catch(() => {
@@ -73,16 +76,21 @@ export function SignalHero({ isAuthenticated }: { isAuthenticated: boolean }) {
       cancelled = true
       renderer.current = null
     }
-  }, [reduced])
+  }, [lightMode])
 
   useEffect(() => {
     const node = canvas.current
-    if (!node || reduced) return
+    if (!node) return
     let frame = 0
     let last = 0
-    let visible = true
+    let visible = typeof IntersectionObserver === 'undefined'
     const draw = () => {
-      renderer.current?.(elapsed.current, previous.current, slide, paused)
+      renderer.current?.(
+        elapsed.current,
+        previous.current,
+        slide,
+        reduced || previous.current === slide
+      )
       progress.current?.style.setProperty(
         '--fill',
         String(elapsed.current / duration)
@@ -107,7 +115,7 @@ export function SignalHero({ isAuthenticated }: { isAuthenticated: boolean }) {
     function sync() {
       cancelAnimationFrame(frame)
       last = 0
-      if (!paused && visible && !document.hidden) {
+      if (!reduced && !paused && visible && !document.hidden) {
         frame = requestAnimationFrame(tick)
       }
     }
@@ -132,7 +140,11 @@ export function SignalHero({ isAuthenticated }: { isAuthenticated: boolean }) {
   }, [paused, ready, reduced, slide])
 
   return (
-    <section className='signal-hero' aria-labelledby='home-title'>
+    <section
+      className='signal-hero'
+      data-paused={paused}
+      aria-labelledby='home-title'
+    >
       <div className='signal-copy'>
         <h1 id='home-title'>
           {t('One API.')} <span key={slide}>{titles[slide]}</span>
@@ -156,8 +168,8 @@ export function SignalHero({ isAuthenticated }: { isAuthenticated: boolean }) {
       </div>
       <div className='signal-media'>
         <div className='signal-art' aria-hidden='true'>
-          {(!ready || reduced) && <img src={signalArt[slide]} alt='' />}
-          <canvas ref={canvas} hidden={!ready || reduced} />
+          {!ready && <img src={signalArt[slide]} alt='' />}
+          <canvas ref={canvas} hidden={!ready} />
         </div>
         <div
           ref={progress}
@@ -165,6 +177,9 @@ export function SignalHero({ isAuthenticated }: { isAuthenticated: boolean }) {
           role='group'
           aria-label={t('Model capabilities')}
         >
+          <span aria-hidden='true' className='signal-index'>
+            0{slide + 1}
+          </span>
           {labels.map((name, i) => (
             <Button
               key={name}

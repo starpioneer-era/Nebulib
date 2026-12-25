@@ -240,40 +240,6 @@ For commercial licensing, please contact support@quantumnous.com
 .rankings-breakdown {
   display: contents;
 }
-.rankings-ui-trial .rankings-quiet {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 16px 10px;
-  padding: 20px;
-  background-image: linear-gradient(
-    105deg,
-    color-mix(in srgb, var(--primary) 6%, transparent),
-    transparent
-  );
-  ul {
-    grid-column: 1/-1;
-  }
-  li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  li svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-  }
-  @media (min-width: 960px) {
-    grid-template-columns: auto minmax(0, auto) 1fr;
-    padding: 24px;
-    ul {
-      grid-column: 3;
-      margin-inline-start: auto;
-      padding-inline-start: 16px;
-    }
-  }
-}
 .rankings-explore {
   padding-block: 8px;
   overflow-wrap: anywhere;
@@ -291,8 +257,7 @@ For commercial licensing, please contact support@quantumnous.com
   font-size: 13px;
   margin-bottom: 12px;
 }
-html:root[data-site-style='professional']:not([data-carbon])
-  .rankings-ui-trial {
+html:root[data-site-style='professional'] .rankings-ui-trial {
   .rankings-page-shell {
     width: min(1200px, calc(100% - clamp(32px, 7vw, 96px)));
     padding-top: 90px;
@@ -306,7 +271,7 @@ html:root[data-site-style='professional']:not([data-carbon])
       content: none;
     }
     h1 {
-      color: #10213c;
+      color: var(--paper, #10213c);
       font-size: clamp(32px, 3.25vw, 46px);
       font-weight: 700;
       letter-spacing: -0.035em;
@@ -318,8 +283,8 @@ html:root[data-site-style='professional']:not([data-carbon])
     line-height: 1.65;
   }
   .rankings-period-tabs [data-slot='tabs-list'] {
-    background: #eaf0f8;
-    border-color: #dfe8f4;
+    background: var(--raised, #eaf0f8);
+    border-color: var(--seam, #dfe8f4);
     border-radius: 12px;
   }
   .rankings-period-tabs [data-slot='tabs-trigger'] {
@@ -327,9 +292,9 @@ html:root[data-site-style='professional']:not([data-carbon])
     min-height: 40px;
   }
   .rankings-period-tabs [data-slot='tabs-trigger'][aria-selected='true'] {
-    background: #245eea;
-    color: white;
-    border-color: #245eea;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
     box-shadow: 0 3px 6px #174cac20;
   }
   .rankings-breakdown {
@@ -351,11 +316,11 @@ html:root[data-site-style='professional']:not([data-carbon])
     border-radius: 16px;
   }
   .rankings-card-header {
-    background: linear-gradient(120deg, #f5f9ff, #fff);
+    background: linear-gradient(120deg, var(--raised, #f5f9ff), var(--card));
     padding: 22px 24px;
   }
   .rankings-list-block {
-    background: #f9fbff;
+    background: var(--graphite, #f9fbff);
   }
   @media (max-width: 760px) {
     .rankings-hero {
@@ -365,5 +330,114 @@ html:root[data-site-style='professional']:not([data-carbon])
     .rankings-page-shell {
       padding-top: 76px;
     }
+  }
+}
+
+.rankings-ui-trial .rankings-quiet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(30%, 280px);
+  align-items: center;
+  gap: 20px;
+  padding: 18px clamp(20px, 3vw, 38px);
+  background-image: radial-gradient(
+    ellipse 45% 130% at 85% 92%,
+    color-mix(in srgb, var(--primary) 10%, transparent),
+    transparent
+  );
+  ul {
+    margin-top: 20px;
+    gap: 12px 24px;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+  }
+  li svg {
+    width: 16px;
+    height: 16px;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+  .rankings-podium {
+    width: 100%;
+    color: var(--primary);
+  }
+  @media (max-width: 700px) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 18px;
+    .rankings-podium {
+      display: none;
+    }
+    ul {
+      gap: 10px;
+    }
+  }
+}
+.rankings-ui-trial :is(.rankings-model-row, .rankings-vendor-row) {
+  position: relative;
+  .rankings-share-track {
+    position: absolute;
+    inset: auto 0 6px 78px;
+    display: block;
+    height: 3px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--primary) 9%, transparent);
+    pointer-events: none;
+    > span {
+      display: block;
+      height: 100%;
+      background: var(--primary);
+      border-radius: inherit;
+      opacity: 0.62;
+    }
+    @media (max-width: 479px) {
+      left: 66px;
+    }
+  }
+  &[data-rank='1'] .rankings-share-track > span {
+    opacity: 1;
+    background: linear-gradient(
+      90deg,
+      var(--primary) 48%,
+      var(--signal, #43b7d5)
+    );
+  }
+}
+.rankings-model-name .rankings-share-value {
+  display: inline-block;
+  margin-left: 8px;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+html:root
+  .rankings-ui-trial
+  [data-rank='1'][data-top-rank='true']
+  > .rankings-rank {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rankings-ui-trial .rankings-share-track > span {
+    transform-origin: left;
+    animation: ranking-share-in 0.55s ease-out;
+    transition:
+      width 0.4s ease,
+      opacity 0.2s;
+  }
+  .rankings-ui-trial .rankings-beacon {
+    animation: rankings-lift 3.8s ease-in-out infinite;
+  }
+}
+@keyframes ranking-share-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes rankings-lift {
+  50% {
+    transform: translateY(6px);
   }
 }

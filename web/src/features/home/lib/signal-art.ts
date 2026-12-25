@@ -16,11 +16,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { lightSignalPanel } from './light-signal-panel'
+
 const { sin, PI, min, max, floor, abs } = Math
 const clamp = (x: number) => min(1, max(0, x))
 const smooth = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x))
 const random = (i: number) => abs(sin(i * 4321.79 + 876) * 8731.07) % 1
-const lime = '#baff3d'
 
 export const signalArt = [
   '/images/signal/wolf.webp',
@@ -36,14 +37,19 @@ function context(canvas: HTMLCanvasElement) {
 
 export function createSignalRenderer(
   canvas: HTMLCanvasElement,
-  panels: HTMLImageElement[]
+  images: HTMLImageElement[],
+  lightMode: boolean
 ) {
+  const panels = lightMode ? images.map(lightSignalPanel) : images
+  const accent = lightMode ? '#135edf' : '#baff3d'
+  const floorColor = lightMode ? '#fff' : '#090b09'
+  const spark = lightMode ? '#0049ba' : '#ecffba'
   const ctx = context(canvas)
   const N = 720
   const grid = document.createElement('canvas')
   grid.width = grid.height = 36
   const sample = context(grid)
-  sample.drawImage(panels[0], 0, 0, 36, 36)
+  sample.drawImage(images[0], 0, 0, 36, 36)
   const samples = sample.getImageData(0, 0, 36, 36).data
   function draw(index: number) {
     ctx.drawImage(panels[index], 0, 0, N, N)
@@ -69,7 +75,7 @@ export function createSignalRenderer(
           y = j * 20
         if (intensity < 0.01) continue
         ctx.globalAlpha = intensity * 0.94
-        ctx.fillStyle = '#070908'
+        ctx.fillStyle = floorColor
         ctx.fillRect(x, y, 20.1, 20.1)
         const flicker = floor(t * 5 + noise * 12)
         const letter = alphabet[floor(random(k + flicker) * alphabet.length)]
@@ -80,7 +86,7 @@ export function createSignalRenderer(
               (highlight ? 0.24 : 0) +
               (noise > 0.83 ? 0.19 : 0))
         )
-        ctx.fillStyle = highlight ? '#ecffba' : lime
+        ctx.fillStyle = highlight ? spark : accent
         ctx.fillText(letter, x + 10, y + 11)
       }
     }
@@ -95,7 +101,7 @@ export function createSignalRenderer(
       const light = document.createElement('canvas')
       light.width = light.height = N
       const g = context(light)
-      g.drawImage(panels[1], 0, 0, N, N)
+      g.drawImage(images[1], 0, 0, N, N)
       const frame = g.getImageData(0, 0, N, N)
       for (let i = 0; i < frame.data.length; i += 4) {
         const green = frame.data[i + 1] - frame.data[i + 2]
@@ -118,7 +124,7 @@ export function createSignalRenderer(
       310
     )
     gradient.addColorStop(0, 'transparent')
-    gradient.addColorStop(0.5, '#d8ff8399')
+    gradient.addColorStop(0.5, lightMode ? '#85d6ffb3' : '#d8ff8399')
     gradient.addColorStop(1, 'transparent')
     g.fillStyle = gradient
     g.fillRect(0, 0, N, N)
@@ -126,10 +132,11 @@ export function createSignalRenderer(
     ctx.globalCompositeOperation = 'screen'
     ctx.drawImage(g.canvas, 0, 0)
 
-    for (let i = 0; i < 220; i++) {
+    ctx.globalCompositeOperation = 'source-over'
+    for (let i = 0; i < 150; i++) {
       const f = (random(i) + t * (0.03 + 0.09 * random(i + 13))) % 1
       const x = random(i + 24) * 880 - 160 + f * 188 + sin(i + t * 2) * 6
-      ctx.fillStyle = '#f5ffec'
+      ctx.fillStyle = lightMode ? '#4687cf' : '#f5ffec'
       ctx.globalAlpha = 0.8 * sin(PI * f) * random(i + 22)
       ctx.beginPath()
       ctx.arc(x, f * N, 0.45 + 1.7 * random(i + 10), 0, 2 * PI)
@@ -144,10 +151,10 @@ export function createSignalRenderer(
       for (let i = 0; i < 8; i++) {
         const phase = (7 - j) * 0.061
         const left = 1 - smooth((p - phase - random(j * 8 + i) * 0.11) * 2.4)
-        ctx.fillStyle = '#090b09'
+        ctx.fillStyle = floorColor
         ctx.fillRect(i * 90, j * 90, 90, 90 * left)
         ctx.globalAlpha = sin(PI * left) * 0.78
-        ctx.fillStyle = lime
+        ctx.fillStyle = accent
         ctx.fillRect(i * 90, j * 90 + 90 * left, 90, 3)
         ctx.globalAlpha = 1
       }
@@ -155,7 +162,7 @@ export function createSignalRenderer(
   }
   function video(t: number, p: number) {
     ctx.save()
-    ctx.globalCompositeOperation = 'screen'
+    ctx.globalCompositeOperation = lightMode ? 'multiply' : 'screen'
     const ang = 0.28
     ctx.translate(360, 360)
     ctx.rotate(ang)
@@ -166,7 +173,7 @@ export function createSignalRenderer(
       const len = 25 + random(i + 2) * 160
       const grad = ctx.createLinearGradient(x - len, y, x, y)
       grad.addColorStop(0, 'transparent')
-      grad.addColorStop(1, i % 4 === 0 ? '#f4ffba' : lime)
+      grad.addColorStop(1, i % 4 === 0 ? spark : accent)
       ctx.fillStyle = grad
       ctx.globalAlpha =
         sin(f * PI) *
@@ -180,15 +187,15 @@ export function createSignalRenderer(
       if (a === 1) continue
       const x = a * N
       ctx.globalAlpha = 1
-      ctx.fillStyle = '#090b09'
+      ctx.fillStyle = floorColor
       ctx.fillRect(x, j * 18, N - x, 18)
-      ctx.fillStyle = lime
+      ctx.fillStyle = accent
       ctx.globalAlpha = sin(a * PI)
       ctx.fillRect(x - 65, j * 18, 65, 18)
     }
     const sweep = (t * 0.31) % 1
     ctx.globalAlpha = 0.85
-    ctx.fillStyle = lime
+    ctx.fillStyle = accent
     for (let i = 0; i < 48; i++) {
       ctx.fillRect(119 + i * 10, 635, 2, i % 6 === 0 ? 13 : 6)
     }

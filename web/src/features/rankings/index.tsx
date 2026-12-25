@@ -34,6 +34,7 @@ import { Footer } from '@/components/layout/components/footer'
 import { PageTransition } from '@/components/page-transition'
 import { Skeleton } from '@/components/ui/skeleton'
 import { SiteThemeScope } from '@/context/site-style-provider'
+import { ModelIllustration } from '@/features/home/components/sections/ModelIllustration'
 import { useCapabilityCatalog } from '@/features/pricing/capability-catalog'
 
 import {
@@ -141,28 +142,93 @@ function RankingsEmpty() {
   return (
     <>
       <div className='rankings-quiet rankings-card border'>
-        <History aria-hidden='true' className='text-primary size-5' />
-        <p role='status' className='font-semibold'>
-          {t('No history data available')}
-        </p>
-        <ul className='text-muted-foreground grid grid-cols-2 gap-x-5 gap-y-3 text-sm sm:flex sm:flex-wrap'>
-          <li>
-            <ChartNoAxesColumn aria-hidden='true' />
-            {t('Top Models')}
-          </li>
-          <li>
-            <ChartPie aria-hidden='true' />
-            {t('Market Share')}
-          </li>
-          <li>
-            <TrendingUp aria-hidden='true' />
-            {t('Trending up')}
-          </li>
-          <li>
-            <TrendingDown aria-hidden='true' />
-            {t('Trending down')}
-          </li>
-        </ul>
+        <div>
+          <p
+            role='status'
+            className='flex items-center gap-2 text-lg font-semibold'
+          >
+            <History
+              aria-hidden='true'
+              className='text-primary size-5 shrink-0'
+            />
+            {t('No history data available')}
+          </p>
+          <p className='text-muted-foreground mt-2 text-sm leading-relaxed'>
+            {t('Try another time period or explore models by task below.')}
+          </p>
+          <ul className='text-muted-foreground grid grid-cols-2 gap-x-5 gap-y-3 text-sm sm:flex sm:flex-wrap'>
+            <li>
+              <ChartNoAxesColumn aria-hidden='true' />
+              {t('Top Models')}
+            </li>
+            <li>
+              <ChartPie aria-hidden='true' />
+              {t('Market Share')}
+            </li>
+            <li>
+              <TrendingUp aria-hidden='true' />
+              {t('Trending up')}
+            </li>
+            <li>
+              <TrendingDown aria-hidden='true' />
+              {t('Trending down')}
+            </li>
+          </ul>
+        </div>
+        <svg
+          className='rankings-podium'
+          viewBox='0 0 300 168'
+          fill='none'
+          aria-hidden='true'
+        >
+          <g stroke='currentColor' opacity='.18'>
+            <path d='m7 107 143 55 143-55M7 96l143 55 143-55' />
+            <path
+              d='m11 84 139 53 139-53M150 6v149M61 34v85M239 34v85'
+              strokeDasharray='2 5'
+            />
+            <ellipse
+              cx='150'
+              cy='95'
+              rx='135'
+              ry='45'
+              transform='rotate(-12 150 95)'
+            />
+          </g>
+          <g stroke='currentColor' strokeWidth='1.4' strokeLinejoin='round'>
+            {[
+              { x: 88, y: 72, height: 38 },
+              { x: 212, y: 82, height: 28 },
+              { x: 150, y: 38, height: 92 },
+            ].map(({ x, y, height }) => (
+              <g key={x} transform={`translate(${x} ${y})`}>
+                <path
+                  d={`M-31 0 0-12 31 0v${height}l-31 12-31-12Z`}
+                  fill='var(--card)'
+                />
+                <path
+                  d={`M-31 0 0 12v${height}l-31-12Z`}
+                  fill='currentColor'
+                  fillOpacity={x === 150 ? 0.32 : 0.09}
+                />
+                <path
+                  d={`M31 0 0 12v${height}l31-12Z`}
+                  fill='currentColor'
+                  fillOpacity={x === 150 ? 0.78 : 0.26}
+                />
+                <path
+                  d='M-31 0 0-12 31 0 0 12Z'
+                  fill='currentColor'
+                  fillOpacity='.06'
+                />
+              </g>
+            ))}
+          </g>
+          <g fill='var(--signal, #ff8748)' className='rankings-beacon'>
+            <circle cx='150' cy='15' r='12' opacity='.17' />
+            <circle cx='150' cy='15' r='5' />
+          </g>
+        </svg>
       </div>
       <nav aria-label={t('Model capabilities')} className='rankings-explore'>
         <div className='mb-4 flex flex-wrap items-center justify-between gap-2'>
@@ -178,7 +244,7 @@ function RankingsEmpty() {
           </Link>
         </div>
         <div className='grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5'>
-          {categories.map(({ id, icon: Icon, label, title, description }) => (
+          {categories.map(({ id, label, title, description }) => (
             <Link
               key={id}
               to='/pricing'
@@ -187,8 +253,8 @@ function RankingsEmpty() {
               className='rankings-card group hover:border-primary/50 min-w-0 border p-4 transition-colors sm:p-5'
             >
               <div className='mb-4 flex items-center justify-between'>
-                <span className='bg-primary/10 text-primary flex size-10 items-center justify-center rounded-xl'>
-                  <Icon className='size-5' aria-hidden='true' />
+                <span className='capability-art' aria-hidden='true'>
+                  <ModelIllustration category={id} />
                 </span>
                 <ArrowUpRight
                   aria-hidden='true'

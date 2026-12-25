@@ -22,7 +22,12 @@ import { useTranslation } from 'react-i18next'
 
 import { SectionPageLayout } from '@/components/layout'
 import type { NavGroup } from '@/components/layout/types'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Tabs,
+  TabsIndicator,
+  TabsList,
+  TabsTrigger,
+} from '@/components/ui/tabs'
 import { CacheStatsDialog } from '@/features/system-settings/general/channel-affinity/cache-stats-dialog'
 import { useSidebarConfig } from '@/hooks/use-sidebar-config'
 
@@ -134,6 +139,7 @@ function UsageLogsContent() {
               <TabsList>
                 <TabsTrigger value='all'>{t('All')}</TabsTrigger>
                 <TabsTrigger value='self'>{t('Only Mine')}</TabsTrigger>
+                <TabsIndicator />
               </TabsList>
             </Tabs>
           )}
@@ -148,6 +154,7 @@ function UsageLogsContent() {
                       {t(SECTION_META[section].titleKey)}
                     </TabsTrigger>
                   ))}
+                  <TabsIndicator />
                 </TabsList>
               </Tabs>
             )}

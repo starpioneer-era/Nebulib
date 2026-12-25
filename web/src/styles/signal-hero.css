@@ -1,41 +1,3 @@
-@font-face {
-  font-family: 'Space Grotesk';
-  src: url('../assets/fonts/space-grotesk-latin-wght-normal.woff2')
-    format('woff2');
-  font-weight: 300 700;
-  font-display: swap;
-}
-html:root[data-site-style='professional']
-  .home-premium:has(.signal-hero)
-  .site-public-header[data-scrolled='false'] {
-  background: #090b09;
-  border-color: transparent;
-  color: #f6f7ef;
-  --foreground: #f6f7ef;
-  --muted-foreground: #cbcec8;
-  --primary: #baff3d;
-  --primary-foreground: #11160c;
-  --accent: #252823;
-  --accent-foreground: white;
-  --signal: #baff3d;
-  --accent-wash: #263319;
-  --carbon: #090b09;
-  & nav a {
-    color: #f6f7ef;
-  }
-  & nav a:is(:hover, [aria-current='page']) {
-    color: var(--signal);
-    background: var(--accent-wash);
-    box-shadow: none;
-  }
-  & nav a.bg-primary {
-    color: var(--carbon);
-    background: var(--signal);
-  }
-  & nav img[src='/logo.png'] {
-    filter: brightness(0) invert(1);
-  }
-}
 html[data-site-style='professional']
   .business-home
   .platform-home
@@ -45,13 +7,13 @@ html[data-site-style='professional']
   display: block;
   width: 100vw;
   margin-inline: calc(50% - 50vw);
-  background: #090b09;
+  background: var(--biz-floor);
 }
 .signal-hero {
-  --lime: #baff3d;
+  --on-signal: var(--carbon, white);
   position: relative;
   display: grid;
-  grid-template-columns: 1fr min(
+  grid-template-columns: minmax(0, 1fr) min(
       48vw,
       71dvh,
       max(340px, var(--platform-screen) - 118px)
@@ -59,30 +21,37 @@ html[data-site-style='professional']
   align-items: center;
   gap: 1vw;
   min-height: var(--platform-screen);
-  padding: 20px 4vw 54px 6.2vw;
-  color: #f6f7ef;
+  width: 100%;
+  max-width: 1610px;
+  margin-inline: auto;
+  padding: 14px 5% 28px 6.5%;
+  color: var(--biz-ink);
   font-family: 'Space Grotesk', sans-serif;
 }
 .signal-hero .signal-copy h1 {
   margin: 0;
   font:
-    600 min(8.5vw, 14.7dvh)/1.02 'Space Grotesk',
+    600 min(8.2vw, 13.5dvh, 128px)/1.02 'Space Grotesk',
     sans-serif;
   letter-spacing: -0.056em;
   color: inherit;
   overflow-wrap: anywhere;
 }
+.signal-hero .signal-copy h1:lang(zh) {
+  line-height: 1.13;
+}
 .signal-copy h1 span {
   display: block;
-  color: var(--lime);
+  color: var(--biz-accent);
   animation: signal-enter 0.75s cubic-bezier(0.19, 0.85, 0.22, 1) both;
 }
 .signal-hero .signal-copy p {
   margin: 30px 0 36px;
   font-size: clamp(16px, 1.32vw, 23px);
   font-weight: 400;
-  max-width: 22em;
-  color: #cbcec8;
+  max-width: 24em;
+  text-wrap: balance;
+  color: var(--biz-secondary);
   line-height: 1.6;
 }
 .signal-actions {
@@ -99,24 +68,28 @@ html[data-site-style='professional']
   font-weight: 700;
   background: none;
   color: inherit;
-  border: 1px solid #ffffff70;
+  border: 1px solid color-mix(in srgb, var(--biz-ink) 34%, transparent);
   transition: transform 0.25s;
   white-space: normal;
   text-align: center;
 }
 .signal-hero .signal-actions a:first-child {
-  color: #11160c;
-  background: var(--lime);
+  color: var(--on-signal);
+  background: var(--biz-accent);
   border: none;
 }
-.signal-actions a:hover {
-  transform: translateY(-3px);
+@media (prefers-reduced-motion: no-preference) {
+  .signal-actions a:hover {
+    transform: translateY(-3px);
+  }
 }
 .signal-media {
   min-width: 0;
-  mix-blend-mode: lighten;
+  position: relative;
 }
 .signal-art {
+  position: relative;
+  mix-blend-mode: multiply;
   aspect-ratio: 1;
   mask-image:
     linear-gradient(to right, transparent, #000 6% 94%, transparent),
@@ -128,6 +101,29 @@ html[data-site-style='professional']
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+.signal-art img {
+  filter: hue-rotate(144deg);
+  clip-path: circle(47%);
+}
+html[data-carbon] .signal-art {
+  mix-blend-mode: lighten;
+}
+html[data-carbon] .signal-art img {
+  filter: none;
+  clip-path: none;
+}
+html[data-carbon='gold'] .signal-art {
+  filter: hue-rotate(-36deg);
+}
+.signal-index {
+  position: absolute;
+  right: calc(50% + 82px);
+  color: var(--biz-secondary);
+  font:
+    600 13px/1 'Space Grotesk',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 .signal-controls {
   display: flex;
@@ -152,13 +148,13 @@ html[data-site-style='professional']
   height: 8px;
   overflow: hidden;
   border-radius: 20px;
-  background: #81877d;
+  background: color-mix(in srgb, var(--biz-secondary) 62%, transparent);
 }
 .signal-controls button[aria-pressed]:hover span {
-  background: white;
+  background: var(--biz-ink);
 }
 .signal-controls button[aria-pressed='true'] span {
-  background: #3b492b;
+  background: color-mix(in srgb, var(--biz-accent) 24%, transparent);
 }
 .signal-controls button[aria-pressed='true'] span:before {
   display: block;
@@ -166,14 +162,14 @@ html[data-site-style='professional']
   border-radius: inherit;
   height: 100%;
   width: max(8px, calc(100% * var(--fill, 1)));
-  background: var(--lime);
+  background: var(--biz-accent);
 }
 .signal-hero .signal-pause {
   position: absolute;
   left: calc(50% + 80px);
   height: 40px;
   width: 40px;
-  color: #cbcec8;
+  color: var(--biz-secondary);
 }
 .signal-hero .signal-next {
   position: absolute;
@@ -182,14 +178,14 @@ html[data-site-style='professional']
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  border: 1px solid #fff5;
+  border: 1px solid var(--biz-line);
 }
 .signal-hero button:hover {
-  color: var(--lime);
-  background: #242823;
+  color: var(--biz-accent);
+  background: color-mix(in srgb, var(--biz-accent) 9%, var(--biz-floor));
 }
 .signal-hero :is(a, button):focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid var(--biz-accent);
   outline-offset: 1px;
 }
 @keyframes signal-enter {
@@ -206,7 +202,7 @@ html[data-site-style='professional']
     gap: 18px;
   }
   .signal-hero .signal-copy h1 {
-    font-size: min(13vw, 7.5dvh);
+    font-size: min(14vw, 8.4dvh);
   }
   .signal-hero .signal-copy p {
     font-size: clamp(13px, 1.78dvh, 17px);
@@ -221,7 +217,8 @@ html[data-site-style='professional']
     gap: 8px;
   }
   .signal-media {
-    width: min(80vw, 39dvh);
+    width: min(88vw, 43dvh);
+    min-width: min(100%, 220px);
     justify-self: center;
   }
   .signal-hero .signal-next {
@@ -229,6 +226,10 @@ html[data-site-style='professional']
     bottom: 18px;
     height: 40px;
     width: 40px;
+  }
+  .signal-index {
+    right: auto;
+    left: calc(50% + 80px);
   }
   .signal-hero .signal-pause {
     left: auto;

@@ -20,6 +20,7 @@ import { createFileRoute, redirect } from '@tanstack/react-router'
 import z from 'zod'
 
 import { Main } from '@/components/layout'
+import { templateIds } from '@/features/examples/prompt-templates'
 import { storyExampleIds } from '@/features/examples/story-drafts'
 import { Playground } from '@/features/playground'
 import { modelSelectionSchema } from '@/lib/model-selection'
@@ -28,6 +29,7 @@ import { isSidebarModuleEnabled } from '@/lib/nav-modules'
 export const Route = createFileRoute('/_authenticated/playground/')({
   validateSearch: z.object({
     model: modelSelectionSchema,
+    template: z.enum(templateIds).optional().catch(undefined),
     story: z.enum(storyExampleIds).optional().catch(undefined),
   }),
   beforeLoad: () => {
@@ -39,11 +41,15 @@ export const Route = createFileRoute('/_authenticated/playground/')({
 })
 
 function PlaygroundPage() {
-  const { model, story } = Route.useSearch()
+  const { model, story, template } = Route.useSearch()
 
   return (
     <Main className='p-0'>
-      <Playground requestedModel={model} requestedStory={story} />
+      <Playground
+        requestedModel={model}
+        requestedStory={story}
+        requestedTemplate={template}
+      />
     </Main>
   )
 }

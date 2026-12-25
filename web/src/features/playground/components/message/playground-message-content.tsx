@@ -23,7 +23,6 @@ import {
   CodeBlock,
   CodeBlockCopyButton,
 } from '@/components/ai-elements/code-block'
-import { Loader } from '@/components/ai-elements/loader'
 import { MessageContent } from '@/components/ai-elements/message'
 import {
   Reasoning,
@@ -120,7 +119,13 @@ export function PlaygroundMessageContent({
 
       {showLoader && (
         <div className='flex items-center gap-2 py-2'>
-          <Loader />
+          <span className='reply-wave' aria-hidden='true'>
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
           <Shimmer className='text-sm' duration={1}>
             {t('Responding...')}
           </Shimmer>

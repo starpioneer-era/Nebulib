@@ -89,6 +89,7 @@ export function usePlaygroundOptions({
     isError: isModelsError,
     isLoading: isLoadingModels,
     isFetching: isFetchingModels,
+    refetch: refetchModels,
   } = useQuery({
     queryKey: ['playground-models', currentGroup],
     queryFn: async () =>
@@ -101,6 +102,7 @@ export function usePlaygroundOptions({
     error: groupsError,
     isError: isGroupsError,
     isFetching: isFetchingGroups,
+    refetch: refetchGroups,
   } = useQuery({
     queryKey: ['playground-groups'],
     queryFn: async () => requireServerSuccess(await getUserGroups()),
@@ -199,6 +201,11 @@ export function usePlaygroundOptions({
 
   return {
     isLoadingModels,
+    refreshing: isFetchingModels || isFetchingGroups,
+    refreshOptions: () => {
+      void refetchGroups()
+      if (currentGroup) void refetchModels()
+    },
     requestedModelUnavailable:
       !!requestedModel &&
       unavailableRequest?.model === requestedModel &&

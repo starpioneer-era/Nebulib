@@ -111,6 +111,7 @@ import { ModelBillingModeBadge } from './model-billing-mode-badge'
 import { ModelConnectionActions } from './model-connection-actions'
 import { ModelDetailsApi } from './model-details-api'
 import { ModelDetailsPerformance } from './model-details-performance'
+import { ModelBookmark } from './model-library'
 
 // ----------------------------------------------------------------------------
 // Local UI helpers
@@ -597,9 +598,10 @@ function ModelHeader(props: { model: PricingModel }) {
     <header className='pb-4'>
       <div className='flex items-center gap-2.5'>
         {modelIcon}
-        <h1 className='font-mono text-xl font-bold tracking-tight sm:text-2xl'>
+        <h1 className='min-w-0 font-mono text-xl font-bold tracking-tight [overflow-wrap:anywhere] sm:text-2xl'>
           {model.model_name}
         </h1>
+        <ModelBookmark name={model.model_name} />
         <CopyButton
           value={model.model_name || ''}
           className='size-6'

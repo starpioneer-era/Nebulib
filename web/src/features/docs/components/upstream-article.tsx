@@ -18,7 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { useQuery } from '@tanstack/react-query'
 import { Link, useLocation, useNavigate } from '@tanstack/react-router'
-import { useEffect, useRef } from 'react'
+import { memo, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ErrorState } from '@/components/error-state'
@@ -31,6 +31,10 @@ import {
   type UpstreamDocIndex,
   type UpstreamDocPage,
 } from '../lib/upstream-docs'
+import { ArticleNavigator } from './article-navigator'
+
+// Preserve the rendered heading nodes and the reader's scroll anchor on hash changes.
+const ArticleMarkdown = memo(Markdown)
 
 interface UpstreamArticleProps {
   model?: string
@@ -86,6 +90,12 @@ export function UpstreamArticle(props: UpstreamArticleProps) {
           {t('Read the original')}
         </a>
       </div>
+      {query.data && (
+        <ArticleNavigator
+          content={query.data.content}
+          key={[props.language, props.page.id, props.index.revision].join('/')}
+        />
+      )}
       {query.isPending && <LoadingState />}
       {query.isError && (
         <ErrorState
@@ -130,13 +140,13 @@ export function UpstreamArticle(props: UpstreamArticleProps) {
             })
           }}
         >
-          <Markdown
+          <ArticleMarkdown
             className='docs-upstream-content'
             baseUrl={props.page.sourceUrl}
             documentUrl={documentUrl}
           >
             {query.data.content}
-          </Markdown>
+          </ArticleMarkdown>
         </div>
       )}
       <nav

@@ -162,7 +162,7 @@ For commercial licensing, please contact support@quantumnous.com
 
   .console-app-header > div {
     display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-rows: 1fr 1fr;
     row-gap: 0;
   }
@@ -170,5 +170,96 @@ For commercial licensing, please contact support@quantumnous.com
   .console-app-header .console-header-actions {
     grid-column: 1 / -1;
     justify-self: end;
+  }
+}
+
+.console-ui-trial .console-app-header {
+  background: var(--card);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--foreground) 3%, transparent);
+}
+.console-ui-trial .console-brand {
+  max-width: 17rem;
+  padding-inline-end: 0.5rem;
+  border-inline-end: 1px solid var(--border);
+}
+.console-profile {
+  background:
+    linear-gradient(
+      118deg,
+      transparent 63%,
+      color-mix(in srgb, var(--primary) 5%, transparent) 63.2%,
+      transparent 80%
+    ),
+    linear-gradient(
+      100deg,
+      var(--card) 10%,
+      color-mix(in srgb, var(--primary) 8%, var(--card))
+    );
+}
+:root:has(.console-ui-trial) .console-launch {
+  padding-block: 1rem 0;
+}
+:root:has(.console-ui-trial) .console-launch [data-slot='sidebar-menu-button'] {
+  position: relative;
+  gap: 0.625rem;
+  font-weight: 600;
+  min-height: 2.5rem;
+  height: auto;
+  padding: 0.75rem;
+  white-space: normal;
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+  border-radius: 0.65rem;
+  background:
+    linear-gradient(
+      116deg,
+      transparent 70%,
+      color-mix(in srgb, var(--primary) 8%, transparent) 70.5%,
+      transparent 93%
+    ),
+    color-mix(in srgb, var(--primary) 6%, var(--card));
+}
+:root:has(.console-ui-trial)
+  .console-launch
+  [data-slot='sidebar-menu-button']:hover {
+  background: color-mix(in srgb, var(--primary) 12%, var(--card));
+}
+.console-ui-trial
+  [data-collapsible='icon']
+  .console-launch
+  [data-slot='sidebar-menu-button'] {
+  justify-content: center;
+  min-height: 2rem;
+}
+html:root[data-site-style='professional']:not([data-carbon]):has(
+    .console-ui-trial
+  ) {
+  [data-slot='sidebar-inner'] {
+    background: linear-gradient(165deg, #f0f5ff, #f8faff 24rem);
+  }
+  [data-slot='sidebar-content'] {
+    scrollbar-width: thin;
+  }
+  [data-slot='sidebar-group-label'] {
+    font-weight: 600;
+    color: #617390;
+  }
+  :is(
+    [data-slot='sidebar-menu-button'],
+    [data-slot='sidebar-menu-sub-button']
+  )[data-active='true'] {
+    background: #fff;
+    color: #164fc4;
+    box-shadow:
+      inset 3px 0 0 #245eea,
+      0 1px 5px #18345f10,
+      0 0 0 1px #dde8fc;
+    font-weight: 600;
+  }
+}
+@media (max-width: 48rem) {
+  .console-ui-trial .console-brand {
+    border: 0;
+    padding-inline-end: 0;
   }
 }

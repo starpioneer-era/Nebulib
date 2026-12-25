@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { Link } from '@tanstack/react-router'
 import {
   ArrowUpRight,
+  LibraryBig,
   AudioLines,
   BookOpen,
   Check,
@@ -34,10 +35,19 @@ import { useTranslation } from 'react-i18next'
 import { CopyButton } from '@/components/copy-button'
 import { PublicLayout } from '@/components/layout'
 import { Button } from '@/components/ui/button'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Tabs,
+  TabsContent,
+  TabsIndicator,
+  TabsList,
+  TabsTrigger,
+} from '@/components/ui/tabs'
 
-import { type Piece, useCreativeCollections } from './collections'
+import { type Piece, posterColors, useCreativeCollections } from './collections'
 import { PosterStudio } from './poster-studio'
+import { PromptLibrary } from './prompt-library'
+import { exampleTabs } from './prompt-templates'
+import { SamplePlayer } from './sample-player'
 
 import '@/styles/creative-examples.css'
 
@@ -47,16 +57,39 @@ const collectionIcons: Record<string, typeof Image> = {
   fiction: BookOpen,
 }
 
-const posterColors: Record<Piece['cover'], string[]> = {
-  'night-train': ['#101F30', '#F7E5BB', '#F05436'],
-  'tide-table': ['#144E50', '#84BBAD', '#BBBC9B'],
-  'after-hours': ['#2F164C', '#E7FE54', '#FF7958'],
-  'cold-brew': ['#102624', '#CE8746', '#FFF0BA'],
-}
-
 function posterUrl(piece: Piece) {
   if (piece.cover === 'cold-brew') return '/images/examples/cold-brew.webp'
   return `/images/examples/${piece.cover}.svg`
+}
+
+function MusicSleeve({ piece }: { piece: Extract<Piece, { kind: 'music' }> }) {
+  const [playing, setPlaying] = useState(false)
+  return (
+    <div className='creative-sleeve' data-playing={playing}>
+      <div className='record-jacket' aria-hidden='true'>
+        <span className='record-disc' />
+        <img src={posterUrl(piece)} alt='' width='720' height='900' />
+      </div>
+      <div className='record-controls'>
+        <h3>
+          {piece.title}
+          <span className='record-meter' aria-hidden='true'>
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+        </h3>
+        <SamplePlayer
+          piece={piece}
+          label={piece.title}
+          playing={playing}
+          onPlayingChange={setPlaying}
+        />
+      </div>
+    </div>
+  )
 }
 
 function CollectionViewer(props: {
@@ -113,6 +146,7 @@ function CollectionViewer(props: {
       >
         {piece.kind === 'poster' && (
           <a
+            key={piece.cover}
             className='creative-print-link'
             href={posterUrl(piece)}
             target='_blank'
@@ -133,22 +167,10 @@ function CollectionViewer(props: {
           </a>
         )}
         {piece.kind === 'music' && (
-          <div className='creative-sleeve'>
-            <img src={posterUrl(piece)} alt='' width='720' height='900' />
-            <div>
-              <h3>{piece.title}</h3>
-              <audio
-                key={piece.audio}
-                controls
-                preload='none'
-                aria-label={piece.title}
-                src={piece.audio}
-              />
-            </div>
-          </div>
+          <MusicSleeve key={piece.audio} piece={piece} />
         )}
         {piece.kind === 'fiction' && (
-          <article className='creative-story'>
+          <article key={piece.cover} className='creative-story'>
             <h3>{piece.title}</h3>
             {piece.paragraphs.map((line) => (
               <p key={line}>{line}</p>
@@ -233,16 +255,40 @@ function CollectionViewer(props: {
   )
 }
 
-export function CreativeExamples() {
+type ExampleTab = (typeof exampleTabs)[number]
+
+export function CreativeExamples({
+  tab,
+  selectedCover,
+  onTabChange,
+}: {
+  tab?: ExampleTab
+  selectedCover?: Piece['cover']
+  onTabChange?: (next: ExampleTab, cover: Piece['cover']) => void
+} = {}) {
   const { t } = useTranslation()
   const collections = useCreativeCollections()
-  const [active, setActive] = useState('poster')
-  const [cover, setCover] = useState<Piece['cover']>('night-train')
+  const [localTab, setLocalTab] = useState<ExampleTab>('poster')
+  const active = tab ?? localTab
+  const [localCover, setLocalCover] = useState<Piece['cover']>('night-train')
+  const cover = selectedCover ?? localCover
+  function setActive(next: ExampleTab, preferred = cover) {
+    const pieces = collections.find(
+      (collection) => collection.id === next
+    )?.pieces
+    const target =
+      pieces?.find((work) => work.cover === preferred) ?? pieces?.[0]
+    const nextCover = target?.cover ?? preferred
+    if (onTabChange) onTabChange(next, nextCover)
+    else {
+      setLocalTab(next)
+      setLocalCover(nextCover)
+    }
+  }
   const stage = useRef<HTMLDivElement>(null)
   function selectWork(piece: Piece) {
-    setCover(piece.cover)
+    setActive(piece.kind, piece.cover)
     if (piece.kind !== active) {
-      setActive(piece.kind)
       requestAnimationFrame(() => {
         stage.current?.focus({ preventScroll: true })
         stage.current?.scrollIntoView?.({ block: 'nearest' })
@@ -254,16 +300,26 @@ export function CreativeExamples() {
       <main className='creative-gallery'>
         <Tabs
           value={active}
-          onValueChange={(value) => setActive(String(value))}
+          onValueChange={(value) => {
+            const next = exampleTabs.find((id) => id === value)
+            if (next) setActive(next)
+          }}
           className='creative-workspace'
         >
           <header className='creative-heading'>
             <div>
               <h1>{t('Creative examples')}</h1>
-              <p>
-                {t(
-                  'Browse posters, listen to original music and read short fiction. Each piece includes its creative brief.'
-                )}
+              <p className='switch-description'>
+                <span aria-hidden={active === 'prompts'}>
+                  {t(
+                    'Browse posters, listen to original music and read short fiction. Each piece includes its creative brief.'
+                  )}
+                </span>
+                <span aria-hidden={active !== 'prompts'}>
+                  {t(
+                    'Choose a task and replace the text in brackets with your own details.'
+                  )}
+                </span>
               </p>
             </div>
             <TabsList
@@ -279,6 +335,11 @@ export function CreativeExamples() {
                   </TabsTrigger>
                 )
               })}
+              <TabsTrigger value='prompts'>
+                <LibraryBig aria-hidden='true' size={17} />
+                {t('Prompt library')}
+              </TabsTrigger>
+              <TabsIndicator />
             </TabsList>
           </header>
           {collections.map((collection) => (
@@ -292,6 +353,9 @@ export function CreativeExamples() {
               />
             </TabsContent>
           ))}
+          <TabsContent value='prompts'>
+            <PromptLibrary />
+          </TabsContent>
         </Tabs>
       </main>
     </PublicLayout>

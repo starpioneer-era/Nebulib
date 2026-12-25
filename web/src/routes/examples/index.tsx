@@ -17,9 +17,34 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { createFileRoute } from '@tanstack/react-router'
+import z from 'zod'
 
 import { CreativeExamples } from '@/features/examples'
+import { exampleCovers } from '@/features/examples/collections'
+import { exampleTabs } from '@/features/examples/prompt-templates'
 
 export const Route = createFileRoute('/examples/')({
-  component: CreativeExamples,
+  validateSearch: z.object({
+    tab: z.enum(exampleTabs).optional().catch(undefined),
+    cover: z.enum(exampleCovers).optional().catch(undefined),
+  }),
+  component: ExamplesPage,
 })
+
+function ExamplesPage() {
+  const { tab, cover } = Route.useSearch()
+  const navigate = Route.useNavigate()
+  return (
+    <CreativeExamples
+      tab={tab ?? 'poster'}
+      selectedCover={cover}
+      onTabChange={(next, selectedCover) =>
+        void navigate({
+          search: { tab: next, cover: selectedCover },
+          replace: true,
+          resetScroll: false,
+        })
+      }
+    />
+  )
+}

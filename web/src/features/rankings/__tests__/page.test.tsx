@@ -116,6 +116,8 @@ describe('rankings page', () => {
     ).toHaveAttribute('href', '/pricing')
     expect(links.getAllByRole('link')).toHaveLength(5)
     expect(main.getByText('No history data available')).toBeVisible()
+    expect(main.getByText(/Try another time period/)).toBeVisible()
+    expect(main.queryByText('Token share')).toBeNull()
     expect(main.queryByText('No vendor data available')).not.toBeInTheDocument()
     expect(main.getByRole('tab', { name: 'Week' })).toHaveAttribute(
       'aria-selected',
@@ -132,6 +134,43 @@ describe('rankings page', () => {
     expect(localStorage.getItem(THEME_STORAGE_KEYS.mode)).toBe('light')
     expect(document.documentElement).toHaveClass('light')
     expect(document.documentElement).not.toHaveClass('dark')
+  })
+
+  it('shows the actual token share without rescaling it to the top result', async () => {
+    client.setQueryData(['rankings', 'week'], {
+      success: true,
+      data: {
+        ...emptySnapshot,
+        models: [
+          {
+            rank: 1,
+            model_name: 'test-model',
+            vendor: 'North',
+            category: 'all',
+            total_tokens: 380,
+            share: 0.38,
+            growth_pct: 12,
+          },
+        ],
+        vendors: [
+          {
+            rank: 1,
+            vendor: 'North',
+            total_tokens: 450,
+            share: 0.45,
+            growth_pct: 5,
+            models_count: 2,
+            top_model: 'test-model',
+          },
+        ],
+      } satisfies RankingsSnapshot,
+    })
+    const view = await renderRankings()
+    const main = within(await screen.findByRole('main'))
+    expect(main.getByText('38.0%')).toBeVisible()
+    expect(main.getByText('45.0%')).toBeVisible()
+    expect(main.queryByText(/Try another time period/)).toBeNull()
+    view.unmount()
   })
 
   it('keeps the ranking sections for a partial snapshot with just one mover', async () => {

@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, BookOpen, Globe, KeyRound } from 'lucide-react'
+import { ArrowUpRight, BookOpen, ListChecks } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -53,23 +53,19 @@ export function ApiKeysConnectionGuide() {
       <AccordionItem value='quickstart'>
         <AccordionTrigger className='items-center gap-3 px-4 py-3'>
           <span className='flex items-center gap-2'>
-            <BookOpen className='text-primary size-4' aria-hidden='true' />
+            <ListChecks className='text-primary size-4' aria-hidden='true' />
             {t('Quickstart')}
           </span>
         </AccordionTrigger>
         <AccordionContent>
           <ol className='keys-guide-grid'>
             <li className='keys-guide-step'>
-              <span className='keys-guide-icon' aria-hidden='true'>
-                <KeyRound size={16} />
-              </span>
+              <span className='keys-guide-number' aria-hidden='true' />
               <h3>{t('Create API Key')}</h3>
               <p>{t('Name the key and choose its access limits.')}</p>
             </li>
             <li className='keys-guide-step'>
-              <span className='keys-guide-icon' aria-hidden='true'>
-                <Globe size={16} />
-              </span>
+              <span className='keys-guide-number' aria-hidden='true' />
               <h3>{t('API base URL')}</h3>
               <p>{t("Use this address in your app's Base URL field.")}</p>
               {loading ? (
@@ -89,9 +85,7 @@ export function ApiKeysConnectionGuide() {
               )}
             </li>
             <li className='keys-guide-step'>
-              <span className='keys-guide-icon' aria-hidden='true'>
-                <BookOpen size={16} />
-              </span>
+              <span className='keys-guide-number' aria-hidden='true' />
               <h3>{t('API setup')}</h3>
               <p>{t('Follow the setup guide to connect your application.')}</p>
               <Button
@@ -100,6 +94,7 @@ export function ApiKeysConnectionGuide() {
                 className='h-auto justify-start px-0 whitespace-normal'
                 render={<Link to='/docs' hash='api-setup' />}
               >
+                <BookOpen data-icon='inline-start' aria-hidden='true' />
                 {t('Read the docs')}
                 <ArrowUpRight data-icon='inline-end' aria-hidden='true' />
               </Button>

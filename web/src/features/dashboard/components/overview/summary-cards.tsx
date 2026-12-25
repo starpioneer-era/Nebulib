@@ -18,7 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Flame, ShieldCheck, TrendingDown } from 'lucide-react'
+import { ArrowRight, Activity, ShieldCheck, TrendingDown } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -28,6 +28,7 @@ import { getUserQuotaDates } from '@/features/dashboard/api'
 import { useSummaryCardsConfig } from '@/features/dashboard/hooks/use-dashboard-config'
 import type { QuotaDataItem } from '@/features/dashboard/types'
 import { useStatus } from '@/hooks/use-status'
+import { toIntlLocale } from '@/i18n/languages'
 import { getCurrencyLabel, isCurrencyDisplayEnabled } from '@/lib/currency'
 import { formatNumber, formatQuota } from '@/lib/format'
 import { requireServerSuccess } from '@/lib/server-error-message'
@@ -35,6 +36,7 @@ import { computeTimeRange } from '@/lib/time'
 import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/stores/auth-store'
 
+import { SpendAnalysis } from '../models/spend-analysis'
 import { StatCard } from '../ui/stat-card'
 
 const SUMMARY_SPARKLINE_BUCKETS = 12
@@ -138,7 +140,8 @@ const HEALTH_CONFIG: Record<
 }
 
 export function SummaryCards() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const locale = toIntlLocale(i18n.resolvedLanguage || i18n.language)
   const user = useAuthStore((state) => state.auth.user)
   const { status, loading } = useStatus()
 
@@ -152,6 +155,7 @@ export function SummaryCards() {
       'dashboard',
       'overview',
       'summary-sparklines',
+      user?.id,
       summaryTimeRange.start_timestamp,
       summaryTimeRange.end_timestamp,
     ],
@@ -209,11 +213,16 @@ export function SummaryCards() {
     [usageTrendQuery.data?.data]
   )
 
+  const recentRequests = sparklineData.requests.reduce(
+    (count, n) => count + n,
+    0
+  )
+  const hasTrend = usageTrendQuery.isSuccess
   const healthLevel = getHealthLevel(remainQuota, recentUsage)
   const healthCfg = HEALTH_CONFIG[healthLevel]
   const runwayDays = getRunwayDays(remainQuota, recentUsage)
 
-  const todayUsageDisplay = formatQuota(recentUsage)
+  const todayUsageDisplay = hasTrend ? formatQuota(recentUsage) : '—'
   let runwayDisplay: string
   if (runwayDays !== null) {
     if (runwayDays < 1) {
@@ -244,10 +253,12 @@ export function SummaryCards() {
       desc: config.description,
       icon: config.icon,
       tone: tones[index] ?? 'accent-3',
-      sparkline:
-        config.key === 'todayUsage'
-          ? sparklineData.usage
-          : getSummarySparkline(config.key, sparklineData),
+      sparkline: hasTrend
+        ? getSummarySparkline(
+            config.key === 'todayUsage' ? 'usage' : config.key,
+            sparklineData
+          )
+        : undefined,
       sparklineVariant: 'line' as const,
     }
   })
@@ -285,6 +296,11 @@ export function SummaryCards() {
               </StaggerItem>
             ))}
           </StaggerContainer>
+          <SpendAnalysis
+            data={usageTrendQuery.data?.data ?? []}
+            loading={!hasTrend}
+            compact
+          />
         </div>
 
         <div className='dashboard-balance-panel flex min-w-0 flex-col justify-between gap-5 border-t p-4 sm:p-6'>
@@ -295,11 +311,16 @@ export function SummaryCards() {
               </span>
               <span className='flex items-center gap-1.5'>
                 <span
-                  className={cn('size-1.5 rounded-full', healthCfg.dotClass)}
+                  className={cn(
+                    'size-1.5 rounded-full',
+                    hasTrend || remainQuota <= 0
+                      ? healthCfg.dotClass
+                      : 'bg-muted-foreground'
+                  )}
                   aria-hidden='true'
                 />
                 <span className='text-muted-foreground text-[11px] font-medium'>
-                  {t(healthCfg.labelKey)}
+                  {hasTrend || remainQuota <= 0 ? t(healthCfg.labelKey) : '—'}
                 </span>
               </span>
             </div>
@@ -311,11 +332,11 @@ export function SummaryCards() {
             <div className='dashboard-balance-details grid min-w-0 grid-cols-2 gap-2'>
               <div className='bg-background/60 min-w-0 rounded-lg px-3 py-3'>
                 <div className='text-muted-foreground flex items-center gap-1 text-[11px] leading-none font-medium'>
-                  <Flame className='size-3 shrink-0' aria-hidden='true' />
-                  <span className='truncate'>{t('Last 24h usage')}</span>
+                  <Activity className='size-3 shrink-0' aria-hidden='true' />
+                  <span>{t('Requests in the last 24 hours')}</span>
                 </div>
                 <div className='text-foreground mt-1.5 text-xs font-semibold break-words tabular-nums'>
-                  {formatQuota(recentUsage)}
+                  {hasTrend ? formatNumber(recentRequests, locale) : '—'}
                 </div>
               </div>
               <div className='bg-background/60 min-w-0 rounded-lg px-3 py-3'>
@@ -340,7 +361,7 @@ export function SummaryCards() {
                     healthLevel === 'caution' && 'text-warning'
                   )}
                 >
-                  {runwayDisplay}
+                  {hasTrend || remainQuota <= 0 ? runwayDisplay : '—'}
                 </div>
               </div>
             </div>

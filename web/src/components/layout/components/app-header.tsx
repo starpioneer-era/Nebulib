@@ -116,12 +116,12 @@ export function AppHeader({
 
   return (
     <Header className='console-app-header'>
-      <HomeReturnLink />
-      <div className='@container/system-brand flex min-w-0 flex-1 items-center gap-1'>
+      <div className='console-brand @container/system-brand flex min-w-0 flex-1 items-center gap-1'>
         <SystemBrand variant='inline' />
         <SystemUpdateAction presentation='version' />
       </div>
 
+      <HomeReturnLink />
       {leftContent ? (
         <div className='ms-2 flex items-center'>{leftContent}</div>
       ) : null}

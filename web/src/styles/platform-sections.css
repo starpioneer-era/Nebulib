@@ -126,6 +126,10 @@ For commercial licensing, please contact support@quantumnous.com
   margin: 0;
   justify-content: space-between;
 }
+.platform-directory .platform-heading .platform-label .directory-mark {
+  height: 1.45rem;
+  width: 1.45rem;
+}
 .platform-categories h3 svg {
   color: var(--biz-secondary);
 }
@@ -149,45 +153,229 @@ For commercial licensing, please contact support@quantumnous.com
   z-index: -1;
   background: color-mix(in srgb, var(--biz-accent) 4%, var(--biz-floor));
 }
+.platform-gallery {
+  --cover-light: var(--signal, #3576f2);
+  --cover-ink: var(--biz-accent);
+}
+.platform-gallery[data-cover='tide-table'] {
+  --cover-light: var(--signal, #32b7a4);
+  --cover-ink: var(--signal, #097369);
+}
+.platform-gallery[data-cover='after-hours'] {
+  --cover-light: var(--signal, #ff873d);
+  --cover-ink: var(--signal, #c55517);
+}
 .gallery-sleeves {
   position: relative;
   isolation: isolate;
   aspect-ratio: 1.6;
   display: grid;
   place-items: center;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
 }
-.gallery-sleeves:before {
+.gallery-sleeves::after {
   content: '';
   position: absolute;
-  inset: -8%;
-  background: radial-gradient(
-    ellipse at 50% 70%,
-    color-mix(in srgb, var(--biz-accent) 18%, transparent),
-    transparent 65%
+  inset: -20% -10%;
+  pointer-events: none;
+  z-index: -2;
+  mask-image: radial-gradient(
+    ellipse closest-side,
+    #000 15%,
+    #0009 62%,
+    transparent 100%
   );
-  z-index: -1;
+  background-color: color-mix(in srgb, var(--cover-light) 29%, transparent);
 }
-.gallery-sleeves img {
+html[data-carbon] .gallery-sleeves::after {
+  background-color: color-mix(in srgb, var(--cover-light) 13%, transparent);
+}
+.gallery-art {
+  display: grid;
+  min-width: 0;
+  gap: clamp(20px, 2.4vw, 38px);
+}
+.gallery-sleeves .gallery-cover {
   position: absolute;
-  width: 38%;
-  height: 92%;
-  object-fit: cover;
+  display: block;
+  width: 42%;
+  height: auto;
+  padding: 0;
+  border: 0;
   border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  aspect-ratio: 4/5;
   box-shadow:
     0 14px 24px -8px #05193850,
     0 3px 6px #05193816;
+  transition: none;
 }
-.gallery-sleeves img:first-child {
-  transform: translate(-67%, 6%) rotate(-12deg) scale(0.89);
+.gallery-cover img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
 }
-.gallery-sleeves img:nth-child(2) {
-  z-index: 1;
-  transform: translateY(-3%);
+.gallery-cover[data-position='left'] {
+  transform: translate(calc(-62% + var(--pull, 0) * 24%), 6%)
+    rotate(calc(-12deg + var(--pull, 0) * 6deg)) scale(0.89);
 }
-.gallery-sleeves img:last-child {
-  transform: translate(67%, 6%) rotate(12deg) scale(0.89);
+.gallery-cover[data-position='center'] {
+  transform: translate(calc(var(--pull, 0) * 44%), -3%)
+    rotate(calc(var(--pull, 0) * 7deg));
+  z-index: 2;
+  box-shadow:
+    0 18px 30px -10px #05193861,
+    0 4px 10px #05193820;
+}
+.gallery-cover[data-position='right'] {
+  transform: translate(calc(62% + var(--pull, 0) * 24%), 6%)
+    rotate(calc(12deg + var(--pull, 0) * 6deg)) scale(0.89);
+}
+.gallery-sleeves[data-swipe='right'] .gallery-cover[data-position='right'] {
+  transform: translate(64%, 7%) rotate(13deg) scale(0.86);
+}
+.gallery-sleeves[data-swipe='left'] .gallery-cover[data-position='left'] {
+  transform: translate(-64%, 7%) rotate(-13deg) scale(0.86);
+}
+.platform-gallery .gallery-art .gallery-sleeves[data-swipe] .gallery-cover {
+  transition: none;
+  cursor: grabbing;
+  animation: none;
+}
+.gallery-cover:focus-visible {
+  outline: 3px solid var(--biz-accent);
+  outline-offset: 4px;
+}
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.platform-gallery .gallery-controls button:not(.gallery-dot) {
+  color: var(--biz-accent);
+  border: 1px solid var(--biz-line);
+  border-radius: 50%;
+  background: var(--biz-floor);
+  margin-inline: 8px;
+  cursor: pointer;
+}
+.gallery-controls .gallery-dot {
+  width: 26px;
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+}
+.gallery-dot::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--biz-accent) 28%, var(--biz-floor));
+}
+.gallery-dot[aria-current='true']::before {
+  width: 22px;
+  background: var(--cover-ink);
+}
+.gallery-dot:hover::before {
+  background: var(--biz-accent);
+}
+.platform-gallery
+  .gallery-controls
+  button:not(.gallery-dot):is(:hover, :focus-visible) {
+  border-color: var(--biz-accent);
+  background: color-mix(in srgb, var(--biz-accent) 8%, var(--biz-floor));
+}
+.gallery-prompts {
+  display: grid;
+}
+.gallery-prompts p {
+  grid-area: 1/1;
+}
+.gallery-prompts p[aria-hidden='true'] {
+  visibility: hidden;
+}
+.gallery-inks {
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 1vw, 12px);
+  min-height: 64px;
+}
+.gallery-inks button {
+  height: 36px;
+  padding-inline: clamp(3px, 1vw, 10px);
+  gap: 6px;
+  font:
+    500 clamp(10px, 2.9vw, 12px) ui-monospace,
+    monospace;
+  color: var(--biz-ink);
+  border-color: var(--biz-line);
+  background: var(--biz-floor);
+}
+.gallery-inks button:hover {
+  border-color: var(--biz-accent);
+}
+.gallery-inks button span {
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+}
+.gallery-inks button svg {
+  display: none;
+}
+.gallery-inks button .lucide-check {
+  display: block;
+  width: 14px;
+  height: 14px;
+  color: var(--biz-accent);
+}
+.gallery-inks button:has(.lucide-check) span {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-sleeves::after {
+    transition: background-color 0.55s ease-in-out;
+  }
+  .gallery-dot::before {
+    transition:
+      width 0.3s ease,
+      background-color 0.25s;
+  }
+  /* The site-wide button timing is too short for a full cover swap. */
+  .platform-gallery .gallery-art .gallery-sleeves .gallery-cover {
+    transition:
+      transform 0.56s cubic-bezier(0.32, 0.08, 0.16, 1),
+      translate 0.3s ease,
+      rotate 0.35s ease,
+      box-shadow 0.3s ease;
+  }
+  .platform-gallery[data-in-view] .gallery-prompts p[aria-hidden='false'] {
+    animation: gallery-preview 0.26s ease-out;
+  }
+  @media (hover: hover) {
+    .gallery-sleeves:not([data-swipe])
+      .gallery-cover[aria-pressed='false']:hover {
+      translate: 0 -5%;
+      rotate: 4deg;
+      box-shadow: 0 18px 28px -8px #05193866;
+    }
+    .gallery-sleeves:not([data-swipe])
+      .gallery-cover[data-position='right']:hover {
+      rotate: -4deg;
+    }
+  }
+}
+@keyframes gallery-preview {
+  from {
+    opacity: 0.5;
+    translate: 0 3px;
+  }
 }
 .gallery-description {
+  min-width: 0;
   max-width: 470px;
 }
 .gallery-description > p:not(.platform-label) {
@@ -201,13 +389,6 @@ For commercial licensing, please contact support@quantumnous.com
   font-size: 13px;
   font-weight: 550;
   color: var(--biz-secondary);
-}
-.gallery-track audio {
-  width: 100%;
-  height: 42px;
-  min-width: 0;
-  border-radius: 24px;
-  outline: 1px solid var(--biz-line);
 }
 .platform-gateway {
   grid-template-columns: 0.92fr 1.08fr;
@@ -290,16 +471,16 @@ For commercial licensing, please contact support@quantumnous.com
   color: var(--mark-ink, var(--biz-accent));
   background: linear-gradient(
     145deg,
-    color-mix(in srgb, currentColor 4%, var(--biz-floor)),
-    color-mix(in srgb, currentColor 10%, var(--biz-floor))
+    color-mix(in srgb, var(--mark-tint, currentColor) 5%, var(--biz-floor)),
+    color-mix(in srgb, var(--mark-tint, currentColor) 15%, var(--biz-floor))
   );
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 13%, transparent);
 }
-.platform-tool-list [data-tool='routing'] {
-  --mark-ink: color-mix(in srgb, var(--biz-accent) 65%, #0094a8);
-}
-.platform-tool-list [data-tool='logs'] {
-  --mark-ink: color-mix(in srgb, var(--biz-accent) 70%, #7352d6);
+.platform-gateway:not(:has([data-tool]:is(:hover, :focus-visible)))
+  [data-tool='routing'],
+.platform-tool-list [data-tool]:is(:hover, :focus-visible) {
+  --mark-ink: var(--biz-warm-ink);
+  --mark-tint: var(--biz-warm);
 }
 .platform-gateway .platform-tool-list .gateway-mark svg {
   width: 27px;
@@ -310,17 +491,26 @@ For commercial licensing, please contact support@quantumnous.com
     inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent),
     0 4px 12px color-mix(in srgb, currentColor 10%, transparent);
 }
+.gateway-pulse {
+  stroke: none;
+}
 .gateway-diagram g {
   --branch-glow: 0;
   --node-fill: var(--biz-floor);
 }
+.platform-gateway:not(:has([data-tool]:is(:hover, :focus-visible)))
+  [data-branch='routing'],
 .platform-gateway:has([data-tool='api']:is(:hover, :focus-visible))
   [data-branch='api'],
 .platform-gateway:has([data-tool='routing']:is(:hover, :focus-visible))
   [data-branch='routing'],
 .platform-gateway:has([data-tool='logs']:is(:hover, :focus-visible))
   [data-branch='logs'] {
-  --branch-glow: 0.12;
+  color: var(--biz-warm);
+  stroke: currentColor;
+  --branch-glow: 0.18;
+  --packet: currentColor;
+  --packet-motion: nb-flow;
   --node-fill: currentColor;
   stroke-width: 2.5;
 }
@@ -328,12 +518,15 @@ For commercial licensing, please contact support@quantumnous.com
   .gateway-diagram g,
   .gateway-diagram circle {
     transition:
+      stroke 0.16s,
       stroke-width 0.16s,
       fill 0.16s,
       opacity 0.16s;
   }
   .gateway-mark {
-    transition: box-shadow 0.16s;
+    transition:
+      color 0.16s,
+      box-shadow 0.16s;
   }
 }
 @container (max-width: 455px) {
@@ -467,6 +660,11 @@ For commercial licensing, please contact support@quantumnous.com
       )
       center/16px 16px,
     radial-gradient(
+      ellipse 45% 52% at 81% 17%,
+      color-mix(in srgb, var(--biz-warm) 10%, transparent),
+      transparent
+    ),
+    radial-gradient(
       ellipse at center,
       color-mix(in srgb, var(--biz-accent) 14%, transparent),
       transparent 75%
@@ -479,11 +677,12 @@ For commercial licensing, please contact support@quantumnous.com
 }
 .platform-help .model-illustration,
 .platform-directory .model-illustration {
-  --art-light: color-mix(in oklch, var(--biz-accent) 35%, #b8ffff);
-  --art-depth: color-mix(in srgb, var(--biz-accent) 70%, #061541);
+  --art-light: color-mix(in srgb, var(--biz-accent) 32%, #eef6ff);
+  --art-top: color-mix(in srgb, var(--biz-accent) 57%, #9fd6ff);
+  --art-depth: color-mix(in srgb, var(--biz-accent) 45%, #061b42);
   display: block;
   width: 100%;
-  height: clamp(70px, 8vw, 100px);
+  height: clamp(78px, 8vw, 100px);
   margin: 0 0 clamp(14px, 1.5vw, 22px);
   pointer-events: none;
   flex-shrink: 0;
@@ -496,23 +695,30 @@ For commercial licensing, please contact support@quantumnous.com
 
 @media (prefers-reduced-motion: no-preference) {
   .model-object,
+  .model-page,
   .model-sun {
     transition: transform 260ms ease-out;
   }
-  .model-glint,
+  .model-vinyl,
   .model-band {
     transform-box: fill-box;
     transform-origin: center;
   }
-  .model-clapper {
-    transform-origin: 71px 36px;
+  .model-vinyl {
+    transition: transform 740ms cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .model-playhead {
+    transition: transform 800ms ease;
   }
   .platform-directory .platform-categories a:is(:hover, :focus-visible) {
     & .model-object {
       transform: translateY(-3px);
     }
-    & .model-glint {
-      animation: model-spark 680ms ease-out;
+    & .model-page {
+      transform: translate(4px, -3px);
+    }
+    & .model-vinyl {
+      transform: rotate(140deg);
     }
     & .model-cursor {
       animation: model-blink 420ms steps(2) 3;
@@ -529,17 +735,9 @@ For commercial licensing, please contact support@quantumnous.com
     & .model-band:nth-child(3n) {
       animation-delay: 260ms;
     }
-    & .model-clapper {
-      animation: model-snap 540ms ease-in-out;
+    & .model-playhead {
+      transform: translateX(29px);
     }
-  }
-}
-@keyframes model-spark {
-  50% {
-    transform: rotate(90deg) scale(1.35);
-  }
-  to {
-    transform: rotate(180deg);
   }
 }
 @keyframes model-blink {
@@ -550,12 +748,6 @@ For commercial licensing, please contact support@quantumnous.com
 @keyframes model-pulse {
   50% {
     transform: scaleY(0.38);
-  }
-}
-@keyframes model-snap {
-  40%,
-  53% {
-    transform: rotate(14deg);
   }
 }
 .platform-gallery::before {
@@ -573,27 +765,13 @@ For commercial licensing, please contact support@quantumnous.com
 }
 .gallery-track > span {
   display: flex;
+  color: var(--cover-ink);
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 20px;
   gap: 14px;
   align-items: center;
   max-width: 380px;
-}
-.platform-gallery .gallery-track .gallery-wave {
-  color: var(--biz-accent);
-  opacity: 0.45;
-  height: 20px;
-  width: 126px;
-  min-width: 44px;
-  flex: 0 1 126px;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    black 18%,
-    black 77%,
-    transparent
-  );
-}
-.gallery-track:has(audio:playing) .gallery-wave {
-  opacity: 0.95;
 }
 .platform-account .platform-heading {
   flex-wrap: nowrap;
@@ -603,7 +781,7 @@ For commercial licensing, please contact support@quantumnous.com
   width: clamp(160px, 27%, 290px);
   height: auto;
   color: var(--biz-accent);
-  opacity: 0.54;
+  opacity: 0.82;
   mask-image: linear-gradient(90deg, transparent, black 64%);
 }
 @media (max-width: 760px) {
@@ -623,11 +801,6 @@ For commercial licensing, please contact support@quantumnous.com
 @media (max-width: 560px) {
   .platform-home:has(.platform-directory) .platform-demo::before {
     inset: -24px -30px;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .gallery-wave {
-    transition: opacity 0.18s;
   }
 }
 
@@ -658,13 +831,17 @@ For commercial licensing, please contact support@quantumnous.com
 }
 
 .track-prompt {
+  --prompt-stripe: var(--biz-warm);
   display: grid;
   justify-items: start;
   gap: 12px;
   margin-block: 8px 4px;
   padding: 4px 0 4px 16px;
   border-inline-start: 2px solid
-    color-mix(in srgb, var(--biz-accent) 35%, var(--biz-line));
+    color-mix(in srgb, var(--prompt-stripe) 72%, var(--biz-line));
+}
+.platform-gallery[data-cover='tide-table'] .track-prompt {
+  --prompt-stripe: var(--cover-light);
 }
 .platform-gallery .track-prompt p {
   margin: 0;
@@ -691,6 +868,8 @@ For commercial licensing, please contact support@quantumnous.com
   justify-items: start;
 }
 .platform-help .model-illustration {
+  --art-glass-top: color-mix(in srgb, var(--biz-warm) 24%, white);
+  --art-light: var(--biz-warm-light);
   width: min(100%, 374px);
   height: auto;
   margin: 24px 0 14px;
@@ -713,14 +892,15 @@ For commercial licensing, please contact support@quantumnous.com
 .platform-help
   [data-slot='accordion-trigger']:is(:hover, [aria-expanded='true'])
   > svg:first-child {
-  color: inherit;
+  color: var(--biz-warm-ink);
+  background: color-mix(in srgb, var(--biz-warm) 13%, var(--biz-floor));
+  border-radius: 4px;
+  box-shadow: 0 0 0 5px
+    color-mix(in srgb, var(--biz-warm) 13%, var(--biz-floor));
 }
 @media (prefers-reduced-motion: no-preference) {
   .help-intro:is(:hover, :focus-within) .model-object {
     transform: translateY(-3px);
-  }
-  .help-intro:is(:hover, :focus-within) .model-glint {
-    animation: model-spark 680ms ease-out;
   }
 }
 .platform-help [data-slot='accordion-trigger'] {
@@ -742,6 +922,8 @@ For commercial licensing, please contact support@quantumnous.com
 }
 .platform-help [data-slot='accordion-content'] p {
   margin: 0 24px 12px 32px;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--biz-warm-light);
 }
 @media (max-width: 760px) {
   .platform-help-grid {
@@ -810,7 +992,12 @@ For commercial licensing, please contact support@quantumnous.com
   display: block;
   width: 50%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, #86f4ed, transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--biz-warm-light, #86f4ed),
+    transparent
+  );
   transform: translateX(-110%);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -902,9 +1089,9 @@ For commercial licensing, please contact support@quantumnous.com
   gap: 14px;
   align-items: center;
 }
-.platform-directory .rate-guide svg {
-  height: 22px;
-  width: 22px;
+.platform-directory .rate-grid .rate-guide svg {
+  height: 29px;
+  width: 29px;
   flex: none;
 }
 .rate-guide strong,
@@ -960,7 +1147,9 @@ For commercial licensing, please contact support@quantumnous.com
   font-size: 14px;
   font-weight: 600;
 }
-.sample-wallet-nav > span svg,
+.sample-wallet-nav > span svg {
+  color: var(--biz-warm-ink);
+}
 .sample-wallet dt svg {
   color: var(--biz-accent);
 }
@@ -986,12 +1175,20 @@ For commercial licensing, please contact support@quantumnous.com
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: repeating-radial-gradient(
-    ellipse 80% 155% at 100% 145%,
-    transparent 0 8px,
-    #b1e0ff45 9px,
-    transparent 10px
-  );
+  --orbit: ellipse 80% 155% at 100% 145%;
+  background:
+    radial-gradient(
+      var(--orbit),
+      transparent 51%,
+      var(--biz-warm-light) 51.4% 52.3%,
+      transparent 52.8%
+    ),
+    repeating-radial-gradient(
+      var(--orbit),
+      transparent 0 8px,
+      #b1e0ff45 9px,
+      transparent 10px
+    );
   mask-image: linear-gradient(90deg, transparent 18%, #000);
 }
 .sample-credit > span:first-child {

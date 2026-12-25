@@ -24,6 +24,7 @@ import { formatTokens } from '../lib/format'
 import type { ModelRanking } from '../types'
 import { ModelLink, VendorLink } from './entity-links'
 import { GrowthText } from './growth-text'
+import { TokenShare } from './token-share'
 
 type ModelLeaderboardProps = {
   rows: ModelRanking[]
@@ -109,6 +110,7 @@ function ModelList(props: {
               <VendorLink vendor={row.vendor}>
                 {row.vendor.toLowerCase()}
               </VendorLink>
+              {!compact && <TokenShare share={row.share} />}
             </p>
           </div>
           <div className='rankings-row-metric min-w-0 shrink-0 text-right'>

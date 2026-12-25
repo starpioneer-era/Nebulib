@@ -1,0 +1,174 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+.usage-page-overview {
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  flex-shrink: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--primary) 5%, var(--card)),
+    var(--card)
+  );
+  font-size: 12px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.usage-page-overview:has(.usage-page-label) {
+  padding: 0;
+  background: none;
+  border: none;
+}
+.usage-page-label {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 550;
+  gap: 8px;
+  color: var(--foreground);
+  font-size: 14px;
+}
+.usage-page-label svg {
+  color: var(--primary);
+}
+.usage-page-overview button {
+  margin-inline-start: auto;
+}
+.usage-page-tokens {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.usage-page-tokens strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--foreground);
+  margin-top: 4px;
+}
+.usage-spark {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  width: clamp(78px, 9vw, 155px);
+  height: 36px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.usage-spark span {
+  flex: 1;
+  max-width: 10px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(
+    var(--primary),
+    color-mix(in srgb, var(--primary) 36%, transparent)
+  );
+}
+.usage-models {
+  flex: 1;
+  min-width: 0;
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 24px;
+}
+.usage-models ul {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+.usage-models li {
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.usage-models li span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.usage-models strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+@media (max-width: 1100px) {
+  .usage-page-overview {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .usage-models {
+    order: 3;
+    flex-basis: 100%;
+    border: none;
+    padding: 0;
+  }
+  .usage-models ul {
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+  .usage-models li {
+    max-width: 100%;
+  }
+}
+@media (max-width: 640px) {
+  .usage-models ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .usage-models li {
+    justify-content: space-between;
+  }
+
+  .usage-spark {
+    width: 55px;
+  }
+  .usage-page-tokens {
+    gap: 8px;
+  }
+  .usage-page-overview button {
+    min-height: 38px;
+  }
+}
+@media (max-height: 580px) {
+  .usage-models {
+    display: none;
+  }
+  .usage-page-overview {
+    padding-block: 3px;
+  }
+}
+
+/* Keep the empty state in the visible area even when log columns overflow. */
+.usage-common-table:has([data-slot='empty']) {
+  container-type: size;
+}
+.usage-common-table [data-slot='table-cell']:has([data-slot='empty']) {
+  height: max(160px, calc(100cqh - 52px));
+}
+.usage-common-table [data-slot='table-cell'] [data-slot='empty'] {
+  position: sticky;
+  inset-inline-start: 0;
+  width: calc(100cqw - 12px);
+  white-space: normal;
+}
+.usage-common-table [data-slot='empty-icon'] {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--card));
+}

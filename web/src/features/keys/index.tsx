@@ -16,7 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useId } from 'react'
+import { Link } from '@tanstack/react-router'
+import { ScrollText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { SectionPageLayout } from '@/components/layout'
@@ -31,7 +32,6 @@ import '@/styles/keys-trial.css'
 
 export function ApiKeys() {
   const { t } = useTranslation()
-  const listHeadingId = useId()
 
   return (
     <ApiKeysProvider>
@@ -49,11 +49,18 @@ export function ApiKeys() {
               <ApiKeysConnectionGuide />
               <section
                 className='keys-list-section'
-                aria-labelledby={listHeadingId}
+                aria-label={t('Manage API keys')}
               >
-                <h3 className='keys-list-heading' id={listHeadingId}>
-                  {t('Manage API keys')}
-                </h3>
+                <div className='keys-list-heading'>
+                  <h3>{t('Manage API keys')}</h3>
+                  <Link
+                    to='/usage-logs'
+                    className='text-primary inline-flex items-center gap-1.5 text-xs hover:underline'
+                  >
+                    <ScrollText size={15} aria-hidden='true' />
+                    {t('View usage logs')}
+                  </Link>
+                </div>
                 <div className='keys-list-content'>
                   <ApiKeysTable />
                 </div>

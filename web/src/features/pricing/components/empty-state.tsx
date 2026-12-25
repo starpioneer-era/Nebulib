@@ -17,7 +17,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, Boxes, Cable, Code2, Search } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Boxes,
+  Cable,
+  Code2,
+  RefreshCw,
+  Search,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { EmptyState as SharedEmptyState } from '@/components/empty-state'
@@ -28,6 +35,8 @@ export interface EmptyStateProps {
   hasActiveFilters: boolean
   onClearFilters: () => void
   catalogEmpty?: boolean
+  onRefresh?: () => void
+  refreshing?: boolean
 }
 
 export function EmptyState(props: EmptyStateProps) {
@@ -58,11 +67,32 @@ export function EmptyState(props: EmptyStateProps) {
         }
         description={description}
         action={
-          props.hasActiveFilters || hasSearch ? (
-            <Button variant='outline' size='sm' onClick={props.onClearFilters}>
-              {t('Clear all filters')}
+          props.catalogEmpty && props.onRefresh ? (
+            <Button
+              variant='outline'
+              size='sm'
+              onClick={props.onRefresh}
+              disabled={props.refreshing}
+            >
+              <RefreshCw
+                className={
+                  props.refreshing ? 'motion-safe:animate-spin' : undefined
+                }
+                aria-hidden='true'
+              />
+              {t('Refresh')}
             </Button>
-          ) : undefined
+          ) : (
+            (props.hasActiveFilters || hasSearch) && (
+              <Button
+                variant='outline'
+                size='sm'
+                onClick={props.onClearFilters}
+              >
+                {t('Clear all filters')}
+              </Button>
+            )
+          )
         }
       />
       {props.catalogEmpty && (

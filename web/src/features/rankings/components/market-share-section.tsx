@@ -25,9 +25,10 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useChartTheme } from '@/lib/use-chart-theme'
 import { VCHART_OPTION } from '@/lib/vchart'
 
-import { formatShare, formatTokens } from '../lib/format'
+import { formatTokens } from '../lib/format'
 import type { RankingPeriod, VendorRanking, VendorShareSeries } from '../types'
 import { VendorLink } from './entity-links'
+import { TokenShare } from './token-share'
 
 const PERIOD_DESCRIPTIONS: Record<RankingPeriod, string> = {
   today: 'Token share by model author across the last 24 hours',
@@ -321,7 +322,7 @@ function VendorList(props: {
               {formatTokens(vendor.total_tokens)}
             </div>
             <div className='text-muted-foreground/80 font-mono text-[11px] tabular-nums'>
-              {formatShare(vendor.share)}
+              <TokenShare share={vendor.share} />
             </div>
           </div>
         </li>

@@ -98,10 +98,10 @@ function RootComponent() {
       <Outlet />
       <Toaster closeButton duration={5000} position='top-center' richColors />
       {import.meta.env.MODE === 'development' && (
-        <>
+        <div className='hidden md:contents'>
           <ReactQueryDevtools buttonPosition='bottom-left' />
           <TanStackRouterDevtools position='bottom-right' />
-        </>
+        </div>
       )}
     </ThemeCustomizationProvider>
   )

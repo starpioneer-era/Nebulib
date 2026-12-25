@@ -1,0 +1,468 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+/* Let translated descriptions share a grid cell. Only the visible copy
+   is announced, and controls below keep their position on a switch. */
+.switch-description {
+  display: grid;
+  > span {
+    grid-area: 1/1;
+    min-width: 0;
+  }
+  > [aria-hidden='true'] {
+    visibility: hidden;
+  }
+}
+
+/* Only tab lists that request an indicator participate. Base UI measures
+   the active tab even for translated labels and the two-row phone layout. */
+html:root[data-site-style='professional'] {
+  --nb-ease: cubic-bezier(0.2, 0.72, 0.22, 1);
+  --nb-warm: var(--signal, #ea7634);
+
+  [data-slot='tabs-list']:has(> [data-slot='tabs-indicator']) {
+    position: relative;
+    isolation: isolate;
+    background: var(--raised, #eaf0f8);
+
+    & > [data-slot='tabs-indicator'] {
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      width: var(--active-tab-width);
+      height: var(--active-tab-height);
+      translate: var(--active-tab-left) var(--active-tab-top);
+      border-radius: 9px;
+      background: var(--card);
+      box-shadow: 0 2px 6px #0f172a14;
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          translate 0.32s var(--nb-ease),
+          width 0.28s var(--nb-ease),
+          height 0.28s var(--nb-ease);
+      }
+    }
+    & > [role='tab'][aria-selected='true'] {
+      background: transparent;
+      border-color: transparent;
+      color: var(--primary);
+      &:not(:focus-visible) {
+        box-shadow: none;
+      }
+    }
+  }
+  .rankings-ui-trial .rankings-period-tabs [role='tablist'] {
+    & > [data-slot='tabs-indicator'] {
+      background: var(--primary);
+    }
+    & > [role='tab'][aria-selected='true'] {
+      color: var(--primary-foreground);
+    }
+  }
+
+  :is(.creative-brief, .prompt-preview, .docs-ui-trial, .keys-guide-address)
+    button:has(svg.text-success) {
+    border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+    background: color-mix(in srgb, var(--primary) 8%, var(--card));
+    color: var(--primary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [role='tablist']:has(> [data-slot='tabs-indicator'])
+      [aria-selected='true']
+      svg,
+    .prompt-choices [aria-pressed='true'] svg:first-child,
+    .pricing-category-nav [aria-current='page'] svg,
+    .docs-topic-nav [aria-current='page'] .docs-nav-mark {
+      animation: nb-press 0.42s var(--nb-ease);
+    }
+    :is(.creative-brief, .prompt-preview, .docs-ui-trial, .keys-guide-address)
+      svg.text-success
+      path,
+    .rankings-signal svg path {
+      stroke-dasharray: 72;
+      animation: nb-draw 0.6s var(--nb-ease);
+    }
+    .docs-steps li,
+    .keys-guide-step,
+    .wallet-guide li,
+    .playground-example,
+    .wallet-stat,
+    .dashboard-quick-action,
+    .poster-palette button {
+      &:nth-child(2) {
+        --step-lag: 85ms;
+      }
+      &:nth-child(3) {
+        --step-lag: 170ms;
+      }
+      &:nth-child(4) {
+        --step-lag: 255ms;
+      }
+    }
+    :is(
+      .guide-step-mark,
+      .keys-guide-number,
+      .wallet-guide-number,
+      .playground-starter-symbol,
+      .dashboard-quick-action > span:first-child,
+      .wallet-stat-label svg,
+      .poster-palette button > span
+    ) {
+      animation: nb-press 0.46s var(--nb-ease) var(--step-lag, 0s) backwards;
+      transition:
+        color 0.18s,
+        background-color 0.18s,
+        scale 0.32s var(--nb-ease),
+        rotate 0.32s var(--nb-ease);
+    }
+    :is(
+        .keys-guide-step,
+        .wallet-guide li,
+        .wallet-stat,
+        .dashboard-quick-action,
+        .playground-example,
+        .poster-palette button
+      ):is(:hover, :focus-within)
+      :is(
+        .keys-guide-number,
+        .wallet-guide-number,
+        .wallet-stat-label svg,
+        .dashboard-quick-action > span:first-child,
+        .playground-starter-symbol,
+        .poster-palette button > span
+      ) {
+      scale: 1.1;
+      rotate: -5deg;
+    }
+    :is(.playground-example, .dashboard-quick-action):is(:hover, :focus-visible)
+      > :is(.playground-starter-symbol, span:first-child) {
+      color: var(--primary-foreground);
+      background: var(--primary);
+    }
+    :is(
+        .creative-companion,
+        .about-links a,
+        .docs-reference-link,
+        .playground-example
+      )
+      :is(.lucide-arrow-up-right, .playground-starter-arrow) {
+      transition: translate 0.26s var(--nb-ease);
+    }
+    :is(
+        .creative-companion,
+        .about-links a,
+        .docs-reference-link,
+        .playground-example
+      ):is(:hover, :focus-visible)
+      :is(.lucide-arrow-up-right, .playground-starter-arrow) {
+      translate: 2px -2px;
+    }
+
+    /* Keep readers and controls still. The artwork and marks carry the motion. */
+    .creative-mount > .creative-print-link {
+      transform-origin: center bottom;
+      animation: nb-print 0.48s var(--nb-ease);
+    }
+    .creative-mount > .creative-story {
+      animation: none;
+    }
+    .creative-story h3,
+    .prompt-preview h2 {
+      animation: nb-ink 0.45s var(--nb-ease);
+    }
+    .creative-brief .poster-palette button > span {
+      display: inline-block;
+    }
+    .docs-article {
+      position: relative;
+    }
+    .docs-article::before {
+      content: '';
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 2px;
+      pointer-events: none;
+      background: linear-gradient(
+        to right,
+        transparent,
+        var(--primary),
+        var(--nb-warm)
+      );
+      transform-origin: left;
+      animation: nb-rule 0.85s var(--nb-ease) both;
+    }
+    .docs-article :is(.docs-code-block, .docs-address-box) {
+      transition: box-shadow 0.24s;
+      &:is(:focus-within, :hover) {
+        box-shadow: 0 0 0 3px
+          color-mix(in srgb, var(--primary) 12%, transparent);
+      }
+    }
+    .usage-spark span {
+      transform-origin: bottom;
+      animation: nb-bars 0.48s var(--nb-ease);
+      transition: opacity 0.2s;
+    }
+    .usage-spark:has(span:hover) span:not(:hover) {
+      opacity: 0.48;
+    }
+    .wallet-center .wallet-stat[data-emphasis='balance']::before {
+      transform-origin: bottom right;
+      animation: nb-contour 1.15s var(--nb-ease);
+      transition: scale 0.65s var(--nb-ease);
+    }
+    .wallet-center .wallet-stat[data-emphasis='balance']:hover::before {
+      scale: 1.1;
+    }
+    .rankings-ui-trial
+      :is(.rankings-pulse-row, .rankings-vendor-row, .rankings-model-list li) {
+      transition: background-color 0.2s;
+      &:hover {
+        background-color: color-mix(in srgb, var(--primary) 6%, transparent);
+      }
+    }
+  }
+}
+@keyframes nb-press {
+  from {
+    transform: scale(0.82) translateY(3px);
+    opacity: 0.55;
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes nb-ink {
+  from {
+    opacity: 0.55;
+    translate: -6px 0;
+  }
+}
+@keyframes nb-draw {
+  from {
+    stroke-dashoffset: 72;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes nb-rule {
+  0% {
+    scale: 0 1;
+    opacity: 0.8;
+  }
+  65% {
+    scale: 0.94 1;
+    opacity: 0.65;
+  }
+  100% {
+    scale: 1 1;
+    opacity: 0;
+  }
+}
+@keyframes nb-print {
+  from {
+    opacity: 0.45;
+    transform: perspective(950px) translateY(6px) rotateY(-12deg) rotate(-2deg)
+      scale(0.962);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(950px);
+  }
+}
+@keyframes nb-bars {
+  from {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes nb-contour {
+  from {
+    transform: scale(0.72);
+    opacity: 0;
+  }
+}
+
+.capability-art {
+  --biz-accent: var(--signal, #155bd7);
+  --biz-warm: var(--signal, #f57b38);
+  --art-light: color-mix(
+    in srgb,
+    var(--biz-accent) 32%,
+    var(--raised, #eef6ff)
+  );
+  --art-top: color-mix(in srgb, var(--biz-accent) 57%, var(--paper, #9fd6ff));
+  --art-depth: color-mix(
+    in srgb,
+    var(--biz-accent) 42%,
+    var(--carbon, #061b42)
+  );
+  --art-glass-top: var(--graphite, white);
+}
+/* Reveal each model's function once on selection. */
+@media (prefers-reduced-motion: no-preference) {
+  html:root[data-site-style='professional']
+    :is(
+      .catalog-art,
+      .rankings-explore
+        .rankings-card:is(:hover, :focus-visible)
+        .capability-art
+    ) {
+    & .model-page {
+      animation: nb-page 0.58s var(--nb-ease) backwards;
+    }
+    & .model-cursor {
+      animation: nb-caret 0.68s ease-in-out 0.5s 3;
+    }
+    & .model-sun {
+      animation: nb-sun 0.86s var(--nb-ease) 0.18s backwards;
+    }
+    & .model-vinyl,
+    & .model-band {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    & .model-vinyl {
+      animation: nb-turn 2.3s var(--nb-ease);
+    }
+    & .model-band {
+      animation: nb-sound 0.58s ease-in-out 4;
+      &:nth-child(even) {
+        animation-delay: 0.18s;
+      }
+      &:nth-child(3n) {
+        animation-delay: 0.28s;
+      }
+    }
+    & .model-playhead {
+      animation: nb-playhead 2.3s var(--nb-ease) 0.38s both;
+    }
+  }
+}
+@keyframes nb-page {
+  from {
+    transform: translate(-10px, 4px);
+    opacity: 0.45;
+  }
+}
+@keyframes nb-caret {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes nb-sun {
+  from {
+    transform: translate(-3px, 14px);
+    opacity: 0;
+  }
+}
+@keyframes nb-turn {
+  from {
+    transform: rotate(-220deg);
+  }
+}
+@keyframes nb-sound {
+  50% {
+    transform: scaleY(0.32);
+  }
+}
+@keyframes nb-playhead {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(30px);
+  }
+}
+
+/* The catalog and the four model links on an empty leaderboard share
+   artwork. Only the illustration moves, never the link's hit area. */
+.rankings-explore .capability-art {
+  display: block;
+  width: clamp(88px, 11vw, 136px);
+  flex-shrink: 1;
+  .model-illustration {
+    width: 100%;
+    height: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:root[data-site-style='professional'] {
+    .rankings-explore .rankings-card {
+      .model-illustration,
+      .lucide-arrow-up-right {
+        transition: translate 0.3s var(--nb-ease);
+      }
+      &:is(:hover, :focus-visible) .model-illustration {
+        translate: 0 -4px;
+      }
+      &:is(:hover, :focus-visible) .lucide-arrow-up-right {
+        translate: 2px -2px;
+      }
+    }
+    .dashboard-stat-tile {
+      .stat-sparkline {
+        animation: nb-traces 0.78s var(--nb-ease) backwards;
+      }
+      .stat-bars span {
+        animation: nb-bars 0.48s var(--nb-ease);
+        transform-origin: bottom;
+      }
+      .stat-sparkline,
+      .stat-bars {
+        transition: filter 0.26s ease;
+      }
+      &:hover :is(.stat-sparkline, .stat-bars) {
+        filter: drop-shadow(
+          0 2px 3px color-mix(in srgb, currentColor 22%, transparent)
+        );
+      }
+    }
+    .playground-parameter-sidebar {
+      animation: nb-panel 0.28s var(--nb-ease);
+    }
+    .playground-parameter-field {
+      transition: background-color 0.24s;
+      &:has([aria-checked='true']) [data-slot='slider-track'] {
+        animation: nb-traces 0.37s var(--nb-ease);
+      }
+    }
+  }
+}
+@keyframes nb-panel {
+  from {
+    opacity: 0.5;
+    translate: 10px 0;
+  }
+}
+@keyframes nb-traces {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
